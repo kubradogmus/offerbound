@@ -1,0 +1,19 @@
+{
+  "name": "Alex Morgan",
+  "title": "Site Reliability Engineer",
+  "contact": {"email": "alex@example.com", "phone": "+00 000 000 000", "linkedin": "linkedin.com/in/example", "address": "Dublin, Ireland", "github": "github.com/example"},
+  "summary": "Site reliability engineer with 5+ years across cloud operations and software development. I run production services on call, automate the toil I find, and write the runbooks other engineers use.",
+  "experience": [
+    {"company": "Example Cloud", "dates": "2023 – Present", "role": "Site Reliability Engineer", "bullets": [
+      "Built Python tooling that closed ticket-routing gaps for 300+ teams, saving about four engineer-hours a week per team.",
+      "Part of a 24x7 on-call rotation; led root-cause reviews and closed test gaps after incidents."]},
+    {"company": "Example Software", "dates": "2020 – 2023", "role": "Software Developer", "bullets": [
+      "Built full-stack features in C# and JavaScript in a Scrum team."]}
+  ],
+  "skills": {"Languages": "Python | SQL | C#", "Cloud": "AWS | Terraform | CDK | Kubernetes", "Practices": "On-call | Incident response | CI/CD"},
+  "soft_skills": "Clear writing | Calm under pressure",
+  "projects": [{"name": "Interview Ops", "description": "Open-source interview practice and job-search toolkit."}],
+  "education": [{"school": "Example University", "dates": "2012 – 2016", "degree": "BSc Computer Engineering", "details": ""}],
+  "certifications": [{"name": "Example Cloud Certification", "date": "2024"}],
+  "languages": ["English: Native"]
+}

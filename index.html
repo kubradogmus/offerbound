@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Ops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm practice tool for job seekers, direct and encouraging
+   IDEA: a deck of index cards you rehearse from, plus a ledger of applications
+   PICTURE: the live practice card (question, timer ring, matched story) opens the page
+   COLOUR and TYPE: sky field #4fb3e8, white, ink #10223a, orange #ff7a1a for the clock; Outfit + Inter
+   LAYOUT: colour band with tabs, one working card per view, stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#12304f);--card:light-dark(#ffffff,#132238);--line:light-dark(#d5e3ee,#24405e);--soft:light-dark(#eef6fb,#0f1d30);--mut:light-dark(#4b6077,#9fb3c8);--hot:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:24px}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--band);color:#10223a;padding-bottom:0}
+:root[data-theme=dark] .top,.top:where(:root:not([data-theme=light]) *){}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#e8f0f8}}
+:root[data-theme=dark] .top{color:#e8f0f8}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{max-width:62ch;margin:8px 0 18px;font-size:17px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:12px 18px;border-radius:10px 10px 0 0;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main .view{display:none}main .view.on{display:block}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.hot{background:var(--hot);color:#10223a;border-color:var(--hot)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:88px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.q{font-family:Outfit,Inter,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:14px 0 18px;text-wrap:balance}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:600;color:var(--mut)}
+.clock{display:flex;align-items:center;gap:18px;margin:8px 0 18px}
+.clock svg{width:108px;height:108px;flex:none}
+.clock b{font-family:Outfit,sans-serif;font-size:34px}
+.mut{color:var(--mut);font-size:14px}
+.par dt{font-weight:700;margin-top:10px}.par dd{margin:2px 0 0}
+.stars button{min-width:44px;padding:0}.stars button.on{background:var(--hot);border-color:var(--hot);color:#10223a}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.list .card h3{margin:8px 0 6px}
+.list .card p{margin:4px 0;font-size:15px}.list .card p.tb{margin-top:8px;font-style:italic;color:var(--mut)}.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0 0}.chk input{width:22px;min-height:22px;flex:none}.tr{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}.tr p{margin:8px 0 0;font-size:15px}.tr mark{background:var(--hot);color:#10223a;border-radius:4px;padding:0 3px}.stats{gap:14px;font-size:14px}.stats b{font-family:Outfit,sans-serif;font-size:20px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:16px;margin:0}.btn:focus-within{outline:3px solid var(--hot);outline-offset:2px}.seg{display:flex;gap:4px}.seg button{min-height:38px;padding:0 12px}.seg button.on{background:var(--ink);color:var(--bg)}.seg button.on.no{background:var(--soft);color:var(--mut)}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}.qa{border-top:1px solid var(--line);padding:16px 0}.qa h3{font-size:19px;margin-bottom:6px}.qa .ans{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px}.qa .ans p{margin:4px 0}.gap{color:var(--hot);font-weight:700}.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:38px}.tag.au{background:var(--hot);color:#10223a}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap}
+tr.due td:first-child{box-shadow:inset 4px 0 var(--hot)}
+.funnel{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
+.bar span:last-child{text-align:right}
+.warn{background:light-dark(#fff1e6,#3a2412);border:1px solid var(--hot);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0}
+.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--sky);color:#10223a;font-weight:700;display:grid;place-items:center;font-size:14px}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px;font-size:14px;margin:10px 0;overflow-x:auto}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(640px,94vw);padding:22px}
+dialog::backdrop{background:#0008}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9}
+.toast.on{display:flex}.toast button{min-height:36px}
+footer{border-top:1px solid var(--line);margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.q{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:10px 12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Interview Ops</h1>
+<p class="lead">Rehearse five stories out loud, track every application, and keep the habits that turn applications into offers. Everything you type stays in this browser.</p>
+<nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#playbook">Playbook</a></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-practice">
+<div class="grid">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span class="tag" id="pCat"></span>
+<select id="pFilter" aria-label="Question category" style="width:auto"></select></div>
+<p class="q" id="pQ"></p>
+<div class="clock"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="46" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="54" cy="54" r="46" fill="none" stroke="var(--hot)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 54 54)" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+<div><b id="pTime">2:00</b><div class="mut">Aim for under two minutes, out loud.</div></div></div>
+<div class="row"><button class="hot" id="pStart">Start answer</button><button id="pSay" aria-label="Read the question aloud">Read aloud</button><button id="pNext">Next question</button></div>
+<label class="chk"><input type="checkbox" id="pAuto"> Interviewer voice: read each new question aloud</label>
+<label class="chk"><input type="checkbox" id="pMic"> Transcribe my answer while the timer runs</label>
+<div id="pVoice" class="mut"></div>
+<div id="pTr" class="tr" hidden><div class="row stats" id="pStats"></div><p id="pText"></p></div>
+<label>How did that go?</label>
+<div class="row stars" id="pStars"></div>
+<p class="mut" id="pAvg"></p>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2>Story to use</h2><select id="pStory" aria-label="Story" style="width:auto;max-width:60%"></select></div>
+<dl class="par" id="pPar"></dl>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-stories">
+<div class="row" style="justify-content:space-between"><div><h2>Your story bank</h2><p class="mut">Five or six STAR stories (Situation, Task, Action, Result) cover most behavioural questions. End each with a tie-back: one line that links it to the role. The first six are the author’s real stories with names and confidential details removed; the rest are illustrative examples from other roles. Edit or delete any of them.</p></div><button class="pri" id="sAdd">Add story</button></div>
+<div class="list" id="sList"></div>
+</section>
+
+<section class="view" id="v-prep">
+<div class="grid">
+<div class="card"><h2>Which job are you preparing for?</h2>
+<div class="grid" style="gap:12px"><div><label for="jCo">Company</label><input id="jCo" placeholder="e.g. Lumen Systems"></div><div><label for="jRole">Role</label><input id="jRole" placeholder="e.g. Site Reliability Engineer"></div></div>
+<label for="jWhy">What you know about the company (optional)</label><input id="jWhy" placeholder="e.g. payments platform for small businesses, runs on AWS">
+<label for="jJD">Paste the job description</label><textarea id="jJD" style="min-height:200px" placeholder="Paste responsibilities and requirements. Each line or bullet becomes a likely question."></textarea>
+<div class="row" style="margin-top:14px"><button class="pri" id="jGo">Prepare questions and answers</button><button id="jAI">Copy AI prompt for deeper answers</button></div>
+<p class="mut">Answers are built only from your story bank. Nothing is invented: if no story fits, the question is marked as a gap with an honest bridge answer.</p></div>
+<div class="card"><h2>Saved preps</h2><div id="jList" class="mut">None yet.</div><div id="jCov" style="margin-top:14px"></div></div>
+</div>
+<div id="jOut"></div>
+</section>
+
+<section class="view" id="v-queue">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Job queue</h2><p class="mut" style="max-width:70ch">Roles your apply routine found. Mark the ones you want with <b>Apply</b>. With <code>auto_submit: selected</code>, the routine applies to every marked role on its next run and moves it to Applications. Import the routine’s <code>data/queue.csv</code>, choose, then save it back.</p></div>
+<div class="row"><label class="btn">Import queue.csv<input type="file" accept=".csv,text/csv" id="qIn" hidden></label><button id="qOut" class="pri">Save queue.csv</button></div></div>
+<p id="qSum" class="mut"></p>
+<div class="scroll"><table class="stack" id="qTab"><thead><tr><th>Found</th><th>Company</th><th>Role</th><th>Location</th><th>Why it matches</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:14px"><button id="qAll">Apply to all undecided</button><button id="qMove">Move “Apply” rows to Applications</button></div>
+</section>
+
+<section class="view" id="v-tracker">
+<div class="grid">
+<div class="card">
+<h2>Add an application</h2>
+<form id="tForm">
+<div class="grid" style="gap:12px">
+<div><label for="tCo">Company</label><input id="tCo" required></div>
+<div><label for="tRole">Role</label><input id="tRole" required></div>
+<div><label for="tDate">Applied on</label><input id="tDate" type="date" required></div>
+<div><label for="tSrc">Channel</label><select id="tSrc"><option>Job board</option><option>LinkedIn</option><option>Company site</option><option>Referral</option><option>Recruiter</option><option>Direct outreach</option><option>Apply routine</option></select></div>
+</div>
+<label><input type="checkbox" id="tWant" style="width:auto;min-height:0"> I really want this one (nudge within 48 hours)</label>
+<div id="tDup"></div>
+<div class="row" style="margin-top:14px"><button class="pri" type="submit">Save</button></div>
+</form>
+</div>
+<div class="card"><h2>Funnel</h2><p class="mut" id="tSum"></p><div class="funnel" id="tFun"></div></div>
+</div>
+<div class="scroll"><table class="stack" id="tTab"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Channel</th><th>Stage</th><th>Nudged</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="mut">A coloured edge marks applications you want that still need a nudge.</p>
+<div class="row"><label class="btn">Import applications.csv<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save applications.csv</button></div>
+</section>
+
+<section class="view" id="v-playbook">
+<div class="pb">
+<div class="card"><h2>Live exercise with an AI coding tool</h2><p class="mut">They are watching how you steer the tool, not how fast you type.</p>
+<ol class="steps"><li><b>Clarify.</b> Inputs, outputs, what "done" means. Repeat it back.</li><li><b>Explore.</b> "Give me an overview first. Don't modify any files."</li><li><b>Plan.</b> Small steps, each one testable.</li><li><b>Prompt.</b> What, where, details, limits.</li><li><b>Read.</b> Read what it wrote; ask about any line you can't explain.</li><li><b>Run.</b> Look at the real output.</li><li><b>Test.</b> An existing case, a missing case, and the old behaviour.</li><li><b>Close.</b> What I built, how I tested it, what I'd do next.</li></ol></div>
+<div class="card"><h2>Answer shapes</h2>
+<p><b>STAR + tie-back.</b> Situation and Task in two sentences, Action with the technical depth (say “I”, not “we”), Result with a number, then one line that ties it to the job.</p>
+<p><b>Four beats for "why" questions.</b> Context in one sentence, the decision and what you ruled out, the result, what you'd do today.</p>
+<p><b>Gaps.</b> "I haven't done that in production. The closest I've done is… Here's how I'd approach it."</p>
+<p><b>Know your audience.</b> Executives get strategy, hiring managers get technical detail, recruiters get fit and next steps.</p>
+<h3 style="margin-top:16px">Lines that save you</h3>
+<p>"Let me rephrase that." · "Let me think about that for a moment." · "Do you mind if I take a few notes?" · "Let me repeat it to make sure I got it."</p></div>
+<div class="card"><h2>Nudge message</h2><p class="mut">Send within 48 hours to the recruiter or hiring manager. Keep it under 300 characters.</p>
+<div class="grid" style="gap:10px"><div><label for="nName">Their name</label><input id="nName" value="Sam"></div><div><label for="nRole">Role</label><input id="nRole" value="Platform Engineer"></div></div>
+<label for="nHook">Your one-line proof</label><input id="nHook" value="I built a tool that took ticket-routing coverage from about 50% to nearly 100% across 300 teams.">
+<pre id="nOut"></pre><div class="row"><button id="nCopy">Copy message</button><span class="mut" id="nLen"></span></div></div>
+<div class="card"><h2>Mock interview prompt</h2><p class="mut">Paste into Claude or ChatGPT (voice mode works). It plays the interviewer, then coaches you.</p>
+<div class="grid" style="gap:10px"><div><label for="mRole">Role and level</label><input id="mRole" value="Site Reliability Engineer, mid-level"></div><div><label for="mCo">Company</label><input id="mCo" value="a cloud software company"></div></div>
+<label for="mLen">Length</label><select id="mLen"><option>30-minute screen</option><option>60-minute technical round</option><option>90-minute onsite</option></select>
+<label for="mLang">Feedback language</label><input id="mLang" value="English">
+<div class="row" style="margin-top:12px"><button class="pri" id="mCopy">Copy prompt with my stories</button></div></div>
+<div class="card"><h2>Your data</h2><p class="mut">Stored only in this browser. Copy it out to back it up or move it to another device.</p>
+<div class="row"><button id="dExp">Copy backup</button><button id="dImp">Restore from backup</button><button id="dReset">Reset to sample</button></div></div>
+</div>
+</section>
+
+</div></main>
+<footer class="band"><div class="wrap mut">Stories marked as the author’s are real, with confidential details removed. Example stories and sample applications are made up. Replace them with your own. Open source, MIT licence.</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="dForm"></form></dialog>
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script>
+{
+const CATS={win:'Win',mistake:'Mistake',conflict:'Conflict',teamwork:'Teamwork / incident',customer:'Customer / pressure',tech:'Technical depth'};
+const QS=[
+['intro','Tell me about yourself.'],['intro','Why do you want this role?'],['intro','Why are you looking to move?'],
+['win','Tell me about something you built that other teams used.'],['win','What are you most proud of in your current role?'],['win','Tell me about a time you took ownership of a problem nobody owned.'],
+['mistake','Tell me about a mistake you made.'],['mistake','Describe a failure and what you changed afterwards.'],
+['conflict','Tell me about a disagreement with another team.'],['conflict','How did you influence a decision without authority?'],
+['teamwork','Walk me through the last real incident you handled.'],['teamwork','Tell me about working closely with another team under pressure.'],
+['customer','Tell me about a difficult customer.'],['customer','Tell me about a tight deadline you met.'],['customer','Tell me about working outside your comfort zone.'],
+['tech','How do you use AI in your daily work?'],['tech','How would you monitor a service in production?'],['tech','A dependency starts throttling you. What do you do?'],['tech','You changed a prompt or a config. How do you know it still works?']];
+const SAMPLE={stories:[
+{id:1,src:'author',title:'Fixing ticket routing nobody owned',cat:'win',s:'On a large operations team, about half of incoming ticket titles had no owning team mapped. On-call engineers lost around ten minutes per ticket working out where it belonged.',t:'Nobody owned the problem. I decided to close the gap and keep it closed, not do a one-off cleanup.',a:'I wrote Python tooling on the ticketing APIs that tested each team’s title patterns against eight months of real tickets, after filtering out test traffic. It ran weekly as a scheduled serverless job, deployed with infrastructure as code, and turned each gap into one ready-to-run fix for the owning team.',r:'Coverage went from about 50% to 95–100% across 300+ teams, saving roughly four engineer-hours a week per team.',c:'Build it once, and every team benefits.'},
+{id:2,src:'author',title:'The report that was silently stale',cat:'mistake',s:'My tool sent a weekly report to leadership. One Friday its numbers were exactly the same as the week before, although many gaps had been fixed that week.',t:'Find out why before the report went out.',a:'I traced it to an expired auth token. The job didn’t fail; it quietly built the report from old data. I caught it about half an hour before sending.',r:'I added a freshness check, so the job now fails loudly instead of producing a wrong report that looks right.',c:'A wrong answer that looks right is worse than an error.'},
+{id:3,src:'author',title:'Two teams, the same tool',cat:'conflict',s:'After I presented my tool, a manager from another team said his engineers had built almost the same thing. We agreed to merge, but each side wanted to build on its own.',t:'Reach a decision both teams could accept, without authority over the other team.',a:'I didn’t argue about whose tool was better. I explained the one difference that mattered in a regulated environment: mine kept the data inside the secure boundary, theirs moved it out. I also named what was better in theirs.',r:'They agreed. We kept mine and added their best features to it.',c:'I settle disagreements on evidence and take the best of both.'},
+{id:4,src:'author',title:'The alarm that came back at 2 a.m.',cat:'teamwork',s:'I was on call when an alarm paged me at night, after it had already been resolved once.',t:'Decide whether it was noise or a real problem, without making things worse at night.',a:'I checked customer impact first (none), then the alarm history: it had fired at the same time every day for a week, so it wasn’t random. I did the root-cause work the next morning with the owning team instead of changing their system alone at night.',r:'We traced it to a change deployed the previous Monday with a missing test case, rolled it back and closed the gap in a blameless review.',c:'When something breaks, my first question is: what changed?'},
+{id:5,src:'author',title:'A Sunday database escalation',cat:'customer',s:'On a Sunday, a customer’s database replication was about two days behind, with their leadership meeting the next day. The database engine wasn’t my specialty, and the experts were busy.',t:'Get replication caught up before the meeting.',a:'I took ownership, checked the source settings, target error logs and task metrics, and reproduced the setup in my own environment. The fix was on the source settings plus more workers; we applied it in staging first, then production.',r:'Replication caught up before the meeting, and their VP called the next day to say thanks.',c:'Under pressure, I reproduce the problem before I change anything.'},
+{id:6,src:'author',title:'Using AI without trusting it blindly',cat:'tech',s:'We had deployment pipelines that hadn’t completed in over 30 days, and checking each stage by hand was slow.',t:'Find the failing stages faster without guessing.',a:'I set up an AI assistant with tool access (via MCP) to analyse each stage and suggest likely causes. Then I went to the failing stage myself, confirmed the error and wrote up the fix. Day to day, I also have AI review my code before the human review.',r:'The search narrowed quickly, and every fix was one I had verified myself.',c:'The AI narrows the search, and I verify.'},
+{id:7,src:'sample',title:'An accessibility regression before launch',cat:'mistake',s:'Frontend developer. Two days before a release, QA found our new checkout form couldn’t be used with a keyboard.',t:'I had built the form, so I owned the fix and the release date.',a:'I reproduced it with only a keyboard and a screen reader, replaced custom div buttons with real buttons and labels, and added an automated accessibility check to CI.',r:'We shipped on time, and the CI check caught three more issues in the next month.',c:'I test the way real users use the product.'},
+{id:8,src:'sample',title:'Two dashboards, two answers',cat:'conflict',s:'Data analyst. Sales and Finance reported different monthly revenue from two dashboards, and both teams said theirs was right.',t:'Get one agreed number before the board meeting.',a:'I traced both queries line by line: one counted refunds in the month of sale, the other in the month of refund. I wrote a one-page definition with both leads and rebuilt a single shared metric.',r:'One number went to the board, and the definition became the company standard.',c:'Most data arguments are definition arguments.'},
+{id:9,src:'sample',title:'A first job with no experience',cat:'win',s:'Graduate, university project. Our team of five had six weeks to build a booking app, and nobody had planned the work.',t:'Get the team delivering without being the official lead.',a:'I split the work into weekly goals on a shared board, set up a 15-minute check-in twice a week and took the backend myself.',r:'We delivered a week early and got the highest grade in the module.',c:'I create structure when a team needs it.'}],
+apps:[
+{id:1,co:'Northwind Cloud',role:'Platform Engineer',date:'2026-11-18',src:'LinkedIn',want:true,stage:'Interview',nudged:true},
+{id:2,co:'Brightpath',role:'SRE',date:'2026-11-27',src:'Job board',want:true,stage:'Applied',nudged:false},
+{id:3,co:'Tessera Labs',role:'Cloud Support Engineer',date:'2026-11-20',src:'Direct outreach',want:false,stage:'Screen',nudged:false},
+{id:4,co:'Orbital Data',role:'DevOps Engineer',date:'2026-11-10',src:'Company site',want:false,stage:'Rejected',nudged:false}],ratings:[],queue:[
+{id:1,found:'2026-12-02',co:'Lumen Systems',role:'Site Reliability Engineer',loc:'Dublin, hybrid',sal:'EUR 70\u201385k',link:'',why:'AWS, on-call, Python automation',apply:''},
+{id:2,found:'2026-12-02',co:'Harbour Pay',role:'Cloud Support Engineer',loc:'Remote, EU',sal:'',link:'',why:'Database troubleshooting, customer escalations',apply:'yes'},
+{id:3,found:'2026-12-01',co:'Kestrel AI',role:'Platform Engineer',loc:'Dublin',sal:'EUR 80\u201395k',link:'',why:'IaC, CI/CD, AI platform',apply:''},
+{id:4,found:'2026-12-01',co:'Northwind Cloud',role:'Platform Engineer (AWS, EKS)',loc:'Dublin',sal:'',link:'',why:'Possible duplicate of an existing application',apply:'no'}]};
+const STAGES=['Applied','Screen','Interview','Final','Offer','Rejected','Withdrawn'];
+const KEY='interview-ops-v2';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S)S=structuredClone(SAMPLE);if(!S.queue)S.queue=[];if(!S.preps)S.preps=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+let undo=null,tt;
+function toast(msg,fn){$('tMsg').textContent=msg;undo=fn;$('tUndo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+$('tUndo').onclick=()=>{if(undo){undo();undo=null;save();renderAll()}$('toast').classList.remove('on')};
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){openText('Copy this text',t)}}
+
+/* routing */
+const VIEWS=['practice','prep','stories','queue','tracker','playbook'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'practice';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);scrollTo(0,0);for(const a of $('nav').children)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page')}
+addEventListener('hashchange',route);
+
+/* practice */
+let qi=0,timer=null,left=120,rated=0;
+$('pFilter').innerHTML='<option value="">All questions</option><option value="intro">Intro</option>'+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function pool(){const f=$('pFilter').value;const p=QS.map((q,i)=>[q,i]).filter(([q])=>f==='job'?q[2]:!f||q[0]===f);return p.length?p:QS.map((q,i)=>[q,i])}
+function nextQ(){const p=pool();let pick;do{pick=p[Math.floor(Math.random()*p.length)][1]}while(p.length>1&&pick===qi);qi=pick;stop();left=120;rated=0;$('pTr').hidden=true;showQ();if($('pAuto').checked)speak()}
+function showQ(){const [c,q,jco]=QS[qi];$('pCat').textContent=(jco?jco+' \u00b7 ':'')+(c==='intro'?'Intro':CATS[c]);$('pQ').textContent=q;$('pQ').style.animation='none';$('pQ').offsetHeight;$('pQ').style.animation='';
+const match=(QS[qi][3]&&S.stories.find(s=>s.id===QS[qi][3]))||S.stories.find(s=>s.cat===c)||S.stories[0];$('pStory').innerHTML=S.stories.map(s=>`<option value="${s.id}"${match&&s.id===match.id?' selected':''}>${esc(s.title)}</option>`).join('')||'<option>No stories yet</option>';showPar();tick();stars()}
+function showPar(){const s=S.stories.find(x=>x.id==$('pStory').value);$('pPar').innerHTML=s?`<dt>Situation</dt><dd>${esc(s.s)}</dd><dt>Task</dt><dd>${esc(s.t)}</dd><dt>Action</dt><dd>${esc(s.a)}</dd><dt>Result</dt><dd>${esc(s.r)}</dd><dt>Tie-back</dt><dd>${esc(s.c)}</dd>`:'<dd class="mut">Add a story in the Story bank.</dd>'}
+function tick(){$('pTime').textContent=`${left<0?'-':''}${Math.floor(Math.abs(left)/60)}:${String(Math.abs(left)%60).padStart(2,'0')}`;$('ring').setAttribute('stroke-dashoffset',String(289*(1-Math.max(left,0)/120)));$('pTime').style.color=left<0?'var(--hot)':''}
+/* voice */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='',interim='';
+const FILL=['um','uh','erm','like','you know','basically','actually','sort of','kind of','i mean'];
+function speak(){try{const u=new SpeechSynthesisUtterance(QS[qi][1]);u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('pVoice').textContent='This browser cannot read aloud.'}}
+$('pSay').onclick=speak;
+if(!('speechSynthesis' in window)){$('pSay').disabled=true;$('pAuto').disabled=true}
+if(!SR){$('pMic').disabled=true;$('pVoice').textContent='Transcription needs Chrome, Edge or Safari with microphone access. Practising out loud with the timer works everywhere.'}
+try{$('pAuto').checked=localStorage.getItem('io-auto')==='1';$('pMic').checked=localStorage.getItem('io-mic')==='1'&&!!SR}catch(e){}
+$('pAuto').onchange=()=>{try{localStorage.setItem('io-auto',$('pAuto').checked?'1':'0')}catch(e){}};
+$('pMic').onchange=()=>{try{localStorage.setItem('io-mic',$('pMic').checked?'1':'0')}catch(e){}};
+function analyse(){const txt=(heard+' '+interim).trim();const secs=Math.max(120-left,1),words=txt?txt.split(/\s+/).length:0;let n=0;
+let out=esc(txt);for(const f of FILL){const re=new RegExp('\\b'+f+'\\b','gi');out=out.replace(re,m=>{n++;return '<mark>'+m+'</mark>'})}
+$('pStats').innerHTML=`<span><b>${words}</b> words</span><span><b>${Math.round(words/secs*60)}</b> per minute</span><span><b>${n}</b> filler words</span><span><b>${/\d/.test(txt)?'Yes':'No'}</b> number in it</span>`;
+$('pText').innerHTML=out||'<span class="mut">Listening\u2026</span>';$('pTr').hidden=false}
+function listen(){if(!SR||!$('pMic').checked)return;heard='';interim='';try{rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)heard+=' '+t;else interim+=t}analyse()};
+rec.onerror=e=>{$('pVoice').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access was blocked here. Open the site in its own tab, or keep practising with the timer.':'Transcription stopped: '+e.error};
+rec.onend=()=>{if(timer&&rec)try{rec.start()}catch(e){}};rec.start();analyse()}catch(e){$('pVoice').textContent='Transcription could not start here.'}}
+function stop(){clearInterval(timer);timer=null;$('pStart').textContent='Start answer';if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}}
+$('pStart').onclick=()=>{if(timer){stop();return}$('pTr').hidden=true;timer=setInterval(()=>{left--;tick()},1000);$('pStart').textContent='Stop';listen()};
+$('pNext').onclick=nextQ;$('pFilter').onchange=nextQ;$('pStory').onchange=showPar;
+function stars(){$('pStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=rated?'on':''}" aria-label="${n} of 5">${n}</button>`).join('');
+const r=S.ratings.slice(-20);$('pAvg').textContent=r.length?`Last ${r.length} answers: average ${(r.reduce((a,b)=>a+b.n,0)/r.length).toFixed(1)} of 5, ${r.filter(x=>x.t>120).length} ran over two minutes.`:'Rate yourself after each answer to see your trend.'}
+$('pStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(rated)S.ratings.pop();rated=n;S.ratings.push({n,t:120-left,q:qi});save();stars()};
+
+/* stories */
+function renderStories(){$('sList').innerHTML=S.stories.map(s=>`<article class="card"><div class="row"><span class="tag">${CATS[s.cat]||''}</span>${s.src==='author'?'<span class="tag au">Author\u2019s real story, anonymised</span>':s.src==='sample'?'<span class="tag">Illustrative example</span>':''}</div><h3>${esc(s.title)}</h3><p><b>S</b> ${esc(s.s)}</p><p><b>T</b> ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p class="tb">${esc(s.c)}</p><div class="row" style="margin-top:10px"><button data-e="${s.id}">Edit</button><button data-d="${s.id}">Delete</button></div></article>`).join('')||'<p class="mut">No stories yet. Start with a win, a mistake, a conflict, an incident and a customer story, each in STAR form.</p>'}
+$('sList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)editStory(S.stories.find(s=>s.id==b.dataset.e));if(b.dataset.d){const i=S.stories.findIndex(s=>s.id==b.dataset.d);const [x]=S.stories.splice(i,1);save();renderAll();toast('Story deleted',()=>S.stories.splice(i,0,x))}};
+$('sAdd').onclick=()=>editStory(null);
+function editStory(s){const f=$('dForm');f.innerHTML=`<h2>${s?'Edit story':'New story'}</h2><label for="fT">Title</label><input id="fT" required value="${esc(s?.title)}"><label for="fC">Category</label><select id="fC">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${s?.cat===k?' selected':''}>${v}</option>`).join('')}</select><label for="fS">Situation (one or two sentences)</label><textarea id="fS">${esc(s?.s)}</textarea><label for="fTk">Task (what you had to achieve)</label><textarea id="fTk">${esc(s?.t)}</textarea><label for="fA">Action (put the technical depth here)</label><textarea id="fA">${esc(s?.a)}</textarea><label for="fR">Result (with a number)</label><textarea id="fR">${esc(s?.r)}</textarea><label for="fCl">Tie-back (one line linking it to the role)</label><input id="fCl" value="${esc(s?.c)}"><div class="row" style="margin-top:16px"><button class="pri" value="ok">Save</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;const v={title:$('fT').value.trim(),cat:$('fC').value,s:$('fS').value,t:$('fTk').value,a:$('fA').value,r:$('fR').value,c:$('fCl').value};if(s)Object.assign(s,v);else S.stories.push({id:nid(S.stories),...v});save();renderAll()};$('dlg').showModal()}
+
+/* tracker */
+const norm=s=>s.toLowerCase().replace(/\b(ltd|limited|inc|plc|gmbh|llc)\b|[^a-z0-9]/g,'');
+function dupCheck(){const co=norm($('tCo').value),ro=norm($('tRole').value);const d=co&&S.apps.filter(a=>norm(a.co)===co&&(!ro||norm(a.role).includes(ro)||ro.includes(norm(a.role))));$('tDup').innerHTML=d&&d.length?`<div class="warn">Possible duplicate: you applied to ${esc(d[0].co)} for ${esc(d[0].role)} on ${esc(d[0].date)}.</div>`:''}
+$('tCo').oninput=dupCheck;$('tRole').oninput=dupCheck;
+$('tDate').value=new Date().toISOString().slice(0,10);
+$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',nudged:false});save();$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
+const due=a=>a.want&&!a.nudged&&a.stage==='Applied'&&(Date.now()-new Date(a.date))/864e5>=1;
+function renderTracker(){const A=[...S.apps].sort((a,b)=>b.date.localeCompare(a.date));
+$('tTab').tBodies[0].innerHTML=A.map(a=>`<tr class="${due(a)?'due':''}"><td><b>${esc(a.co)}</b></td><td>${esc(a.role)}</td><td class="n">${esc(a.date)}</td><td>${esc(a.src)}</td><td><select data-s="${a.id}" aria-label="Stage">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" data-n="${a.id}" aria-label="Nudged" style="width:auto;min-height:24px"${a.nudged?' checked':''}></td><td><button data-x="${a.id}" aria-label="Delete">Delete</button></td></tr>`).join('');
+const n=S.apps.length,reach=st=>S.apps.filter(a=>STAGES.indexOf(a.stage)>=STAGES.indexOf(st)&&!['Rejected','Withdrawn'].includes(a.stage)||(st==='Applied')).length;
+const rows=[['Applied',n],['Screen',reach('Screen')],['Interview',reach('Interview')],['Final',reach('Final')],['Offer',reach('Offer')]];
+$('tFun').innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${n?Math.max(v/n*100,v?3:0):0}%"></i><span>${v}</span></div>`).join('');
+const nd=S.apps.filter(a=>a.nudged),ni=nd.filter(a=>STAGES.indexOf(a.stage)>=2&&STAGES.indexOf(a.stage)<5).length;
+$('tSum').textContent=`${n} applications, ${S.apps.filter(due).length} waiting for a nudge. ${nd.length?`${ni} of ${nd.length} nudged ones reached an interview.`:''}`}
+$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s)a.stage=t.value;else a.nudged=t.checked;save();renderTracker()};
+$('tTab').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=S.apps.findIndex(a=>a.id==b.dataset.x);const [x]=S.apps.splice(i,1);save();renderTracker();toast('Application deleted',()=>S.apps.splice(i,0,x))};
+
+/* playbook */
+function nudge(){const t=`Hi ${$('nName').value}, I just applied for the ${$('nRole').value} role. ${$('nHook').value} I'd love to hear what the team needs most. Thanks!`;$('nOut').textContent=t;$('nLen').textContent=`${t.length} / 300 characters`;$('nLen').style.color=t.length>300?'var(--hot)':''}
+for(const id of['nName','nRole','nHook'])$(id).oninput=nudge;
+$('nCopy').onclick=()=>copy($('nOut').textContent,'Message copied');
+$('mCopy').onclick=()=>{const st=S.stories.map(s=>`- ${s.title} (${CATS[s.cat]}): Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
+copy(`You are a realistic interviewer at ${$('mCo').value}, running a ${$('mLen').value} for a ${$('mRole').value} role. Run the interview first, then coach me.
+
+How to run it:
+1. Ask one question at a time in English and wait for my answer.
+2. Flow: short intro and "Tell me about yourself", then CV deep-dive with one follow-up per answer ("How exactly did that work?", "What was your part?", "How did you measure that?"), then technical scenarios pushed one level deeper, then behavioural questions (expect STAR: Situation, Task, Action, Result), then one easy live-coding or design problem, then "What questions do you have for me?".
+3. No feedback during the interview unless I type "pause". If I type "next", skip the question.
+
+When I type "done", switch to ${$('mLang').value} and give: a 1-5 score for technical depth, structure, clarity, story quality and culture fit; for each answer what was good, what was missing and a better spoken version under two minutes; red flags (over-claiming, rambling, blaming, not asking clarifying questions); and the three things to fix before the real interview.
+
+Never invent experience for me. Only use the stories below, and probe any claim that sounds bigger than them.
+
+My stories:
+${st}`,'Prompt copied')};
+
+/* data */
+function openText(title,val,onOk){const f=$('dForm');f.innerHTML=`<h2>${esc(title)}</h2><textarea id="fX" style="min-height:240px">${esc(val||'')}</textarea><div class="row" style="margin-top:12px">${onOk?'<button class="pri" value="ok">Restore</button>':''}<button value="cancel" formnovalidate>Close</button></div>`;f.onsubmit=ev=>{if(onOk&&ev.submitter?.value==='ok')onOk($('fX').value)};$('dlg').showModal();$('fX').select()}
+$('dExp').onclick=()=>copy(JSON.stringify(S),'Backup copied');
+$('dImp').onclick=()=>openText('Paste your backup','',v=>{try{const x=JSON.parse(v);if(!Array.isArray(x.stories)||!Array.isArray(x.apps))throw 0;const old=S;S={ratings:[],...x};save();renderAll();toast('Backup restored',()=>{S=old})}catch(e){toast('That backup could not be read')}});
+$('dReset').onclick=()=>{const old=S;S=structuredClone(SAMPLE);save();renderAll();toast('Reset to sample data',()=>{S=old})};
+
+/* csv */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);const head=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(x=>Object.fromEntries(head.map((k,i)=>[k,(x[i]||'').trim()])))}
+const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=(cols,rows)=>[cols.join(','),...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\n')+'\n';
+function saveFile(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(name+' saved')}catch(e){}if(window.top!==window.self)openText(name+': copy and save as '+name,text)}
+function readFile(inp,fn){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{fn(parseCSV(t))}catch(e){toast('That file could not be read')}inp.value=''})}
+
+/* queue */
+const isDup=(co,role)=>S.apps.some(a=>norm(a.co)===norm(co)&&(norm(a.role).includes(norm(role))||norm(role).includes(norm(a.role))));
+function renderQueue(){const Q=S.queue;$('qTab').tBodies[0].innerHTML=Q.map(x=>`<tr><td class="n">${esc(x.found)}</td><td><b>${esc(x.co)}</b>${isDup(x.co,x.role)?'<div class="mut" style="color:var(--hot)">Already in Applications</div>':''}</td><td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.role)}</a>`:esc(x.role)}${x.sal?`<div class="mut">${esc(x.sal)}</div>`:''}</td><td>${esc(x.loc)}</td><td>${esc(x.why)}</td><td><div class="seg" role="group" aria-label="Decision for ${esc(x.co)}"><button data-q="${x.id}" data-v="yes" class="${x.apply==='yes'?'on':''}">Apply</button><button data-q="${x.id}" data-v="no" class="${x.apply==='no'?'on no':''}">Skip</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="mut">The queue is empty. Import the routine\u2019s queue.csv.</td></tr>';
+const y=Q.filter(x=>x.apply==='yes').length,u=Q.filter(x=>!x.apply).length;$('qSum').textContent=`${Q.length} roles found \u00b7 ${y} marked to apply \u00b7 ${u} undecided`}
+$('qTab').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const x=S.queue.find(q=>q.id==b.dataset.q);x.apply=x.apply===b.dataset.v?'':b.dataset.v;save();renderQueue()};
+$('qAll').onclick=()=>{const old=S.queue.map(x=>x.apply);S.queue.forEach(x=>{if(!x.apply&&!isDup(x.co,x.role))x.apply='yes'});save();renderQueue();toast('Undecided roles marked to apply',()=>S.queue.forEach((x,i)=>x.apply=old[i]))};
+$('qMove').onclick=()=>{const y=S.queue.filter(x=>x.apply==='yes');if(!y.length){toast('No roles marked Apply');return}const oldQ=S.queue,oldA=[...S.apps];const today=new Date().toISOString().slice(0,10);
+for(const x of y)if(!isDup(x.co,x.role))S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:today,src:'Apply routine',want:false,stage:'Applied',nudged:false,link:x.link});
+S.queue=S.queue.filter(x=>x.apply!=='yes');save();renderAll();toast(`${y.length} moved to Applications`,()=>{S.queue=oldQ;S.apps=oldA})};
+$('qIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company)continue;if(S.queue.some(x=>norm(x.co)===norm(r.company)&&norm(x.role)===norm(r.role)))continue;S.queue.push({id:nid(S.queue),found:r.found||'',co:r.company,role:r.role||'',loc:r.location||'',sal:r.salary||'',link:r.link||'',why:r.why_it_matches||'',apply:(r.apply||'').toLowerCase()});n++}save();renderQueue();toast(n+' roles imported')});
+$('qOut').onclick=()=>saveFile('queue.csv',toCSV(['found','company','role','location','salary','link','why_it_matches','apply'],S.queue.map(x=>({found:x.found,company:x.co,role:x.role,location:x.loc,salary:x.sal,link:x.link,why_it_matches:x.why,apply:x.apply}))));
+$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:STAGES.includes(r.stage)?r.stage:'Applied',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:r.link||'',notes:r.notes||''});n++}save();renderTracker();toast(n+' applications imported, duplicates skipped')});
+$('aOut').onclick=()=>saveFile('applications.csv',toCSV(['date','company','role','channel','stage','want','nudged','cv','link','notes'],S.apps.map(a=>({date:a.date,company:a.co,role:a.role,channel:a.src,stage:a.stage,want:a.want?'yes':'no',nudged:a.nudged?'yes':'no',cv:a.cv,link:a.link,notes:a.notes}))));
+
+/* prep */
+const STOP=new Set('a an and the of to in for with on at by or as is are be you your we our will from into that this have has able strong experience working work skills knowledge ability using across including within other plus about years year e.g etc'.split(' '));
+const words=t=>(t.toLowerCase().match(/[a-z0-9+#.]{2,}/g)||[]).filter(w=>!STOP.has(w));
+const SYN={oncall:'alarm paged night incident',incident:'alarm paged root-cause rolled outage',response:'alarm incident',automate:'automation tooling python scheduled script',automation:'tooling python scheduled',python:'tooling script',reliability:'alarm incident freshness root-cause',monitoring:'alarm freshness',observability:'alarm freshness',partner:'team teams',collaborate:'team teams',stakeholders:'team teams leadership',troubleshooting:'traced reproduced root-cause checked',debugging:'traced reproduced root-cause',databases:'database replication',database:'replication',customer:'customer customers',customers:'customer',escalations:'customer escalation',pipelines:'deployed infrastructure',infrastructure:'deployed serverless',quality:'freshness test',testing:'test freshness',ownership:'owned ownership',ai:'ai assistant mcp',llm:'ai assistant',agents:'ai assistant mcp'};
+const stem=w=>w.replace(/-/g,'').replace(/(ing|ed|es|s)$/,'');
+function bestStory(text){const base=words(text.replace(/on-call/gi,'oncall'));const w=new Set();for(const x of base){w.add(stem(x));for(const y of (SYN[x.replace(/-/g,'')]||'').split(' '))if(y)w.add(stem(y))}let best=null,score=0;for(const s of S.stories){const sw=words([s.title,s.s,s.t,s.a,s.r].join(' '));let n=0;for(const x of new Set(sw.map(stem)))if(w.has(x))n++;if(n>score){score=n;best=s}}return score>=1?best:null}
+function toQuestion(line){const l=line.replace(/^[-*\u2022\d.)\s]+/,'').replace(/\.$/,'').replace(/^(strong|solid|proven|excellent|good|deep|demonstrable)\s+/i,'').replace(/\s+skills\b/i,'').trim();const low=l.toLowerCase();
+if(/^(experience|hands-on|familiar|knowledge|proficien|working knowledge|strong)/.test(low))return `What's your experience with ${l.replace(/^(strong |hands-on |practical |working )?(experience|knowledge|familiarity|proficiency)( with| in| of)?\s*/i,'')}?`;
+if(/^(build|develop|design|create|implement|deliver|own|lead|drive|operate|maintain|support|partner|collaborate|optimi|automat|produce|ensure|monitor|manage|participate|lead|take|mentor|handle|work)/.test(low))return `Tell me about a time you had to ${l.charAt(0).toLowerCase()+l.slice(1)}.`;
+return `How have you handled this: ${l}?`}
+function prep(){const co=$('jCo').value.trim()||'the company',role=$('jRole').value.trim()||'this role',jd=$('jJD').value;
+const lines=jd.split(/\n|(?<=\.)\s+(?=[A-Z])/).map(x=>x.trim()).filter(x=>x.length>18&&x.length<260&&!/^(about|who we are|benefits|what we offer|equal opportunity)/i.test(x)).slice(0,18);
+const items=[{q:'Tell me about yourself.',kind:'intro'},{q:`Why do you want to work at ${co}?`,kind:'why'},{q:`Why this ${role} role?`,kind:'role'}];
+for(const l of lines)items.push({q:toQuestion(l),req:l,kind:'jd'});
+for(const [c,q] of [['mistake','Tell me about a mistake you made and what you changed.'],['conflict','Tell me about a disagreement with a colleague or another team.'],['teamwork','Walk me through the last incident or high-pressure moment you handled.']])items.push({q,kind:'beh',cat:c});
+const p={id:Date.now(),co,role,why:$('jWhy').value.trim(),date:new Date().toISOString().slice(0,10),items:items.map(i=>({...i,story:i.kind==='jd'?bestStory(i.req)?.id:i.kind==='beh'?(S.stories.find(s=>s.cat===i.cat)?.id):null}))};
+S.preps=S.preps.filter(x=>!(x.co===co&&x.role===role));S.preps.unshift(p);save();showPrep(p);renderPreps()}
+function showPrep(p){const top=S.stories.find(s=>s.cat==='win')||S.stories[0];
+const ans=i=>{if(i.kind==='intro')return `<p><b>Shape:</b> present role and what you own \u2192 one line of background \u2192 the thing you\u2019re proudest of${top?` (\u201c${esc(top.title)}\u201d: ${esc(top.r)})`:''} \u2192 why ${esc(p.role)} at ${esc(p.co)} is the next step. Under 60 seconds.</p>`;
+if(i.kind==='why')return `<p>${p.why?`Start from what they do: <b>${esc(p.why)}</b>. `:'Name one concrete thing about their product or customers. '}Then link it to a story where you did similar work, and end with what you want to build there.</p>`;
+if(i.kind==='role')return `<p>Pick the two requirements below where you have the strongest stories, say why that work energises you, and finish with: \u201cThat\u2019s why I\u2019d love to do this at ${esc(p.co)}.\u201d</p>`;
+const s=S.stories.find(x=>x.id===i.story);if(s)return `<p><b>Use: ${esc(s.title)}</b></p><p><b>S/T</b> ${esc(s.s)} ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p><b>Tie-back</b> ${esc(s.c)} That\u2019s what I\u2019d bring to ${esc(p.role)} at ${esc(p.co)}.</p>`;
+return `<p class="gap">Gap: no story covers this yet.</p><p>Honest bridge: \u201cI haven\u2019t done this in production. The closest I\u2019ve done is \u2026 Here\u2019s how I\u2019d approach it: \u2026\u201d Then add a story for it in the Story bank.</p>`};
+const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
+$('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions \u00b7 your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` \u00b7 ${jd.length-cov} gaps to prepare`:''}.</p>
+${p.items.map(i=>`<div class="qa"><span class="tag">${{intro:'Opening',why:'Motivation',role:'Motivation',jd:'From the job description',beh:'Behavioural'}[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ans(i)}</div></div>`).join('')}
+<h3 style="margin-top:18px">Questions to ask them</h3><ul><li>What\u2019s slowing the team down most right now?</li><li>What would someone in this role have achieved in six months for you to call it a great hire?</li><li>How do you measure success for ${esc(p.role)}?</li><li>What does the next step in the process look like?</li></ul></div>`;
+$('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
+function renderPreps(){$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
+$('jList').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=S.preps.find(x=>x.id==b.dataset.p);$('jCo').value=p.co;$('jRole').value=p.role;$('jWhy').value=p.why||'';showPrep(p)};
+$('jGo').onclick=()=>{if(!$('jJD').value.trim()&&!$('jRole').value.trim()){toast('Add the role and paste the job description');return}prep()};
+$('jAI').onclick=()=>{const st=S.stories.map(s=>`- ${s.title}: Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
+copy(`I'm applying for the ${$('jRole').value||'[role]'} role at ${$('jCo').value||'[company]'}.${$('jWhy').value?` About the company: ${$('jWhy').value}.`:''}
+
+Job description:
+${$('jJD').value||'[paste it here]'}
+
+Prepare me for the interview:
+1. For each requirement, the question an interviewer would most likely ask, then a spoken answer under 90 seconds in STAR form (Situation, Task, Action, Result, one tie-back line to this role).
+2. Build every answer only from my stories below. If none fits, mark it GAP and write an honest bridge answer ("I haven't done X in production. The closest I've done is Y. Here's how I'd approach it."). Never invent experience, tools or numbers.
+3. Add: Tell me about yourself (under 60 seconds), Why this company, Why this role.
+4. Split questions by interviewer: hiring manager, senior leader, recruiter.
+5. End with five questions I should ask them, and the three answers I should rehearse out loud first.
+
+My stories:
+${st}`,'Prompt copied')};
+
+function renderAll(){renderStories();renderQueue();renderTracker();renderPreps();showQ()}
+qi=Math.floor(Math.random()*QS.length);nudge();route();renderAll();
+}
+</script>
+</body>
+</html>

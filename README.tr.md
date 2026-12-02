@@ -1,0 +1,56 @@
+<p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
+
+# Interview Ops
+
+**Daha az başvur, önemli olanlara daha iyi hazırlan.**
+
+Interview Ops, iş aramanın çoğu aracın atladığı kısmı için ücretsiz ve açık kaynak bir araç seti: mülakata hazırlanmak. Hikâyelerini sayaçla ve mülakatçı sesiyle sesli prova edersin, herhangi bir iş ilanını kendi deneyiminden cevaplanmış olası sorulara çevirirsin, başvurularını, dürtmelerini ve takiplerini tek yerde tutarsın.
+
+- 🌐 **Web sitesi:** tarayıcıda çalışır, kurulum yok. Verilerin kendi tarayıcında kalır.
+- 🤖 **AI CLI modları:** Claude Code, Codex ve diğer AI kodlama CLI'leri için isteğe bağlı talimatlar: CV uyarlama, günlük başvuru rutini, mock interview ve dahası.
+- 🔒 **Dürüst tasarım:** cevaplar yalnızca senin yazıp onayladığın hikâyelerden üretilir. Hiçbir şey uydurulmaz.
+
+## Neden
+
+İş arayanlar en kötü kısmın başvurudan sonraki sessizlik olduğunu söylüyor, işe alımcılar ise AI ile yazılmış başvurulara boğuluyor. Çözüm daha fazla başvuru değil. Interview Ops daha az ama daha iyi başvuru göndermene, istediğin işleri takip etmene ve mülakata ezberlenmiş elli cevap yerine prova edilmiş beş hikâyeyle girmene yardım eder.
+
+[career-ops](https://github.com/career-ops-hq/career-ops) gibi iş bulma araçlarını tamamlar: onlar rolü bulup değerlendirmene, Interview Ops mülakatı kazanmana yardım eder.
+
+## Özellikler
+
+| | Ne yapar |
+|---|---|
+| **Pratik** | Tek tek soru, iki dakikalık sayaç, uygun hikâye, 1–5 öz değerlendirme ve gidişat. |
+| **Mülakatçı sesi** | Her soruyu sesli okur. |
+| **Cevap transkripti** | Sesli cevabını yazıya döker; dakikadaki kelimeyi, dolgu kelimelerini ve sayı kullanıp kullanmadığını gösterir. |
+| **İşe hazırlık** | İlanı yapıştır: her madde için olası soru, hikâye bankandan cevap, boşluklar ve dürüst köprü cevapları. Tek tıkla pratik destesine dönüşür. |
+| **Hikâye bankası** | STAR hikâyeleri + role bağlayan tek cümle. Altı gerçek, anonimleştirilmiş hikâye ve başka rollerden örneklerle gelir. |
+| **İş kuyruğu** | Başvuru rutininin bulduğu roller. *Apply* ya da *Skip* seç; rutin seçtiklerine otomatik başvurur. |
+| **Başvurular** | Mükerrer uyarısı, huni, dürtme bekleyenler. CSV ile içe ve dışa aktarma. |
+| **Playbook** | AI kodlama aracıyla canlı alıştırma için 8 adım, cevap kalıpları, dürtme mesajı ve hikâyelerinden mock interview prompt'u. |
+
+## Otomatik başvuru
+
+`profile.md` içindeki `auto_submit` ayarı:
+- `off` (varsayılan): her şeyi hazırlar, hiçbir şey göndermez.
+- `selected`: yeni ilanlar İş kuyruğuna düşer; işaretlediklerine bir sonraki çalıştırmada otomatik başvurulur.
+- `all`: filtreden ve mükerrer kontrolünden geçen her ilana otomatik başvurur.
+
+Hiçbir seviyede şifre girilmez, hesap açılmaz, CAPTCHA çözülmez, ödeme yapılmaz, deneyim uydurulmaz.
+
+## Hızlı başlangıç
+
+Sadece site: canlı demoyu aç ya da `index.html` dosyasını tarayıcıda aç.
+
+AI CLI ile:
+```bash
+git clone https://github.com/<github-kullanici-adin>/interview-ops.git
+cd interview-ops
+cp templates/profile.example.md profile.md
+cp templates/stories.example.md stories.md
+cp templates/cv.example.json cv.json
+claude
+```
+
+## Lisans
+MIT.

@@ -1,0 +1,12 @@
+# Your personal data never leaves your machine
+profile.md
+cv.md
+cv.json
+stories.md
+data/
+output/
+reports/
+*.pdf
+.env
+.DS_Store
+__pycache__/

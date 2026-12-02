@@ -1,0 +1,107 @@
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
+
+# Interview Ops
+
+**Apply to fewer jobs. Prepare better for the ones that matter.**
+
+Interview Ops is a free, open-source toolkit for the part of the job search that most tools skip: getting ready for the interview. Rehearse your stories out loud with a timer and an interviewer voice, turn any job description into likely questions answered from your own experience, and keep your applications, nudges and follow-ups in one place.
+
+- 🌐 **Website:** works in the browser, nothing to install. Your data stays in your browser.
+- 🤖 **AI CLI modes:** optional instructions for Claude Code, Codex and other AI coding CLIs: tailor your CV, run a daily apply routine, mock interviews and more.
+- 🔒 **Honest by design:** answers are built only from stories you wrote and confirmed. Nothing is invented.
+
+> Live demo: `https://<your-github-username>.github.io/interview-ops/`
+
+## Why
+
+Job seekers say the worst part of searching is silence after applying, and recruiters are flooded with AI-generated applications. More volume isn't the answer. Interview Ops helps you send fewer, better applications, follow up on the ones you want, and walk into the interview with five rehearsed stories instead of fifty memorised answers.
+
+It complements job-hunting pipelines such as [career-ops](https://github.com/career-ops-hq/career-ops): they help you find and evaluate roles, Interview Ops helps you win the interview.
+
+## Features
+
+| | What it does |
+|---|---|
+| **Practice** | One question at a time, a two-minute timer, the story that fits, a 1–5 self-rating and your trend. |
+| **Interviewer voice** | Reads each question aloud. |
+| **Answer transcription** | Transcribes your spoken answer and counts words per minute, filler words ("um", "like", "you know") and whether you gave a number. Chrome, Edge, Safari. |
+| **Prep for a job** | Paste a job description; get likely questions for each requirement, answered from your story bank, with gaps marked and honest bridge answers. Opening, motivation and behavioural questions included. One click turns them into a practice set. |
+| **Story bank** | STAR stories (Situation, Task, Action, Result) with a tie-back line to the role. Ships with six real, anonymised stories and illustrative examples from other roles. |
+| **Job queue** | Roles found by your apply routine. Mark *Apply* or *Skip*; the routine applies to the ones you marked. |
+| **Applications** | Tracker with duplicate warnings, a funnel, and highlights for applications that still need a nudge. Imports and exports CSV. |
+| **Playbook** | The 8-step method for live exercises with an AI coding tool, answer shapes, a nudge-message builder and a mock-interview prompt built from your stories. |
+
+## Quick start
+
+### Just the website
+Open the live demo, or clone the repo and open `index.html` in your browser. That's it.
+
+### With an AI coding CLI
+```bash
+git clone https://github.com/<your-github-username>/interview-ops.git
+cd interview-ops
+cp templates/profile.example.md profile.md
+cp templates/stories.example.md stories.md
+cp templates/cv.example.json cv.json
+claude   # or codex, opencode, …
+```
+Then ask in plain language: *"Build my story bank"*, *"Tailor my CV to <link>"*, *"What will they ask me for this job?"*, *"Run a mock interview for a Platform Engineer role"*, *"Run my daily apply routine"*.
+
+To render a CV: `pip install playwright && playwright install chromium`, then `python3 scripts/render_cv.py cv.json output/CV.pdf`.
+
+## The apply routine and automatic applications
+
+`modes/apply-routine.md` collects new roles, filters them, runs a **mandatory duplicate check**, prepares applications and keeps your tracker and pending list up to date. Set `auto_submit` in `profile.md`:
+
+| Setting | Behaviour |
+|---|---|
+| `off` (default) | Prepares everything, submits nothing. |
+| `selected` | New matches go to the **Job queue**. You mark the ones you want; the next run applies to them automatically. |
+| `all` | Applies automatically to every role that passes your filters and the duplicate check. |
+
+At every level the agent never enters passwords, creates accounts, solves CAPTCHAs, pays, or invents experience. Questions only you can answer stop the application and land in your pending list.
+
+## Modes
+
+| Mode | Use it for |
+|---|---|
+| `tailor-cv` | A CV and form answers for one posting, without inventing anything |
+| `jd-to-questions` | Requirement → likely question → your story or a gap |
+| `story-bank` | Building STAR stories, one question at a time |
+| `mock-interview` | A realistic interviewer, then coaching |
+| `live-exercise` | Practising interviews with an AI coding assistant |
+| `apply-routine` | Daily search, duplicate check, (optional) automatic applications |
+| `nudge` | Follow-ups that don't feel pushy, and when to let go |
+| `outreach` | Short personal emails to founders of newly funded startups |
+| `retro` | A three-line debrief after every interview |
+
+## Project structure
+
+```
+interview-ops/
+├── index.html            # the website (GitHub Pages serves it as-is)
+├── AGENTS.md             # rules and mode index for AI CLIs (CLAUDE.md, CODEX.md import it)
+├── modes/                # one file per workflow
+├── templates/            # profile, stories, CV, tracker, queue examples
+├── scripts/render_cv.py  # CV JSON → ATS-friendly PDF
+└── data/ output/         # your personal files (gitignored)
+```
+
+## Principles
+
+1. **Your data is yours.** The website stores everything in your browser. The CLI writes to gitignored files.
+2. **No invented experience.** Every answer traces back to a story you confirmed.
+3. **Preparation, not cheating.** No hidden help during a live interview.
+4. **Quality over volume.** Automatic applying is opt-in, with a duplicate check every time.
+5. **Free.** The core needs no AI subscription. AI is an optional layer.
+
+## Contributing
+
+Issues and pull requests are welcome: new question banks for other roles, translations, accessibility fixes, new modes. Please keep sample content fictional or anonymised.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+---
+Built by [Kubra Dogmus](https://github.com/kubradogmus), a cloud engineer who rehearsed her way through interviews and wanted a free tool that did it properly.

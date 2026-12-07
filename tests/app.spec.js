@@ -108,3 +108,30 @@ test('another language is translated by Claude once and cached', async ({ page }
   expect(await page.evaluate(() => !!localStorage.getItem('ob-i18n-de'))).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('mock interview: typed answers get a review with STAR, most-used words and tips', async ({ page }) => {
+  const errors = await open(page, { hash: 'practice' });
+  await page.selectOption('#mSrc', 'r:sre');
+  await page.selectOption('#mN', '3');
+  await page.click('#mGo');
+  await expect(page.locator('#mPos')).toContainText('Question 1 of 3');
+  const answers = [
+    'At my last job we had too many alerts. My goal was to cut the noise. I built a Python script that grouped alarms and tuned thresholds with Terraform. As a result we reduced pages by 60 percent.',
+    'Good monitoring is good dashboards, good alerts and good runbooks.',
+  ];
+  for (const a of answers) {
+    await page.click('#mAns');
+    await page.fill('#mText', a);
+    await page.click('#mAns');
+    await expect(page.locator('#mPos')).not.toContainText(`Question ${answers.indexOf(a) + 1} of`);
+  }
+  await page.click('#mSkip');
+  const rev = page.locator('#mRev');
+  await expect(rev).toBeVisible();
+  await expect(rev).toContainText('2/3');
+  await expect(rev.locator('.mq').first().locator('.st.on')).toHaveCount(4);
+  await expect(rev).toContainText('good ×4');
+  await expect(rev).toContainText('No clear result');
+  await expect(rev).toContainText('Skipped.');
+  expect(errors).toEqual([]);
+});

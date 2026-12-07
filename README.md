@@ -2,7 +2,9 @@
 
 # Offerbound
 
-**Apply to fewer jobs. Prepare better for the ones that matter.**
+**Practise interviews out loud, for any role or the exact job you applied to.**
+
+Free, open source, in your browser: no sign-up, no API key, nothing to install.
 
 Offerbound is a free, open-source toolkit for the part of the job search that most tools skip: getting ready for the interview. Rehearse your stories out loud with a timer and an interviewer voice, turn any job description into likely questions answered from your own experience, and keep your applications, nudges and follow-ups in one place.
 
@@ -22,6 +24,7 @@ It complements job-hunting pipelines such as [career-ops](https://github.com/car
 
 | | What it does |
 |---|---|
+| **Mock interview** | Questions one after another, answered out loud, then a review of what you actually said: most-used words (with alternatives), job terms you used and the ones from the job description you missed, STAR coverage, filler words, pace and length. Inside Claude, each answer also gets feedback and the most likely follow-up question, which you can practise in one click. Like Google's [Interview Warmup](https://grow.google/certificates/interview-warmup/), but for any role or a job you prepared. |
 | **Practice** | One question at a time, a two-minute timer, the story that fits, a 1–5 self-rating and your trend. |
 | **Interviewer voice** | Reads each question aloud. |
 | **Answer transcription** | Transcribes your spoken answer and counts words per minute, filler words ("um", "like", "you know") and whether you gave a number. Chrome, Edge, Safari. |

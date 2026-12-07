@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offerbound</title>
+<meta name="claude:search" content="Offerbound is a free, open-source interview practice and job-search tool. You run a mock interview out loud for any role or a job you prepared, then review your answer's most-used words, job terms, STAR coverage, filler words and pace. It also keeps a story bank, CV checks and an application tracker. Similar to an interview warmup or mock interview coach.">
 <style>
 /* DESIGN: "bound for an offer". The page is a route: practise, apply, interview, offer.
    SIGNATURE: the route line in the header shows how far your applications have travelled, from your own data.
@@ -129,12 +130,13 @@ footer{border-top:1px solid var(--line);margin-top:24px}footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.q{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a{padding:10px 12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+.mock{margin-bottom:20px;border-top:4px solid var(--hot)}.mock .said{background:var(--soft);border-radius:10px;padding:12px 14px;line-height:1.65}.mock mark.mw{background:light-dark(#fde7b5,#5a4416);color:inherit;border-radius:3px}.mock mark.mf{background:var(--g-redbg);color:var(--g-red);font-weight:600;border-radius:3px;text-decoration:line-through}.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;margin:4px 4px 0 0;color:var(--ink)}.chip.on{background:var(--g-greenbg);border-color:transparent;color:var(--g-green)}.stars4{display:inline-flex;gap:4px}.st{width:26px;height:26px;border-radius:6px;display:inline-grid;place-items:center;font-weight:700;font-size:13px;background:var(--soft);color:var(--mut)}.st.on{background:var(--g-greenbg);color:var(--g-green)}.tips{margin:8px 0;padding-left:20px}.mock .ai p{margin:6px 0}.mock .qa{margin-top:16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<div class="brand"><h1>Offerbound</h1><p class="lead">Apply to fewer jobs, prepare better for the ones that matter. Practise out loud, tailor your CV honestly, track every application. Your data is private to you.</p><div class="side"><p id="sync" class="sync">Saved in this browser</p><label class="lang"><span class="sr">Interface language</span><select id="uiLang" aria-label="Interface language"></select></label></div></div>
+<div class="brand"><h1>Offerbound</h1><p class="lead">Practise interviews out loud, for any role or the exact job you applied to. Free and open source, in your browser: no sign-up, no API key, nothing to install. Your answers stay private to you.</p><div class="side"><p id="sync" class="sync">Saved in this browser</p><label class="lang"><span class="sr">Interface language</span><select id="uiLang" aria-label="Interface language"></select></label></div></div>
 <ol class="route" id="route" aria-label="How far your applications have got"></ol>
 <nav id="nav" aria-label="Sections"><span class="grp" aria-hidden="true">Prepare</span><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#cv">CV</a><span class="grp" aria-hidden="true">Apply</span><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#inbox">Interviews</a><span class="grp" aria-hidden="true">You</span><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
 </div></header>
@@ -142,6 +144,18 @@ footer{border-top:1px solid var(--line);margin-top:24px}footer a{color:inherit}
 <main class="band"><div class="wrap">
 
 <section class="view" id="v-practice">
+<div class="card mock" id="mock">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 380px"><h2>Mock interview</h2><p class="mut" style="max-width:70ch;margin:4px 0 0">Questions one after another, answered out loud, then a review of what you actually said: most-used words, job terms, STAR coverage, filler words and pace. Like <a href="https://grow.google/certificates/interview-warmup/" target="_blank" rel="noopener">Google’s Interview Warmup</a>, but for any role, or for a job you prepared.</p></div>
+<div class="row"><select id="mSrc" aria-label="Interview for" style="width:auto;max-width:260px"></select><select id="mN" aria-label="Number of questions" style="width:auto"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="8">8 questions</option></select><button class="hot" id="mGo">Start mock interview</button></div></div>
+<div id="mRun" hidden>
+<div class="row" style="justify-content:space-between;margin-top:18px"><span class="tag" id="mPos"></span><span class="mut" id="mClock">0:00</span></div>
+<p class="q" id="mQ"></p>
+<div class="row"><button class="hot" id="mAns">Start answer</button><button id="mSay">Read aloud</button><button id="mSkip">Skip</button><button id="mEnd">End interview</button></div>
+<label for="mText">Your answer <span class="mut" style="font-weight:400" id="mHint"></span></label>
+<textarea id="mText" rows="5" placeholder="Your words appear here as you speak. You can also type."></textarea>
+</div>
+<div id="mRev" hidden></div>
+</div>
 <div class="grid">
 <div class="card">
 <div class="row" style="justify-content:space-between"><span class="tag" id="pCat"></span>
@@ -309,6 +323,15 @@ footer{border-top:1px solid var(--line);margin-top:24px}footer a{color:inherit}
 <script>
 /* Prompts used by the app and by the evals (evals/run.js reads this block). Change them here only. */
 window.OB_PROMPTS={
+mock:(items)=>`You are an experienced, fair interviewer reviewing a candidate's spoken answers from a practice interview.
+For each answer give:
+- "strength": one short sentence on what worked, quoting or naming something they actually said.
+- "improve": one short, concrete sentence on how to make this answer stronger (structure, a missing result, their own role, a number, focus).
+- "followup": the single most likely follow-up question a real interviewer would ask next, based on what they said.
+Rules: judge only what they said. Never invent facts, tools or numbers about the candidate. Be direct and kind. Plain English.
+Return JSON only: an array of objects {"i": number, "strength": string, "improve": string, "followup": string}, one per answer, same "i" values.
+Answers:
+${JSON.stringify(items)}`,
 star:(text,question)=>`You turn a job candidate's spoken interview answer into a STAR story.
 Rules:
 - Use ONLY facts the candidate said. Never add tools, numbers, outcomes, names or details they did not say.
@@ -646,7 +669,7 @@ ${['intro','why','jd','beh'].map(k=>{const its=p.items.filter(i=>k==='why'?(i.ki
 <h3 style="margin-top:18px">Questions to ask them</h3><ul>${askList(p).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
 $('xCv').onclick=()=>{$('cvCo').value=p.co;$('cvRole').value=p.role;$('cvJD').value=p.jd||'';location.hash='cv';setTimeout(()=>$('cvCheck').click(),50)};$('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
 $('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
-function renderPreps(){$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
+function renderPreps(){(typeof mockSrc==='function'&&$('mSrc')&&mockSrc());$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
 $('jList').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=S.preps.find(x=>x.id==b.dataset.p);$('jCo').value=p.co;$('jRole').value=p.role;$('jWhy').value=p.why||'';showPrep(p)};
 $('jGo').onclick=()=>{if(!$('jJD').value.trim()&&!$('jRole').value.trim()){toast('Add the role and paste the job description');return}prep()};
 $('jAI').onclick=()=>{const st=S.stories.map(s=>`- ${s.title}: Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
@@ -969,6 +992,66 @@ st.textContent=`Done: ${rs.filter(r=>r.pass).length} of ${rs.length} cases pass.
 catch(e){st.textContent='Could not run the evals: '+(e&&e.message||e)}finally{$('evRun').disabled=false}};
 $('evSave').onclick=async()=>{const t=JSON.stringify(EV,null,2),n=`offerbound-evals-${today()}.json`;if(!(await saveAs(n,t,'application/json')))openText(n,t)};
 
+/* mock interview: a run of questions answered out loud, then insights on what was said (Interview Warmup style) */
+const STOPW=new Set('i me my mine we us our you your he she it its they them their a an the and or but so if then than that this these those there here is are was were be been being am do does did done have has had having to of in on at by for with from as into about over after before up down out off again just also very really too not no yes can could would should will shall may might must what which who whom when where why how all any both each few more most other some such only own same than s t don now well get got go going know think um uh like yeah okay ok one two lot thing things something kind sort mean actually basically'.split(' '));
+const WSYN={good:['effective','reliable','strong'],great:['significant','strong','valuable'],helped:['enabled','supported','unblocked'],worked:['built','delivered','owned'],made:['built','created','introduced'],did:['ran','completed','carried out'],problem:['issue','incident','bottleneck'],issue:['incident','defect','risk'],big:['large','major','high-impact'],fix:['resolve','correct','remediate'],fixed:['resolved','corrected','restored'],team:['group','squad','engineers'],customer:['client','user','account'],change:['update','improvement','rollout'],quickly:['within hours','fast','promptly'],work:['effort','project','delivery'],used:['applied','relied on','adopted'],handle:['manage','own','resolve'],important:['critical','high-priority','key'],improve:['reduce','raise','speed up']};
+let M=null,mT=null,mSecs=0,mHeard='',mInt='';
+function mockSrc(){const o=Object.entries(ROLES).map(([k,v])=>`<option value="r:${k}">${k?esc(v):'General interview'}</option>`).join('');
+const p=S.preps.map(p=>`<option value="p:${p.id}">Job: ${esc(p.co)} \u00b7 ${esc(p.role)}</option>`).join('');$('mSrc').innerHTML=o+(p?`<optgroup label="Jobs you prepared">${p}</optgroup>`:'')}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mockQs(src,n){if(src.startsWith('p:')){const p=S.preps.find(x=>String(x.id)===src.slice(2));if(p){const by=k=>p.items.filter(i=>i.kind===k);
+const list=[...by('intro'),...shuffle(by('jd')).slice(0,Math.max(1,n-3)),...shuffle(by('beh')).slice(0,1),...by('why')].slice(0,n);return {label:p.co+' \u00b7 '+p.role,jd:p.jd||'',qs:list.map(i=>i.q)}}}
+const r=src.slice(2),intro=QS.find(q=>q[0]==='intro'&&!q[2]);const own=shuffle(QS.filter(q=>!q[2]&&r&&q[4]===r)),beh=shuffle(QS.filter(q=>!q[2]&&!q[4]&&q[0]!=='intro'&&q[0]!=='tech'));
+const rest=[];while(rest.length<n-1&&(own.length||beh.length)){if(own.length&&(rest.length%2===0||!beh.length))rest.push(own.shift());else rest.push(beh.shift())}
+return {label:ROLES[r]||'General interview',jd:'',qs:[intro?intro[1]:'Tell me about yourself.',...rest.map(q=>q[1])].slice(0,n)}}
+const mfmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function mockShow(){const q=M.qs[M.i];$('mPos').textContent=`Question ${M.i+1} of ${M.qs.length} \u00b7 ${M.label}`;$('mQ').textContent=q;$('mText').value='';$('mClock').textContent='0:00';$('mClock').style.color='';$('mAns').textContent='Start answer';$('mHint').textContent=(DICT||SR)?'':'(this browser cannot transcribe: type your answer, or just speak with the timer)';if($('pAuto').checked||TTS)say(q)}
+function mockStart(){stop();const src=$('mSrc').value,n=+$('mN').value;const s=mockQs(src,n);if(!s.qs.length)return;M={...s,i:0,ans:[]};$('mRun').hidden=false;$('mRev').hidden=true;$('mGo').textContent='Restart';mockShow();$('mock').scrollIntoView({behavior:'smooth',block:'start'})}
+function mockAnswerStart(){mSecs=0;mHeard='';mInt='';$('mAns').textContent='Finish answer';clearInterval(mT);mT=setInterval(()=>{mSecs++;$('mClock').textContent=mfmt(mSecs)+' / 2:00';$('mClock').style.color=mSecs>120?'var(--hot-ink)':''},1000);
+const base=$('mText').value.trim();startMic({p:t=>{mInt=t;$('mText').value=(base+' '+mHeard+' '+mInt).trim()},f:t=>{mHeard+=' '+t;mInt='';$('mText').value=(base+' '+mHeard).trim()},err:e=>{$('mHint').textContent=e&&e.code==='not_granted'?'(microphone not allowed: type your answer instead)':'(transcription stopped: you can type)'}})}
+function mockAnswerEnd(skip){clearInterval(mT);mT=null;if(micOn)stopMic();setTimeout(()=>{M.ans.push({q:M.qs[M.i],text:skip?'':$('mText').value.trim(),secs:mSecs});mSecs=0;M.i++;if(M.i<M.qs.length)mockShow();else mockReview()},skip?0:600)}
+$('mGo').onclick=mockStart;$('mSay').onclick=()=>M&&say(M.qs[M.i]);
+$('mAns').onclick=()=>{if(mT)mockAnswerEnd(false);else mockAnswerStart()};
+$('mSkip').onclick=()=>{if(mT){clearInterval(mT);mT=null;if(micOn)stopMic()}mockAnswerEnd(true)};
+$('mEnd').onclick=()=>{if(mT){mockAnswerEnd(false);setTimeout(()=>{if(M&&M.i<M.qs.length){M.qs.length=M.i;mockReview()}},700)}else{M.qs.length=M.i;mockReview()}};
+function insights(text,secs,jd){const t=text.toLowerCase(),words=text?text.split(/\s+/).filter(Boolean):[];const cnt={};for(const w of t.match(/[a-z][a-z'-]+/g)||[]){if(!STOPW.has(w)&&w.length>2)cnt[w]=(cnt[w]||0)+1}
+const most=Object.entries(cnt).filter(([,c])=>c>=3).sort((a,b)=>b[1]-a[1]).slice(0,6);let fill=0;for(const f of FILL)fill+=(t.match(new RegExp('\\b'+f+'\\b','g'))||[]).length;
+const terms=KW.filter(k=>kre(k).test(' '+t+' '));const want=jd?jdKeywords(jd):[];const missed=want.filter(k=>!hasKw(t,k)).slice(0,8);
+const star={S:/\b(when i|when we|at my (last|previous)|in my (last|previous|current)|last (year|month|week|quarter)|we had|there was|our (team|customer|service|system)|back in|while i was|the situation)\b/.test(t),
+T:/\b(my (goal|job|task|role|responsibility) was|i (needed|had|wanted) to|i was (asked|responsible|tasked)|we needed to|the goal was|my aim|i owned)\b/.test(t),
+A:/\bi (built|wrote|created|designed|set up|added|changed|fixed|led|decided|spoke|talked|asked|ran|moved|automated|migrated|investigated|found|checked|proposed|reviewed|tested|deployed|configured|reached out|implemented|analy[sz]ed|escalated|documented|trained|organi[sz]ed|reduced|improved|introduced|wrote|split|rolled)\b/.test(t),
+R:/\b(as a result|resulted|in the end|reduced|cut|improved|increased|saved|went from|which meant|outcome|so now|since then|we shipped|it worked|i learned)\b|\d+\s?(%|percent|hours|minutes|days|x\b)/.test(t)};
+const we=(t.match(/\bwe\b/g)||[]).length,me=(t.match(/\bi\b/g)||[]).length;
+return {words:words.length,wpm:secs>5?Math.round(words.length/secs*60):null,secs,fill,most,terms,missed,star,we,me,num:/\d/.test(t)}}
+function mockReview(){$('mRun').hidden=true;const res=M.ans.map(a=>({...a,x:insights(a.text,a.secs,M.jd)}));M.res=res;track('mock',{label:M.label,n:res.length,answered:res.filter(r=>r.text).length});
+const said=res.filter(r=>r.text);const tot=said.reduce((a,r)=>a+r.x.fill,0),star=said.length?Math.round(said.reduce((a,r)=>a+Object.values(r.x.star).filter(Boolean).length,0)/(said.length*4)*100):0,over=res.filter(r=>r.secs>120).length;
+$('mRev').innerHTML=`<h3 style="margin-top:20px">Review \u00b7 ${esc(M.label)}</h3><div class="row stats" style="margin:8px 0 4px"><span><b>${said.length}/${res.length}</b> answered</span><span><b>${star}%</b> STAR coverage</span><span><b>${tot}</b> filler words</span><span><b>${over}</b> over two minutes</span></div>
+<p class="mut" id="mAiSt">${AI?'Claude is reading your answers for follow-up questions…':'Open this page inside Claude to also get a follow-up question and feedback on each answer.'}</p>
+${res.map((r,i)=>mockCard(r,i)).join('')}<div class="row" style="margin-top:14px"><button class="hot" id="mAgain">Same questions again</button><button id="mNew">New questions</button></div>`;
+$('mRev').hidden=false;$('mAgain').onclick=()=>{M={...M,qs:M.ans.map(a=>a.q),i:0,ans:[]};$('mRev').hidden=true;$('mRun').hidden=false;mockShow()};$('mNew').onclick=mockStart;mockAi()}
+function mockCard(r,i){const x=r.x;if(!r.text)return `<div class="qa"><span class="tag">Question ${i+1}</span><h3>${esc(r.q)}</h3><p class="mut">Skipped.</p></div>`;
+let body=esc(r.text);for(const [w] of x.most)body=body.replace(new RegExp('\\b('+w+')\\b','gi'),'<mark class="mw">$1</mark>');for(const f of FILL)body=body.replace(new RegExp('\\b('+f+')\\b','gi'),'<mark class="mf">$1</mark>');
+const st=['S','T','A','R'].map(k=>`<span class="st ${x.star[k]?'on':''}" title="${{S:'Situation',T:'Task',A:'Action',R:'Result'}[k]}">${k}</span>`).join('');
+const tips=[];if(!x.star.R)tips.push('No clear result: end with what changed, ideally a number.');if(!x.star.A)tips.push('Say what you did, starting with “I …”.');if(x.we>x.me*2&&x.we>3)tips.push(`You said “we” ${x.we} times and “I” ${x.me} times. Interviewers want your part.`);if(x.wpm&&x.wpm>175)tips.push(`About ${x.wpm} words a minute: slow down a little.`);if(x.wpm&&x.wpm<95&&x.words>40)tips.push(`About ${x.wpm} words a minute: try to keep a steadier pace.`);if(x.secs>120)tips.push(`${mfmt(x.secs)} long: aim for under two minutes.`);if(!x.num&&!/yourself|why/i.test(r.q))tips.push('No number in it: add one fact you can measure.');
+return `<div class="qa mq"><span class="tag">Question ${i+1}</span><h3>${esc(r.q)}</h3>
+<div class="row stats" style="margin:8px 0"><span><b>${mfmt(x.secs)}</b> long</span><span><b>${x.words}</b> words</span>${x.wpm?`<span><b>${x.wpm}</b> per minute</span>`:''}<span><b>${x.fill}</b> filler words</span><span class="stars4">${st}</span></div>
+<p class="said">${body}</p>
+${x.most.length?`<p><b>Most-used words</b> <span class="mut">(3+ times; click for alternatives)</span><br>${x.most.map(([w,c])=>`<button class="chip" data-w="${esc(w)}">${esc(w)} \u00d7${c}</button>`).join(' ')}</p><p class="mut" id="mSyn${i}"></p>`:''}
+${x.terms.length?`<p><b>Job terms you used</b><br>${x.terms.map(k=>`<span class="chip on">${esc(kshow(k))}</span>`).join(' ')}</p>`:''}
+${x.missed.length?`<p><b>Terms from the job you didn’t mention</b><br>${x.missed.map(k=>`<span class="chip">${esc(kshow(k))}</span>`).join(' ')}</p>`:''}
+${tips.length?`<ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="mut">Solid structure. Practise it once more for fluency.</p>'}
+<div class="ai" id="mAi${i}"></div>
+<div class="row"><button data-star="${i}">Save as STAR story</button></div></div>`}
+$('mRev').onclick=e=>{const c=e.target.closest('[data-w]');if(c){const w=c.dataset.w,i=c.closest('.mq')&&[...$('mRev').querySelectorAll('.mq')].indexOf(c.closest('.mq'));const el=c.closest('.mq').querySelector('[id^=mSyn]');
+const s=WSYN[w];if(el)el.textContent=s?`Instead of “${w}”, try: ${s.join(', ')}.`:AI?`Asking Claude for alternatives to “${w}”…`:`“${w}” came up often. Vary it, or replace it with something more specific.`;
+if(!s&&AI&&el)AI.json(`Give 3 short, natural alternatives a job candidate could say instead of the overused word "${w}" in this interview answer. Return JSON: an array of 3 strings.\nAnswer: ${M.res[i].text.slice(0,1500)}`,{modelTier:'fast'}).then(r=>{el.textContent=Array.isArray(r)?`Instead of “${w}”, try: ${r.map(String).join(', ')}.`:''}).catch(()=>{el.textContent=''});return}
+const b=e.target.closest('[data-star]');if(b){const r=M.res[+b.dataset.star];runStar(r.text,r.q,b.parentElement.appendChild(Object.assign(document.createElement('span'),{className:'mut'})))}};
+async function mockAi(){if(!AI)return;const items=M.res.map((r,i)=>({i,q:r.q,a:r.text})).filter(x=>x.a&&x.a.split(/\s+/).length>=12);if(!items.length){$('mAiSt').textContent='';return}
+try{const out=await AI.json(OB_PROMPTS.mock(items),{modelTier:'default'});if(!Array.isArray(out))throw 0;
+for(const o of out){const el=$('mAi'+o.i);if(!el)continue;el.innerHTML=`${o.strength?`<p><b>Worked:</b> ${esc(o.strength)}</p>`:''}${o.improve?`<p><b>Make it stronger:</b> ${esc(o.improve)}</p>`:''}${o.followup?`<p><b>Likely follow-up:</b> “${esc(o.followup)}” <button data-fu="${esc(o.followup)}">Practise it</button></p>`:''}`}
+$('mAiSt').textContent='Feedback from Claude is based only on what you said.'}catch(e){$('mAiSt').textContent=e&&e.code==='rate_limited'?'Too many requests just now. Feedback will work again in a minute.':'Claude feedback is not available right now.'}}
+$('mRev').addEventListener('click',e=>{const b=e.target.closest('[data-fu]');if(!b)return;M={...M,qs:[b.dataset.fu],i:0,ans:[]};$('mRev').hidden=true;$('mRun').hidden=false;mockShow()});
+mockSrc();
 /* test hook: only when a test sets window.__OB_TEST__ */
 if(window.__OB_TEST__)window.__OB={get S(){return S},fix,setStage,dupCheck,jdKeywords,hasKw,cvChecks,atsScore,cvText,slug,toStar,famOf,parseCSV,toCSV,localISO,STAGES,QS,CATS};
 /* start: connect to Claude's account storage, voice and AI when this page runs inside Claude */

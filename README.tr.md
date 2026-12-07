@@ -20,6 +20,7 @@ Offerbound, iş aramanın çoğu aracın atladığı kısmı için ücretsiz ve 
 
 | | Ne yapar |
 |---|---|
+| **Deneme mülakatı** | Sorular arka arkaya gelir, sesli cevaplarsın, sonra gerçekten ne söylediğinin değerlendirmesi çıkar: en çok kullandığın kelimeler (alternatifleriyle), kullandığın ve ilanda olup söylemediğin terimler, STAR kapsamı, dolgu kelimeler, hız ve süre. Claude içinde her cevaba geri bildirim ve en olası takip sorusu da gelir; tek tıkla çalışabilirsin. Google'ın [Interview Warmup](https://grow.google/certificates/interview-warmup/) aracı gibi, ama her rol ya da hazırladığın iş için. |
 | **Pratik** | Tek tek soru, iki dakikalık sayaç, uygun hikâye, 1–5 öz değerlendirme ve gidişat. |
 | **Mülakatçı sesi** | Her soruyu sesli okur. |
 | **Cevap transkripti** | Sesli cevabını yazıya döker; dakikadaki kelimeyi, dolgu kelimelerini ve sayı kullanıp kullanmadığını gösterir. |

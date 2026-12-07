@@ -28,6 +28,7 @@ Offerbound, iş aramanın çoğu aracın atladığı kısmı için ücretsiz ve 
 | **İş kuyruğu** | Başvuru rutininin bulduğu roller. *Apply* ya da *Skip* seç; rutin seçtiklerine otomatik başvurur. |
 | **Başvurular** | Mükerrer uyarısı, huni, dürtme bekleyenler. CSV ile içe ve dışa aktarma. |
 | **Playbook** | AI kodlama aracıyla canlı alıştırma için 8 adım, cevap kalıpları, dürtme mesajı ve hikâyelerinden mock interview prompt'u. |
+| **Mülakatlar ve cevaplar** | Gmail'de cevap bekleyen iş başvurusu e-postalarını bulur, Google Takvim'deki boş saatlerini çıkarır ve uygun saatleri öneren ya da onaylayan bir cevap taslağı yazar. Asla göndermez: taslağı düzenler, kopyalar ya da Gmail'e taslak olarak kaydedip kendin gönderirsin. Yaklaşan mülakatları da listeler ve tek tıkla hazırlığa götürür. |
 
 ## Otomatik başvuru
 

@@ -29,6 +29,7 @@ It complements job-hunting pipelines such as [career-ops](https://github.com/car
 | **Story bank** | STAR stories (Situation, Task, Action, Result) with a tie-back line to the role. Ships with six real, anonymised stories and illustrative examples from other roles. |
 | **Job queue** | Roles found by your apply routine. Mark *Apply* or *Skip*; the routine applies to the ones you marked. |
 | **Applications** | Tracker with duplicate warnings, a funnel, and highlights for applications that still need a nudge. Imports and exports CSV. |
+| **Interviews & replies** | Finds job-application emails that need a reply (Gmail), checks your Google Calendar for free times, and drafts a reply that offers or confirms slots. It never sends: you edit the draft, then copy it or save it as a Gmail draft and send it yourself. Also lists upcoming interviews with a one-click link to Prep. |
 | **Playbook** | The 8-step method for live exercises with an AI coding tool, answer shapes, a nudge-message builder and a mock-interview prompt built from your stories. |
 
 ## Quick start

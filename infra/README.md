@@ -1,3 +1,19 @@
+# Hosting on AWS
+
+## Quickest way: AWS CloudShell (no access keys)
+
+1. Sign in to the AWS console and open **CloudShell** (the `>_` icon at the top, region **Europe (Ireland)**).
+2. Paste one line, with your email for budget alerts:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kubradogmus/offerbound/main/infra/cloudshell.sh | BUDGET_EMAIL=you@example.com bash
+```
+
+3. It prints three lines (`AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET`, `CF_DISTRIBUTION_ID`). Add them as **repository variables** in GitHub (Settings → Secrets and variables → Actions → Variables). They are not secrets.
+4. Run the **Deploy site to AWS** workflow once (Actions tab), or push to `main`. Tests run first; the site is uploaded only if they pass.
+
+Terraform state is kept in an encrypted, versioned S3 bucket (`offerbound-tfstate-<account>`) with locking, so you can run the script again from anywhere.
+
 # Deploying to AWS (phase 0: static site)
 
 What this creates in `eu-west-1`:

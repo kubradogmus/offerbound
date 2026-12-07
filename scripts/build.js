@@ -16,5 +16,10 @@ const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, 'fonts'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'index.html'), html);
-for (const f of fs.readdirSync(path.join(root, 'fonts'))) fs.copyFileSync(path.join(root, 'fonts', f), path.join(dist, 'fonts', f));
+// everything the page fetches at run time: fonts, interface languages, eval set
+for (const dir of ['fonts', 'i18n', 'evals']) {
+  fs.mkdirSync(path.join(dist, dir), { recursive: true });
+  for (const f of fs.readdirSync(path.join(root, dir)))
+    if (/\.(ttf|woff2|json|js|txt)$/.test(f) && f !== 'run.js') fs.copyFileSync(path.join(root, dir, f), path.join(dist, dir, f));
+}
 console.log('built dist/');

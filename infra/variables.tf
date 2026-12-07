@@ -26,3 +26,9 @@ variable "monthly_budget_usd" {
   type        = string
   default     = "5"
 }
+
+variable "github_oidc_provider_arn" {
+  description = "ARN of an existing GitHub Actions OIDC provider in this account. Leave empty to create one (an account can have only one)."
+  type        = string
+  default     = ""
+}

@@ -3,7 +3,7 @@ name: Deploy site to AWS
 on:
   push:
     branches: [main]
-    paths: ["index.html", "fonts/**", "scripts/build.js", ".github/workflows/deploy.yml"]
+    paths: ["index.html", "fonts/**", "i18n/**", "evals/golden.json", "evals/graders.js", "scripts/build.js", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -38,13 +38,12 @@ jobs:
 
       - name: Upload
         run: |
-          aws s3 sync dist/fonts "s3://${{ vars.SITE_BUCKET }}/fonts" --delete \
-            --content-type font/ttf --cache-control "public, max-age=31536000, immutable"
-          aws s3 cp dist/index.html "s3://${{ vars.SITE_BUCKET }}/index.html" \
-            --content-type "text/html; charset=utf-8" --cache-control "public, max-age=60"
+          # long cache for fonts; short cache for everything that changes with a release
+          aws s3 sync dist/fonts "s3://${{ vars.SITE_BUCKET }}/fonts" --delete --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync dist "s3://${{ vars.SITE_BUCKET }}" --delete --exclude "fonts/*" --cache-control "public, max-age=60"
 
       - name: Refresh CloudFront
         run: |
           aws cloudfront create-invalidation \
             --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
-            --paths "/index.html" "/"
+            --paths "/*"

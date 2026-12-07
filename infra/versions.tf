@@ -1,5 +1,11 @@
 terraform {
-  required_version = ">= 1.6"
+  required_version = ">= 1.10"
+  # State lives in an encrypted, versioned S3 bucket with native locking.
+  # infra/cloudshell.sh creates the bucket and passes bucket/key/region here.
+  backend "s3" {
+    use_lockfile = true
+    encrypt      = true
+  }
   required_providers {
     aws = {
       source  = "hashicorp/aws"

@@ -31,6 +31,14 @@ jobs:
           npm test
       - run: npm run build
 
+      - name: Show the identity GitHub presents to AWS (claims only, never the token)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const t = await core.getIDToken('sts.amazonaws.com');
+            const c = JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString());
+            core.info(`sub=${c.sub} aud=${c.aud} iss=${c.iss}`);
+
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}

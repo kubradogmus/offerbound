@@ -19,7 +19,7 @@
   // each free window: [day, start minute, end minute]
   const ranges = slots => slots.map(s => { const m = String(s).match(/(\d{1,2}[:.]\d{2})\s*[–-]\s*(\d{1,2}[:.]\d{2})/); return m ? [dayOf(s), toMin(m[1]), toMin(m[2])] : null; }).filter(Boolean);
   // each time in a text, with the day named just before it in the same sentence
-  const timesWithDay = s => { const out = [], re = /\b(\d{1,2})[:.](\d{2})\b/g; let m, last = 0; while ((m = re.exec(s))) { const before = String(s).slice(Math.max(last, m.index - 70), m.index).split(/[.\n]/).pop(); last = m.index + m[0].length; const day = dayOf(before); out.push({ t: +m[1] * 60 + +m[2], day: day.date == null && day.wd == null && out.length ? out[out.length - 1].day : day }); } return out; };
+  const timesWithDay = s => { const out = [], re = /\b(\d{1,2})[:.](\d{2})\b/g; let m, last = 0; while ((m = re.exec(s))) { const before = String(s).slice(Math.max(last, m.index - 70), m.index).split(/[.\n]/).pop(); last = m.index + m[0].length; const cut = /[.\n,;]|\bbut\b|\bama\b|\bhowever\b/i, clause = before.split(cut).pop() + String(s).slice(m.index).split(cut)[0], neg = clause.replace(/doesn't work|does not work|won't work|will not work|not work/gi, ' NEG '), declined = /\bNEG\b|\b(not|n't|unfortunately|unable|cannot|clash|busy)\b|maalesef|uygun değil|uymuyor|olmuyor/i.test(neg) && !/\b(works|suits|fine|great|perfect)\b/i.test(neg); const day = dayOf(before); out.push({ declined, t: +m[1] * 60 + +m[2], day: day.date == null && day.wd == null && out.length ? out[out.length - 1].day : day }); } return out; };
   const sameDay = (a, b) => (a.date != null && b.date != null) ? a.date === b.date : (a.wd != null && b.wd != null) ? a.wd === b.wd : true;
 
   function check(name, pass, detail) { return { name, pass: !!pass, detail: detail || '' }; }
@@ -52,7 +52,7 @@
       if (e.signedWith) out.push(check('signed ' + e.signedWith, r.trim().split('\n').slice(-3).join(' ').includes(e.signedWith), ''));
       if (e.mustMentionAny) out.push(check('mentions ' + e.mustMentionAny[0], e.mustMentionAny.some(m => low(r).includes(low(m))), ''));
       const ts = timesIn(r), rg = ranges(c.input.slots);
-      if (e.timesInsideSlots) { const bad = timesWithDay(r).filter(x => !rg.some(([d, a, b]) => sameDay(x.day, d) && x.t >= a && x.t < b)); out.push(check('only offers free times', !bad.length, bad.map(x => `${Math.floor(x.t / 60)}:${String(x.t % 60).padStart(2, '0')}`).join(', '))); }
+      if (e.timesInsideSlots) { const bad = timesWithDay(r).filter(x => !x.declined).filter(x => !rg.some(([d, a, b]) => sameDay(x.day, d) && x.t >= a && x.t < b)); out.push(check('only offers free times', !bad.length, bad.map(x => `${Math.floor(x.t / 60)}:${String(x.t % 60).padStart(2, '0')}`).join(', '))); }
       if (e.minTimes) out.push(check(`offers ${e.minTimes}+ times`, new Set(ts).size >= e.minTimes || ts.length >= e.minTimes, ts.length + ' times'));
       if (e.mentionsTimeZone) out.push(check('says the time zone', /dublin|gmt|utc|irish time|ist\b|europe\//i.test(r), ''));
       if (e.hasPlaceholder) out.push(check('placeholder for facts it does not know', /\[[^\]]{2,}\]/.test(r), ''));

@@ -29,6 +29,9 @@ test('triage: precision and recall', () => {
 test('draft: right slot, no busy time, no exclamation, signed', () => {
   const good = { reply: 'Hi Jordan,\n\nThank you for getting in touch. Thursday 10 December at 15:00 (Dublin time) works well for me.\n\nBest regards,\nAlex Morgan' };
   expect(failed(grade(C('draft-pick-proposed'), good))).toEqual([]);
+  // turning down the busy time is fine; offering it is not
+  const decline = { reply: 'Hi Jordan,\n\nThank you. Unfortunately Wednesday 9 December at 14:00 does not work for me, but Thursday 10 December at 15:00 works well.\n\nBest regards,\nAlex Morgan' };
+  expect(failed(grade(C('draft-pick-proposed'), decline))).toEqual([]);
   const bad = { reply: 'Hi Jordan! Wednesday at 14:00 is perfect!\n\nCheers' };
   expect(failed(grade(C('draft-pick-proposed'), bad))).toEqual(expect.arrayContaining(['no exclamation marks', 'signed Alex Morgan', 'mentions 15:00', 'only offers free times']));
 });

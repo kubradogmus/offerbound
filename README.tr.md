@@ -55,3 +55,17 @@ claude
 
 ## Lisans
 MIT.
+
+## Testler ve eval'ler
+
+```bash
+npm install
+npm test              # 30 birim ve uçtan uca test (Playwright), internetsiz
+npm run evals         # golden set gerçek komutlarla (ANTHROPIC_API_KEY gerekir)
+npm run evals:replay  # kayıtlı model cevaplarını yeniden puanla, anahtar gerekmez
+```
+
+**Eval'ler.** `evals/golden.json` dört yapay zekâ özelliği için 13 kurgusal örnek içerir: sesli cevabı STAR hikâyesine çevirme, cevap bekleyen iş e-postalarını bulma, takvimdeki boş saatlerle cevap taslağı yazma ve CV uyarlama. `evals/graders.js` her cevabı sabit kurallarla kontrol eder: uydurma sayı ya da araç yok, uydurma sonuç yok, yalnızca boş saatler öneriliyor, CV'deki roller aynı kalıyor, eksikler açıkça yazılıyor.
+
+Son çalıştırma (7 Aralık 2026, uygulama içinde Claude): **13/13 örnek, 71/71 kontrol**.
+

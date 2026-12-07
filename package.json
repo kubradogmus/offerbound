@@ -10,7 +10,9 @@
     "test": "playwright test",
     "test:unit": "playwright test tests/unit.spec.js",
     "test:app": "playwright test tests/app.spec.js",
-    "check": "node scripts/build.js --check"
+    "check": "node scripts/build.js --check",
+    "evals": "node evals/run.js",
+    "evals:replay": "node evals/run.js --replay evals/results/2026-12-07-claude-in-app.json"
   },
   "devDependencies": {
     "@playwright/test": "1.49.1"

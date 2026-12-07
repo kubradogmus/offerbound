@@ -9,6 +9,7 @@ const db = { doc: p => ({ get: async () => ({ exists: !!window.__db[p], data: ()
 const ai = async () => ({ text: '' });
 ai.json = async prompt => {
   window.__calls.push(['AI', prompt.slice(0, 60)]);
+  if (prompt.includes('Translate these interface strings')) { const arr = JSON.parse(prompt.slice(prompt.lastIndexOf('["'))); return arr.map(s => '[de] ' + s); }
   if (prompt.includes('STAR story')) return { title: 'Fixing flaky deploys', cat: 'win', s: 'Deploys failed twice a week.', t: 'Make them reliable.', a: 'Added retries and a canary step.', r: '', c: '', missing: ['What was the result?'], tip: 'Add a number.' };
   if (prompt.includes('need a reply from them')) return [{ id: 't1', company: 'Acme', kind: 'schedule', summary: 'Asks for availability.', proposed: 'Thu 10 Dec 10:00' }];
   if (prompt.includes('Draft a short')) return { reply: 'Hi Sam,\\n\\nThursday 10 December at 10:00 works for me.\\n\\nBest,\\nAlex', notes: '' };

@@ -76,6 +76,19 @@ At every level the agent never enters passwords, creates accounts, solves CAPTCH
 | `outreach` | Short personal emails to founders of newly funded startups |
 | `retro` | A three-line debrief after every interview |
 
+## Tests and evals
+
+```bash
+npm install
+npm test            # 30 unit and end-to-end tests (Playwright), offline
+npm run evals       # golden set through the real prompts (needs ANTHROPIC_API_KEY)
+npm run evals:replay  # re-grade saved model answers, no API key
+```
+
+**Evals.** `evals/golden.json` holds 13 fictional cases for the four AI features: turning a spoken answer into a STAR story, finding job emails that need a reply, drafting a reply with free calendar times, and tailoring a CV. `evals/graders.js` checks every answer with fixed rules: no invented numbers or tools, no made-up results, only free times offered, the same roles in the CV, gaps named openly. The prompts live in one place in `index.html` (`window.OB_PROMPTS`), so the app and the evals always use the same text. Inside Claude, open the page's **Quality checks** link to run the set with your own Claude account.
+
+Latest run (7 Dec 2026, Claude in the app): **13/13 cases, 71/71 checks**. Answers are in `evals/results/`.
+
 ## Project structure
 
 ```

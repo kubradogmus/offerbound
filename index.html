@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Offerbound</h1>
+<div class="brand"><h1>Offerbound</h1><label class="lang"><span class="sr">Interface language</span><select id="uiLang" aria-label="Interface language"></select></label></div>
 <p class="lead">Apply to fewer jobs, prepare better for the ones that matter. Practise out loud, tailor your CV honestly, track every application. Your data is private to you.</p>
 <p id="sync" class="sync">Saved in this browser</p>
 <nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#cv">CV</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#inbox">Interviews</a><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
@@ -899,6 +899,37 @@ b.textContent='Saved as draft';track('draft_saved',{co:x.company||x.m.from});toa
 catch(err){b.disabled=false;toast(err&&err.code==='approval_required'?'Gmail drafts need your approval: click again to allow it.':'Could not save the draft. Copy it instead.')}}};
 $('ibTz').textContent='Times in '+TZ;
 
+/* interface language: English is the source; packs in i18n/<code>.json map English text to the language.
+   Without a pack, Claude translates the interface once and the result is kept in this browser. */
+const UI_LANGS=[['en','English'],['tr','Türkçe'],['es','Español'],['de','Deutsch'],['fr','Français'],['pt','Português'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['ar','العربية'],['zh','中文'],['ja','日本語']];
+const I18N={lang:'en',dict:null,pats:[]},ORIG=new WeakMap(),SKIP='script,style,textarea,pre,code,[data-noi18n],[contenteditable]';
+const ikey=t=>t.replace(/\s+/g,' ').trim();
+function trText(s){const k=ikey(s);if(!k||!I18N.dict)return null;if(I18N.dict[k])return I18N.dict[k];for(const [re,names,out] of I18N.pats){const m=k.match(re);if(m)return names.reduce((o,n,i)=>o.split('{'+n+'}').join(m[i+1]),out)}return null}
+function trNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const o=ORIG.has(n)?ORIG.get(n):n.nodeValue;
+if(I18N.lang==='en'){if(ORIG.has(n)){n.nodeValue=o;ORIG.delete(n)}return}
+const t=trText(o);if(t==null)return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',ikey(o));ORIG.set(n,o);const lead=o.match(/^\s*/)[0],tail=o.match(/\s*$/)[0];n.nodeValue=lead+t+tail}
+function trAttrs(el){for(const a of['placeholder','aria-label','title']){if(!el.hasAttribute||!el.hasAttribute(a))continue;const k='i18n'+a.replace('-','');if(!(k in el.dataset))el.dataset[k]=el.getAttribute(a);const o=el.dataset[k];const t=I18N.lang==='en'?null:trText(o);el.setAttribute(a,t==null?o:t)}}
+function i18nApply(root){if(root.nodeType===3)return trNode(root);if(root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(trNode);trAttrs(root);root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(trAttrs)}
+new MutationObserver(ms=>{if(I18N.lang==='en')return;for(const m of ms)for(const n of m.addedNodes)i18nApply(n)}).observe(document.body,{childList:true,subtree:true});
+async function i18nPack(code){const key='ob-i18n-'+code;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.v===2)return c}catch(e){}
+try{const r=await fetch('i18n/'+code+'.json');if(r.ok)return await r.json()}catch(e){}
+if(!AI)return null;const base=await (await fetch('i18n/tr.json')).json();const src=Object.keys(base.strings),pats=Object.keys(base.patterns||{}),name=UI_LANGS.find(l=>l[0]===code)[1];
+const all=src.concat(pats),out=[];for(let i=0;i<all.length;i+=80){$('sync').textContent=`Translating the interface into ${name}… ${Math.round(i/all.length*100)}%`;
+const part=all.slice(i,i+80);const r=await AI.json(`Translate these interface strings of a job-search and interview-practice web app from English into ${name}. Keep the meaning, keep it short and natural, use the informal "you" where the language has one. Keep every {placeholder}, symbol, quote mark and arrow exactly. Keep product names (Offerbound, Claude, Gmail, LinkedIn, CV, ATS, STAR, AWS) as they are.
+Return JSON only: an array of ${part.length} strings in the same order.
+${JSON.stringify(part)}`,{modelTier:'default'});if(!Array.isArray(r)||r.length!==part.length)throw new Error('bad translation');out.push(...r.map(String))}
+const p={v:2,lang:code,name,strings:{},patterns:{}};src.forEach((s,i)=>p.strings[s]=out[i]);pats.forEach((s,i)=>p.patterns[s]=out[src.length+i]);try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}return p}
+async function setLang(code,quiet){const sel=$('uiLang');if(code==='en'){I18N.lang='en';I18N.dict=null;I18N.pats=[]}
+else{let p=null;try{p=await i18nPack(code)}catch(e){p=null}
+if(!p){if(sel)sel.value=I18N.lang;if(!quiet)toast(AI?'Could not translate the interface just now. Try again.':'This language needs Claude to translate the interface. Open the page inside Claude, or pick English or Türkçe.');setSync(AI?'Saved to your Claude account':'Saved in this browser');return}
+I18N.lang=code;I18N.dict=p.strings;I18N.pats=Object.entries(p.patterns||{}).map(([k,v])=>{const names=[];const re=new RegExp('^'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\\\{(\w+)\\\}/g,(_,n)=>(names.push(n),'(.+?)'))+'$');return[re,names,v]})}
+document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';try{localStorage.setItem('ob-lang',code)}catch(e){}if(sel)sel.value=code;
+i18nApply(document.body);if(!quiet)track('ui_lang',{lang:code})}
+$('uiLang').innerHTML=UI_LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+$('uiLang').onchange=e=>setLang(e.target.value);
+const savedLang=(()=>{try{return localStorage.getItem('ob-lang')||''}catch(e){return ''}})()||((navigator.language||'').startsWith('tr')?'tr':'en');if(savedLang!=='en')setLang(savedLang,true);
+
 /* evals: golden set through the real prompts, graded by evals/graders.js */
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s)});
 let EV=null;
@@ -923,7 +954,7 @@ caps();
 (async()=>{if(!window.claude||typeof window.claude.use!=='function'){setSync('Saved in this browser');return}
 const get=n=>window.claude.use(n).catch(()=>null);const [db,u,d,t,sm,dl]=await Promise.all(['db','user','dictation','tts','sample','downloads'].map(get));
 DICT=d;TTS=t;AI=sm;DL=dl;if(DICT){DICT.onPartial(({text})=>dT&&dT.p(text));DICT.onFinal(({text})=>dT&&dT.f(text));DICT.onState(({state})=>{if(state==='idle')micOn=false})}
-MCP=await get('mcp');caps();renderAll();
+MCP=await get('mcp');caps();renderAll();if(savedLang!=='en'&&I18N.lang!==savedLang)setLang(savedLang,true);
 const id=db&&u?await u.id().catch(()=>null):null;if(!id){setSync('Saved in this browser');return}
 setSync('Loading your saved data…');const tm=setTimeout(()=>setSync('Your saved data can’t be reached yet. Changes are kept in this browser.'),10000);
 try{const sn=await db.doc('data/users/'+id+'/state').get();clearTimeout(tm);DB=db;UID=id;

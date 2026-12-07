@@ -82,3 +82,29 @@ test('evals screen runs the golden set and grades it', async ({ page }) => {
   await expect(page.locator('#evOut .kpi').first()).toContainText('/13');
   expect(errors).toEqual([]);
 });
+
+test('interface switches to Türkçe and back to English', async ({ page }) => {
+  const errors = await open(page, { hash: 'tracker' });
+  await page.selectOption('#uiLang', 'tr');
+  await expect(page.locator('#nav')).toContainText('Başvurular');
+  await expect(page.locator('#v-tracker')).toContainText('Toplam başvuru');
+  await expect(page.locator('#tQ')).toHaveAttribute('placeholder', 'Şirket, rol, not ara…');
+  // stored values stay in English even though the options are shown in Turkish
+  expect(await page.locator('#tSrc option').first().getAttribute('value')).toBe('Job board');
+  await page.reload();
+  await expect(page.locator('#nav')).toContainText('Başvurular');
+  await page.selectOption('#uiLang', 'en');
+  await expect(page.locator('#nav')).toContainText('Applications');
+  await expect(page.locator('#tQ')).toHaveAttribute('placeholder', 'Search company, role, notes…');
+  expect(errors).toEqual([]);
+});
+
+test('another language is translated by Claude once and cached', async ({ page }) => {
+  await page.addInitScript(() => { window.__fakeTranslate = true; });
+  const errors = await open(page, { claude: true, hash: 'practice' });
+  await page.waitForTimeout(300);
+  await page.selectOption('#uiLang', 'de');
+  await expect(page.locator('#nav')).toContainText('[de] Practice', { timeout: 10000 });
+  expect(await page.evaluate(() => !!localStorage.getItem('ob-i18n-de'))).toBe(true);
+  expect(errors).toEqual([]);
+});

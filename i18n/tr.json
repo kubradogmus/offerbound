@@ -360,7 +360,13 @@
   "When do you escalate, and what goes into a good escalation?": "Ne zaman üst kademeye taşırsın, iyi bir eskalasyonda neler olur?",
   "Where do you want to grow in the next two years?": "Önümüzdeki iki yılda hangi yönde gelişmek istiyorsun?",
   "Which metric would you pick for a new feature, and why?": "Yeni bir özellik için hangi metriği seçerdin, neden?",
-  "You have five urgent tickets. How do you prioritise?": "Beş acil talebin var. Nasıl önceliklendirirsin?"
+  "You have five urgent tickets. How do you prioritise?": "Beş acil talebin var. Nasıl önceliklendirirsin?",
+  "Prepare": "Hazırlan",
+  "You": "Sen",
+  "Sections": "Bölümler",
+  "How far your applications have got": "Başvurularının geldiği nokta",
+  "Interface language": "Arayüz dili",
+  "Saved in this browser only": "Yalnızca bu tarayıcıda kayıtlı"
  },
  "patterns": {
   "{n} applications · {p}% reached an interview · {m} waiting for a nudge": "{n} başvuru · %{p} mülakata ulaştı · {m} hatırlatma bekliyor",

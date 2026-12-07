@@ -1,22 +1,22 @@
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-# Interview Ops
+# Offerbound
 
 **Apply to fewer jobs. Prepare better for the ones that matter.**
 
-Interview Ops is a free, open-source toolkit for the part of the job search that most tools skip: getting ready for the interview. Rehearse your stories out loud with a timer and an interviewer voice, turn any job description into likely questions answered from your own experience, and keep your applications, nudges and follow-ups in one place.
+Offerbound is a free, open-source toolkit for the part of the job search that most tools skip: getting ready for the interview. Rehearse your stories out loud with a timer and an interviewer voice, turn any job description into likely questions answered from your own experience, and keep your applications, nudges and follow-ups in one place.
 
 - 🌐 **Website:** works in the browser, nothing to install. Your data stays in your browser.
 - 🤖 **AI CLI modes:** optional instructions for Claude Code, Codex and other AI coding CLIs: tailor your CV, run a daily apply routine, mock interviews and more.
 - 🔒 **Honest by design:** answers are built only from stories you wrote and confirmed. Nothing is invented.
 
-> Live demo: `https://<your-github-username>.github.io/interview-ops/`
+> Live demo: `https://<your-github-username>.github.io/offerbound/`
 
 ## Why
 
-Job seekers say the worst part of searching is silence after applying, and recruiters are flooded with AI-generated applications. More volume isn't the answer. Interview Ops helps you send fewer, better applications, follow up on the ones you want, and walk into the interview with five rehearsed stories instead of fifty memorised answers.
+Job seekers say the worst part of searching is silence after applying, and recruiters are flooded with AI-generated applications. More volume isn't the answer. Offerbound helps you send fewer, better applications, follow up on the ones you want, and walk into the interview with five rehearsed stories instead of fifty memorised answers.
 
-It complements job-hunting pipelines such as [career-ops](https://github.com/career-ops-hq/career-ops): they help you find and evaluate roles, Interview Ops helps you win the interview.
+It complements job-hunting pipelines such as [career-ops](https://github.com/career-ops-hq/career-ops): they help you find and evaluate roles, Offerbound helps you win the interview.
 
 ## Features
 
@@ -38,8 +38,8 @@ Open the live demo, or clone the repo and open `index.html` in your browser. Tha
 
 ### With an AI coding CLI
 ```bash
-git clone https://github.com/<your-github-username>/interview-ops.git
-cd interview-ops
+git clone https://github.com/<your-github-username>/offerbound.git
+cd offerbound
 cp templates/profile.example.md profile.md
 cp templates/stories.example.md stories.md
 cp templates/cv.example.json cv.json

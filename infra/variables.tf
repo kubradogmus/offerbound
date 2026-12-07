@@ -1,7 +1,7 @@
 variable "project" {
   description = "Name used for every resource."
   type        = string
-  default     = "interview-ops"
+  default     = "offerbound"
 }
 
 variable "region" {
@@ -13,7 +13,7 @@ variable "region" {
 variable "github_repo" {
   description = "GitHub repository allowed to deploy, as owner/name."
   type        = string
-  default     = "kubradogmus/interview-ops"
+  default     = "kubradogmus/offerbound"
 }
 
 variable "budget_email" {

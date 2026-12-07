@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview Ops</title>
+<title>Offerbound</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -75,6 +75,12 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .qbank summary{cursor:pointer}.qb h3{margin:18px 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}.qb ul{list-style:none;padding:0;margin:0}.qb li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.qb li button{min-height:36px;flex:none}
 .prepgrp{margin-top:22px;font-size:18px;color:var(--mut)}
 #tFun .bar{grid-template-columns:9.5em minmax(0,1fr) 3em;margin:8px 0}#tFun .bar i{height:22px;border-radius:6px;background:var(--ink);box-shadow:0 0 0 0}#tFun .bar{background:linear-gradient(var(--soft),var(--soft)) no-repeat calc(9.5em + 10px) 50%/calc(100% - 9.5em - 3em - 20px) 22px;border-radius:6px}
+.cvblk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.cvblk>button,#cvEd [data-add]{margin-top:8px}
+.sc{position:relative;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--hot) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;flex:none}.sc::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.sc b,.sc span{position:relative}.sc b{font:600 26px Outfit,sans-serif;line-height:1}.sc span{font-size:11px;color:var(--mut);margin-top:-14px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}.kw{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}.kw.ok{background:var(--g-greenbg);color:var(--g-green)}.kw.no{background:var(--g-amberbg);color:var(--g-amber)}
+.ats h4,#cvRes h4,#cvEd h4{margin:16px 0 8px;font-size:15px}.checks{list-style:none;padding:0;margin:0}.checks li{padding:5px 0;font-size:15px}.checks li.ok b{color:var(--g-green)}.checks li.no b{color:var(--g-red)}
+.cvdoc{background:#fff;color:#141414;border:1px solid var(--line);border-radius:8px;padding:28px 34px;font:14px/1.45 Roboto,Inter,Arial,sans-serif;max-width:820px}.cvdoc h2{font:700 24px Roboto,Arial,sans-serif;margin:0}.cvdoc .ct{color:#555;margin:4px 0 10px;font-size:13px}.cvdoc h4{text-transform:uppercase;font-size:13px;letter-spacing:.02em;border-bottom:1px solid #999;padding-bottom:2px;margin:16px 0 6px}.cvdoc p{margin:3px 0}.cvdoc .rl{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.cvdoc .rl span{color:#555;white-space:nowrap}.cvdoc ul{margin:2px 0 4px;padding-left:18px}
+.pills .x button{min-height:36px}
 .tag.au{background:var(--hot);color:#10223a}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -104,10 +110,10 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Interview Ops</h1>
-<p class="lead">Rehearse your stories out loud, prepare for each job, track every application and see your progress. Your data is private to you.</p>
+<h1>Offerbound</h1>
+<p class="lead">Apply to fewer jobs, prepare better for the ones that matter. Practise out loud, tailor your CV honestly, track every application. Your data is private to you.</p>
 <p id="sync" class="sync">Saved in this browser</p>
-<nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
+<nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#cv">CV</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -137,6 +143,24 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 
 
 <details class="card qbank" id="qbank" style="margin-top:20px"><summary><b>All questions by category</b> <span class="mut" id="qbN"></span></summary><div id="qbList"></div></details>
+</section>
+
+<section class="view" id="v-cv">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>CV</h2><p class="mut" style="max-width:72ch">Write your master CV once. Check it against any job description for ATS keywords and formatting, then let Claude tailor a copy without inventing anything. Downloads are one column with standard headings and real, selectable text, so applicant tracking systems can read them.</p></div>
+<div class="row"><button id="cvDocx">Download Word</button><button id="cvPdf">Download PDF</button></div></div>
+<div class="grid">
+<div class="card"><h3>Master CV</h3><p class="mut" id="cvSample"></p><div id="cvEd"></div></div>
+<div>
+<div class="card"><h3>Check and tailor for a job</h3>
+<div class="grid" style="gap:10px"><div><label for="cvCo">Company</label><input id="cvCo" placeholder="e.g. Lumen Systems"></div><div><label for="cvRole">Role</label><input id="cvRole" placeholder="e.g. Site Reliability Engineer"></div></div>
+<label for="cvJD">Job description</label><textarea id="cvJD" style="min-height:170px" placeholder="Paste the job description"></textarea>
+<div class="row" style="margin-top:12px"><button class="pri" id="cvCheck">Check ATS match</button><button class="hot" id="cvTailor" hidden>Tailor with Claude</button></div><p class="mut" id="cvSt"></p>
+</div>
+<div id="cvRes"></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Tailored versions</h3><div id="cvVers"></div></div>
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Preview</h3><span class="mut" id="cvPrevL">Master CV</span></div><div id="cvPrev" class="cvdoc"></div></div>
 </section>
 
 <section class="view" id="v-stories">
@@ -270,8 +294,14 @@ apps:[
 const STAGES=['Applied','Screen','Interview','Final','Offer','Rejected','Withdrawn'];
 const KEY='interview-ops-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+const CV0={sample:1,name:'Alex Morgan',headline:'Site Reliability Engineer',email:'alex@example.com',phone:'+353 00 000 0000',location:'Dublin, Ireland',links:'linkedin.com/in/example · github.com/example',
+summary:'Site reliability engineer with 5+ years across cloud operations and software development. I run production services on call, automate the toil I find and write the runbooks other engineers use.',
+exp:[{co:'Example Cloud',role:'Site Reliability Engineer',dates:'2023 – Present',loc:'Dublin',bullets:'Built Python tooling that closed ticket-routing gaps for 300+ teams, saving about four engineer-hours a week per team.\nRun production services in a 24/7 on-call rotation; lead root-cause reviews and close test gaps after incidents.\nDeploy infrastructure changes with CDK and CloudFormation through CI/CD pipelines.'},
+{co:'Example Software',role:'Software Developer',dates:'2020 – 2023',loc:'Istanbul',bullets:'Built full-stack features in C# and JavaScript in a Scrum team.\nCut page load time by 40% by fixing slow SQL queries.'}],
+skills:'Cloud: AWS (EC2, S3, RDS, Lambda, IAM), Terraform, CDK\nOperations: on-call, incident response, monitoring, CloudWatch\nLanguages: Python, SQL, Bash, C#',
+edu:[{school:'Example University',degree:'BSc Computer Engineering',dates:'2012 – 2016'}],certs:'AWS Certified Solutions Architect – Associate',projects:[{name:'EKS platform lab',desc:'Kubernetes cluster on EKS with Terraform; deployed a containerised app with Helm.'}],langs:'English (fluent)'};
 const SAMPLE_COS=['Northwind Cloud','Brightpath','Tessera Labs','Orbital Data','Lumen Systems','Harbour Pay','Kestrel AI'];
-function fix(x){x=x&&typeof x==='object'?x:structuredClone(SAMPLE);for(const k of['stories','apps','queue','preps','ratings','log','watch'])if(!Array.isArray(x[k]))x[k]=[];if(!x.daily||typeof x.daily!=='object')x.daily={};
+function fix(x){x=x&&typeof x==='object'?x:structuredClone(SAMPLE);for(const k of['stories','apps','queue','preps','ratings','log','watch','cvs'])if(!Array.isArray(x[k]))x[k]=[];if(!x.cv||typeof x.cv!=='object')x.cv=structuredClone(CV0);for(const k of['exp','edu','projects'])if(!Array.isArray(x.cv[k]))x.cv[k]=[];if(!x.daily||typeof x.daily!=='object')x.daily={};
 for(const a of x.apps){if(a.best===undefined){const i=STAGES.indexOf(a.stage);a.best=i>=0&&i<=4?i:0}}for(const a of x.apps)if(SAMPLE_COS.includes(a.co)&&a.sample===undefined&&a.id<=4)a.sample=1;for(const q of x.queue)if(SAMPLE_COS.includes(q.co)&&q.sample===undefined&&q.id<=4)q.sample=1;return x}
 S=fix(S);
 /* account storage (Claude artifact db), falling back to this browser */
@@ -292,7 +322,7 @@ $('tUndo').onclick=()=>{if(undo){undo();undo=null;save();renderAll()}$('toast').
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){openText('Copy this text',t)}}
 
 /* routing */
-const VIEWS=['practice','prep','stories','queue','tracker','activity','playbook'];
+const VIEWS=['practice','prep','cv','stories','queue','tracker','activity','playbook'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'practice';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);scrollTo(0,0);for(const a of $('nav').children)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page')}
 addEventListener('hashchange',route);
 
@@ -512,7 +542,7 @@ const lines=jd.split(/\n|(?<=\.)\s+(?=[A-Z])/).map(x=>x.trim()).filter(x=>x.leng
 const items=[{q:'Tell me about yourself.',kind:'intro'},{q:`Why do you want to work at ${co}?`,kind:'why'},{q:`Why this ${role} role?`,kind:'role'}];
 for(const l of lines)items.push({q:toQuestion(l),req:l,kind:'jd'});
 for(const [c,q] of [['mistake','Tell me about a mistake you made and what you changed.'],['conflict','Tell me about a disagreement with a colleague or another team.'],['teamwork','Walk me through the last incident or high-pressure moment you handled.']])items.push({q,kind:'beh',cat:c});
-const p={id:Date.now(),co,role,why:$('jWhy').value.trim(),date:new Date().toISOString().slice(0,10),items:items.map(i=>({...i,story:i.kind==='jd'?bestStory(i.req)?.id:i.kind==='beh'?(S.stories.find(s=>s.cat===i.cat)?.id):null}))};
+const p={id:Date.now(),co,role,jd,why:$('jWhy').value.trim(),date:new Date().toISOString().slice(0,10),items:items.map(i=>({...i,story:i.kind==='jd'?bestStory(i.req)?.id:i.kind==='beh'?(S.stories.find(s=>s.cat===i.cat)?.id):null}))};
 S.preps=S.preps.filter(x=>!(x.co===co&&x.role===role));S.preps.unshift(p);if(S.preps.length>30)S.preps.length=30;const g=p.items.filter(i=>i.kind==='jd'&&!i.story).length;track('prep',{co,role,n:p.items.length,gaps:g});showPrep(p);renderPreps()}
 function ansParts(i,p){const top=S.stories.find(s=>s.cat==='win')||S.stories[0];
 if(i.kind==='intro')return [{l:'Shape:',t:`present role and what you own → one line of background → the thing you’re proudest of${top?` (“${top.title}”: ${top.r})`:''} → why ${p.role} at ${p.co} is the next step. Under 60 seconds.`}];
@@ -527,10 +557,10 @@ for(const k of ['intro','why','jd','beh']){const its=p.items.filter(i=>k==='why'
 out.push({k:'h2',t:'Questions to ask them'});for(const q of askList(p))out.push({k:'p',t:'• '+q});return out}
 function showPrep(p){const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
 $('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions · your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` · ${jd.length-cov} gaps to prepare`:''}.</p>
-<div class="row" style="margin:6px 0 4px"><label for="xLang" class="sr">Language</label><select id="xLang" style="width:auto">${LANGS.map(l=>`<option${l!=='English'&&!AI?' disabled':''}>${l}</option>`).join('')}</select><button id="xDocx">Download Word</button><button id="xPdf">Download PDF</button><span class="mut" id="xSt">${AI?'':'Other languages are available when this page is open inside Claude.'}</span></div>
+<div class="row" style="margin:6px 0 4px"><label for="xLang" class="sr">Language</label><select id="xLang" style="width:auto">${LANGS.map(l=>`<option${l!=='English'&&!AI?' disabled':''}>${l}</option>`).join('')}</select><button id="xCv" class="hot">Tailor my CV to this job</button><button id="xDocx">Download Word</button><button id="xPdf">Download PDF</button><span class="mut" id="xSt">${AI?'':'Other languages are available when this page is open inside Claude.'}</span></div>
 ${['intro','why','jd','beh'].map(k=>{const its=p.items.filter(i=>k==='why'?(i.kind==='why'||i.kind==='role'):i.kind===k);return its.length?`<h3 class="prepgrp">${{intro:'Opening',why:'Motivation',jd:'From the job description',beh:'Behavioural'}[k]} (${its.length})</h3>`+its.map(i=>`<div class="qa"><span class="tag">${KIND[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ansParts(i,p).map(x=>`<p${x.gap?' class="gap"':''}>${x.l?`<b>${esc(x.l)}</b> `:''}${esc(x.t)}</p>`).join('')}</div></div>`).join(''):''}).join('')}
 <h3 style="margin-top:18px">Questions to ask them</h3><ul>${askList(p).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
-$('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
+$('xCv').onclick=()=>{$('cvCo').value=p.co;$('cvRole').value=p.role;$('cvJD').value=p.jd||'';location.hash='cv';setTimeout(()=>$('cvCheck').click(),50)};$('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
 $('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
 function renderPreps(){$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
 $('jList').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=S.preps.find(x=>x.id==b.dataset.p);$('jCo').value=p.co;$('jRole').value=p.role;$('jWhy').value=p.why||'';showPrep(p)};
@@ -551,7 +581,7 @@ Prepare me for the interview:
 My stories:
 ${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
 
-function renderAll(){renderBank();renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
+function renderAll(){renderCV();renderBank();renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
 /* swipe mode: right = apply, left = skip */
 const FAM=[['DevOps / SRE / Platform',/devops|sre|reliab|platform|infra|cloud eng|kubernetes|terraform/i],['Cloud & technical support',/support|tse|tam|customer|escalat/i],['Data',/data|analyst|bi\b|sql/i],['Security',/secur|soc|iam/i],['Software engineering',/engineer|developer|backend|frontend|full.?stack/i]];
 const famOf=x=>{const t=`${x.role} ${x.why}`;for(const [n,re] of FAM)if(re.test(t))return n;return 'General'};
@@ -572,6 +602,110 @@ c.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;c.style.transform=`translate
 c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=false;if(dx>110)decide('yes');else if(dx<-110)decide('no');else{c.style.transition='transform .2s';c.style.transform='';c.classList.remove('r','l')}}}
 $('qMode').onclick=()=>{swOn=!swOn;$('qMode').textContent=swOn?'List view':'Swipe mode';$('qSwWrap').hidden=!swOn;$('qListWrap').hidden=swOn;if(swOn){renderSwipe();setTimeout(()=>{const c=document.getElementById('swCard');if(c)c.focus()},50)}};
 
+/* CV: master CV, ATS check, honest tailoring, Word/PDF with real text */
+const lines=s=>String(s||'').split('\n').map(x=>x.replace(/^[\s•\-*]+/,'').trim()).filter(Boolean);
+function cvText(c){return [c.headline,c.summary,...c.exp.flatMap(e=>[e.role,e.co,e.bullets]),c.skills,...c.edu.flatMap(e=>[e.degree,e.school]),c.certs,...c.projects.flatMap(p=>[p.name,p.desc]),c.langs].join('\n')}
+const KW=['aws','amazon web services','azure','gcp','google cloud','kubernetes','eks','aks','gke','docker','containers','terraform','cloudformation','cdk','pulumi','ansible','helm','argo cd','jenkins','github actions','gitlab','ci/cd','linux','bash','python','golang','java','javascript','typescript','node.js','react','c#','.net','sql','postgresql','mysql','sql server','oracle','mongodb','redis','dynamodb','kafka','spark','airflow','prometheus','grafana','datadog','splunk','elk','opentelemetry','cloudwatch','new relic','pagerduty','on-call','incident response','incident management','root cause','sre','slo','observability','monitoring','alerting','automation','infrastructure as code','iac','microservices','serverless','lambda','ec2','s3','rds','iam','vpc','networking','dns','load balancing','security','compliance','gdpr','soc 2','iso 27001','encryption','least privilege','api','rest','graphql','troubleshooting','debugging','customer','escalation','stakeholders','agile','scrum','jira','documentation','runbook','mentoring','leadership','communication','machine learning','llm','rag','bedrock','langgraph','mcp','evaluation','etl','data pipeline','tableau','power bi','a/b test','roadmap','accessibility','unit testing','performance','scalability','high availability','disaster recovery','backup','cost optimization','windows server','active directory','powershell','vmware','git','sla'];
+const KSYN={kubernetes:['k8s','eks','aks','gke'],'ci/cd':['continuous integration','continuous delivery','pipeline'],aws:['amazon web services'],'infrastructure as code':['terraform','cloudformation','cdk','pulumi','iac'],iac:['infrastructure as code','terraform','cloudformation','cdk'],'on-call':['on call','24/7'],monitoring:['observability','cloudwatch','datadog','grafana','prometheus'],'incident response':['incident','root-cause','root cause'],containers:['docker','kubernetes']};
+const kre=k=>new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?=[^a-z0-9]|$)','gi');
+function jdKeywords(jd){const t=' '+String(jd).toLowerCase()+' ';const f=[];for(const k of KW){const m=t.match(kre(k));if(m)f.push([k,m.length])}
+const stop=['I','A','AN','THE','AND','OR','WE','YOU','OUR','EU','UK','US','IT','HR','CV','OK','TO','IN','ON','OF','AT','BY','FOR','IS','BE','AS','NB','EEA','EMEA'];
+for(const m of new Set(String(jd).match(/\b[A-Z][A-Z0-9+#/]{1,8}\b/g)||[]))if(!stop.includes(m)&&!f.some(x=>x[0]===m.toLowerCase()))f.push([m.toLowerCase(),1]);
+return f.sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0])}
+const hasKw=(text,k)=>{const t=' '+text.toLowerCase()+' ';return kre(k).test(t)||(KSYN[k]||[]).some(s=>kre(s).test(t))};
+const kshow=k=>k.length<=4&&!/\s/.test(k)?k.toUpperCase():k;
+function cvChecks(c){const b=c.exp.flatMap(e=>lines(e.bullets)),words=cvText(c).split(/\s+/).filter(Boolean).length,nums=b.filter(x=>/\d/.test(x)).length,weak=b.filter(x=>/^(responsible for|helped|worked on|assisted|involved in|duties)/i.test(x)).length,sw=String(c.summary||'').split(/\s+/).filter(Boolean).length;
+return [[!!(c.email&&/@/.test(c.email)&&c.phone),'Email and phone at the top','Add an email and a phone number.'],[sw>=25&&sw<=90,'Summary is 25–90 words',`Your summary has ${sw} words.`],[b.length>=4,'At least four experience bullets',`Only ${b.length} bullets so far.`],[b.length>0&&nums/b.length>=.4,'40%+ of bullets have a number',`${nums} of ${b.length} bullets have a number. Measurable results rank better with recruiters.`],[!weak,'No weak openings like “Responsible for”',`${weak} bullet(s) start weakly. Start with a verb: Built, Led, Reduced.`],[words>=250&&words<=900,'Length fits one or two pages',`About ${words} words.`],[c.exp.length>0&&c.exp.every(e=>e.dates),'Every role has dates','Add dates to every role.'],[true,'One column, standard headings, real text','Built in: downloads use one column, standard section names and selectable text.']]}
+function atsScore(c,jd){const kws=jdKeywords(jd),txt=cvText(c),hit=kws.filter(k=>hasKw(txt,k)),miss=kws.filter(k=>!hasKw(txt,k)),ch=cvChecks(c),ok=ch.filter(x=>x[0]).length;
+const cov=kws.length?hit.length/kws.length:0;return{kws,hit,miss,ch,cov,score:Math.round((kws.length?cov*60:0)+ok/ch.length*(kws.length?40:100))}}
+function renderAts(r,title){return `<div class="card ats" style="margin-top:16px"><div class="row" style="gap:18px;align-items:center"><div class="sc" style="--p:${r.score}"><b>${r.score}</b><span>/100</span></div><div><h3 style="margin:0">${esc(title)}</h3><p class="mut" style="margin:4px 0 0">${r.kws.length?`${r.hit.length} of ${r.kws.length} job keywords found (${Math.round(r.cov*100)}%) · ${r.ch.filter(x=>x[0]).length} of ${r.ch.length} format checks passed`:'Paste a job description to check keywords.'}</p></div></div>
+${r.kws.length?`<h4>Found in your CV</h4><div class="kws">${r.hit.map(k=>`<span class="kw ok">${esc(kshow(k))}</span>`).join('')||'<span class="mut">None yet</span>'}</div><h4>Missing</h4><div class="kws">${r.miss.map(k=>`<span class="kw no">${esc(kshow(k))}</span>`).join('')||'<span class="mut">Nothing missing</span>'}</div><p class="mut">Add a missing keyword only if it is true for you. If it isn’t, prepare an honest answer for it in Prep for a job.</p>`:''}
+<h4>Format</h4><ul class="checks">${r.ch.map(([ok,l,fixit])=>`<li class="${ok?'ok':'no'}"><b>${ok?'✓':'✗'}</b> ${esc(l)}${ok?'':`<span class="mut"> — ${esc(fixit)}</span>`}</li>`).join('')}</ul></div>`}
+let cvShown=null;
+function cvPreview(c,label){cvShown=c;$('cvPrevL').textContent=label||'Master CV';
+$('cvPrev').innerHTML=`<h2>${esc(c.name)}</h2><p class="ct">${[c.headline,c.location,c.email,c.phone,c.links].filter(Boolean).map(esc).join(' · ')}</p>
+${c.summary?`<h4>Summary</h4><p>${esc(c.summary)}</p>`:''}${c.exp.length?`<h4>Experience</h4>${c.exp.map(e=>`<p class="rl"><b>${esc(e.role)}</b>, ${esc(e.co)}${e.loc?`, ${esc(e.loc)}`:''}<span>${esc(e.dates)}</span></p><ul>${lines(e.bullets).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}`:''}
+${c.skills?`<h4>Skills</h4>${lines(c.skills).map(x=>`<p>${esc(x)}</p>`).join('')}`:''}${c.projects.length?`<h4>Projects</h4>${c.projects.map(p=>`<p><b>${esc(p.name)}</b>: ${esc(p.desc)}</p>`).join('')}`:''}
+${c.edu.length?`<h4>Education</h4>${c.edu.map(e=>`<p class="rl"><b>${esc(e.degree)}</b>, ${esc(e.school)}<span>${esc(e.dates)}</span></p>`).join('')}`:''}${c.certs?`<h4>Certifications</h4>${lines(c.certs).map(x=>`<p>${esc(x)}</p>`).join('')}`:''}${c.langs?`<h4>Languages</h4><p>${esc(c.langs)}</p>`:''}`}
+const FIELDS=[['name','Full name'],['headline','Headline (target role)'],['email','Email'],['phone','Phone'],['location','Location'],['links','Links (LinkedIn, GitHub)']];
+function renderCVEditor(){const c=S.cv;$('cvSample').textContent=c.sample?'This is a made-up example. Replace it with your own details, or clear it.':'';
+$('cvEd').innerHTML=`<div class="grid" style="gap:10px">${FIELDS.map(([k,l])=>`<div><label for="cv_${k}">${l}</label><input id="cv_${k}" data-f="${k}" value="${esc(c[k])}"></div>`).join('')}</div>
+<label for="cv_summary">Summary</label><textarea id="cv_summary" data-f="summary">${esc(c.summary)}</textarea>
+<h4>Experience</h4>${c.exp.map((e,i)=>`<div class="cvblk"><div class="grid" style="gap:8px"><div><label>Role</label><input data-l="exp" data-i="${i}" data-k="role" value="${esc(e.role)}"></div><div><label>Company</label><input data-l="exp" data-i="${i}" data-k="co" value="${esc(e.co)}"></div><div><label>Dates</label><input data-l="exp" data-i="${i}" data-k="dates" value="${esc(e.dates)}"></div><div><label>Location</label><input data-l="exp" data-i="${i}" data-k="loc" value="${esc(e.loc)}"></div></div><label>Bullets, one per line: start with a verb, add a number</label><textarea data-l="exp" data-i="${i}" data-k="bullets" style="min-height:120px">${esc(e.bullets)}</textarea><button type="button" data-del="exp" data-i="${i}">Remove role</button></div>`).join('')}<button type="button" data-add="exp">Add a role</button>
+<label for="cv_skills">Skills, one group per line (e.g. “Cloud: AWS, Terraform”)</label><textarea id="cv_skills" data-f="skills">${esc(c.skills)}</textarea>
+<h4>Projects</h4>${c.projects.map((pr,i)=>`<div class="cvblk"><label>Name</label><input data-l="projects" data-i="${i}" data-k="name" value="${esc(pr.name)}"><label>What you built</label><textarea data-l="projects" data-i="${i}" data-k="desc">${esc(pr.desc)}</textarea><button type="button" data-del="projects" data-i="${i}">Remove project</button></div>`).join('')}<button type="button" data-add="projects">Add a project</button>
+<h4>Education</h4>${c.edu.map((e,i)=>`<div class="cvblk grid" style="gap:8px"><div><label>Degree</label><input data-l="edu" data-i="${i}" data-k="degree" value="${esc(e.degree)}"></div><div><label>School</label><input data-l="edu" data-i="${i}" data-k="school" value="${esc(e.school)}"></div><div><label>Dates</label><input data-l="edu" data-i="${i}" data-k="dates" value="${esc(e.dates)}"></div><div style="align-self:end"><button type="button" data-del="edu" data-i="${i}">Remove</button></div></div>`).join('')}<button type="button" data-add="edu">Add education</button>
+<label for="cv_certs">Certifications, one per line</label><textarea id="cv_certs" data-f="certs">${esc(c.certs)}</textarea>
+<label for="cv_langs">Languages</label><input id="cv_langs" data-f="langs" value="${esc(c.langs)}">
+<div class="row" style="margin-top:14px"><button type="button" id="cvClear">Start from a blank CV</button></div>`}
+let cvT=null;
+$('cvEd').oninput=e=>{const t=e.target,c=S.cv;if(t.dataset.f)c[t.dataset.f]=t.value;else if(t.dataset.l)c[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;else return;if(c.sample){delete c.sample;$('cvSample').textContent=''}
+cvPreview(c);save();clearTimeout(cvT);cvT=setTimeout(()=>track('cv_edit',{}),4000)};
+$('cvEd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=S.cv;
+if(b.dataset.add){c[b.dataset.add].push(b.dataset.add==='exp'?{co:'',role:'',dates:'',loc:'',bullets:''}:b.dataset.add==='edu'?{school:'',degree:'',dates:''}:{name:'',desc:''});save();renderCVEditor()}
+if(b.dataset.del){const L=c[b.dataset.del],i=+b.dataset.i,[x]=L.splice(i,1);save();renderCVEditor();cvPreview(c);toast('Removed',()=>{L.splice(i,0,x);renderCVEditor()})}
+if(b.id==='cvClear'){const old=S.cv;S.cv={name:'',headline:'',email:'',phone:'',location:'',links:'',summary:'',exp:[{co:'',role:'',dates:'',loc:'',bullets:''}],skills:'',edu:[],certs:'',projects:[],langs:''};save();renderCVEditor();cvPreview(S.cv);toast('Blank CV ready',()=>{S.cv=old;renderCVEditor();cvPreview(S.cv)})}};
+function renderCV(){if(!$('cvEd'))return;if(!document.activeElement||!$('cvEd').contains(document.activeElement))renderCVEditor();if(!cvShown||cvShown===S.cv||!S.cvs.some(v=>v.cv===cvShown))cvPreview(S.cv);
+$('cvVers').innerHTML=S.cvs.length?`<div class="pills">${S.cvs.map(v=>`<span class="x"><button data-v="${v.id}">${esc(v.label)} · ${v.score}/100</button><button data-vd="${v.id}" aria-label="Delete version">×</button></span>`).join('')}</div>`:'<span class="mut">None yet. Tailor your CV to a job to create one.</span>';$('cvTailor').hidden=!AI}
+$('cvVers').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){const v=S.cvs.find(x=>x.id==b.dataset.v);cvPreview(v.cv,v.label);$('cvPrev').scrollIntoView({behavior:'smooth'})}if(b.dataset.vd){const i=S.cvs.findIndex(x=>x.id==b.dataset.vd),[x]=S.cvs.splice(i,1);save();renderCV();toast('Version deleted',()=>S.cvs.splice(i,0,x))}};
+$('cvCheck').onclick=()=>{const r=atsScore(S.cv,$('cvJD').value);$('cvRes').innerHTML=renderAts(r,'Your master CV');track('ats_check',{co:$('cvCo').value.trim()||'a job',score:r.score})};
+const nums=s=>new Set((String(s).match(/\d+(?:[.,]\d+)?%?/g)||[]));
+$('cvTailor').onclick=async()=>{const jd=$('cvJD').value.trim(),co=$('cvCo').value.trim()||'the company',role=$('cvRole').value.trim()||'this role';if(jd.length<80){$('cvSt').textContent='Paste the job description first.';return}
+const before=atsScore(S.cv,jd);$('cvTailor').disabled=true;$('cvSt').textContent='Claude is tailoring your CV…';
+try{const core={headline:S.cv.headline,summary:S.cv.summary,exp:S.cv.exp.map(e=>({role:e.role,co:e.co,dates:e.dates,bullets:lines(e.bullets)})),skills:lines(S.cv.skills),projects:S.cv.projects};
+const r=await AI.json(`You tailor a CV to a job description. Return JSON only: {"headline":"","summary":"","exp":[{"bullets":[""]}],"skills":[""],"projects":[{"name":"","desc":""}],"changes":[""],"gaps":[""]}
+Hard rules:
+- Never add an employer, job title, date, degree, certification, tool, technology, number or achievement that is not in the input CV.
+- "exp" has exactly ${core.exp.length} items, in the same order as the input roles; each item holds only that role's bullets.
+- You may: rewrite the headline and summary for this role; reorder a role's bullets so the most relevant come first; reword a bullet with the job description's terms only where the CV already shows that skill; drop bullets that do not help this role (keep at least 2 per role); reorder skills so matching ones come first.
+- Plain text only: no tables, emojis or markdown.
+- "changes": short list of what you changed. "gaps": requirements of the job the CV does not support; never cover them up.
+Job: ${role} at ${co}
+Keywords the CV lacks: ${before.miss.join(', ')||'none'}
+Job description:
+<<<
+${jd}
+>>>
+CV:
+${JSON.stringify(core)}`,{modelTier:'complex'});
+if(!r||!Array.isArray(r.exp))throw 0;
+const t=structuredClone(S.cv);delete t.sample;t.headline=String(r.headline||t.headline);t.summary=String(r.summary||t.summary);
+t.exp=S.cv.exp.map((e,i)=>({...e,bullets:Array.isArray(r.exp[i]?.bullets)&&r.exp[i].bullets.length?r.exp[i].bullets.map(String).join('\n'):e.bullets}));
+if(Array.isArray(r.skills)&&r.skills.length)t.skills=r.skills.map(String).join('\n');
+if(Array.isArray(r.projects)&&r.projects.length===S.cv.projects.length)t.projects=S.cv.projects.map((p,i)=>({name:p.name,desc:String(r.projects[i]?.desc||p.desc)}));
+const orig=nums(cvText(S.cv)),added=[...nums(cvText(t))].filter(n=>!orig.has(n));const after=atsScore(t,jd);
+const v={id:Date.now(),label:`${co} · ${role}`,date:today(),cv:t,score:after.score,co,role};S.cvs.unshift(v);if(S.cvs.length>20)S.cvs.length=20;
+track('cv_tailor',{co,role,from:before.score,to:after.score});renderCV();cvPreview(t,v.label);
+$('cvRes').innerHTML=`<div class="card" style="margin-top:16px"><h3>Tailored for ${esc(role)} at ${esc(co)}</h3><p class="mut">ATS score ${before.score} → <b>${after.score}</b>. Saved under Tailored versions; check every line before you send it.</p>
+${added.length?`<div class="warn"><b>Check these numbers:</b> ${added.map(esc).join(', ')} did not appear in your master CV. Remove them unless they are true.</div>`:''}
+${Array.isArray(r.changes)&&r.changes.length?`<h4>What changed</h4><ul>${r.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${Array.isArray(r.gaps)&&r.gaps.length?`<h4>Gaps the CV can’t cover honestly</h4><ul>${r.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut">Prepare an honest answer for these in Prep for a job.</p>`:''}
+<div class="row" style="margin-top:12px"><button id="cvTD">Download Word</button><button id="cvTP">Download PDF</button></div></div>`+renderAts(after,'Tailored CV');
+$('cvTD').onclick=()=>cvDownload(t,'docx',v.label);$('cvTP').onclick=()=>cvDownload(t,'pdf',v.label);$('cvSt').textContent=''}
+catch(e){$('cvSt').textContent=e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was not allowed.':'Could not tailor the CV just now. Try again.'}finally{$('cvTailor').disabled=false}};
+function cvBlocks(c){const B=[{k:'name',t:c.name},{k:'ct',t:[c.headline,c.location,c.email,c.phone,c.links].filter(Boolean).join(' · ')}];
+if(c.summary)B.push({k:'sec',t:'Summary'},{k:'p',t:c.summary});if(c.exp.length){B.push({k:'sec',t:'Experience'});for(const e of c.exp){B.push({k:'role',t:`${e.role}, ${e.co}${e.loc?', '+e.loc:''}`,r:e.dates});for(const x of lines(e.bullets))B.push({k:'li',t:x})}}
+if(c.skills){B.push({k:'sec',t:'Skills'});for(const x of lines(c.skills))B.push({k:'p',t:x})}if(c.projects.length){B.push({k:'sec',t:'Projects'});for(const p of c.projects)B.push({k:'p',l:p.name+':',t:p.desc})}
+if(c.edu.length){B.push({k:'sec',t:'Education'});for(const e of c.edu)B.push({k:'role',t:`${e.degree}, ${e.school}`,r:e.dates})}if(c.certs){B.push({k:'sec',t:'Certifications'});for(const x of lines(c.certs))B.push({k:'p',t:x})}if(c.langs)B.push({k:'sec',t:'Languages'},{k:'p',t:c.langs});return B}
+async function buildCvDocx(B){const Z=await loadLib('JSZip'),z=new Z();const r=(t,o={})=>wRun(t,o);
+const P=b=>b.k==='name'?`<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${r(b.t,{b:1,size:40})}</w:p>`:b.k==='ct'?`<w:p><w:pPr><w:spacing w:after="200"/></w:pPr>${r(b.t,{size:19,color:'444444'})}</w:p>`:b.k==='sec'?`<w:p><w:pPr><w:spacing w:before="220" w:after="80"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="999999"/></w:pBdr></w:pPr>${r(b.t.toUpperCase(),{b:1,size:22})}</w:p>`:b.k==='role'?`<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs><w:spacing w:before="120" w:after="40"/></w:pPr>${r(b.t,{b:1})}${b.r?`<w:r><w:tab/></w:r>${r(b.r,{color:'444444'})}`:''}</w:p>`:b.k==='li'?`<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/><w:spacing w:after="40"/></w:pPr>${r('• '+b.t)}</w:p>`:`<w:p><w:pPr><w:spacing w:after="60"/></w:pPr>${b.l?r(b.l+' ',{b:1}):''}${r(b.t)}</w:p>`;
+z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.map(P).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+let fontB64=null;async function fonts(){if(fontB64)return fontB64;const g=async u=>{const b=new Uint8Array(await (await fetch(u)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};fontB64=[await g('fonts/Roboto-Regular.ttf'),await g('fonts/Roboto-Bold.ttf')];return fontB64}
+async function buildCvPdf(B){LIB.jspdf='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';const J=(await loadLib('jspdf')).jsPDF,doc=new J({unit:'pt',format:'a4'});let font='helvetica';
+try{const [rg,bd]=await fonts();doc.addFileToVFS('R.ttf',rg);doc.addFont('R.ttf','Roboto','normal');doc.addFileToVFS('B.ttf',bd);doc.addFont('B.ttf','Roboto','bold');font='Roboto'}catch(e){}
+const W=595.28,H=841.89,M=50,MW=W-2*M;let y=M;
+const put=(t,{size=10.5,bold=false,ind=0,col=[20,20,20],after=3,right=''}={})=>{doc.setFont(font,bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);const ls=doc.splitTextToSize(String(t),MW-ind-(right?90:0));for(let i=0;i<ls.length;i++){if(y+size*1.35>H-M){doc.addPage();y=M}doc.text(ls[i],M+ind,y+size);if(i===0&&right){doc.setFont(font,'normal');doc.setTextColor(70,70,70);doc.text(String(right),W-M,y+size,{align:'right'});doc.setFont(font,bold?'bold':'normal');doc.setTextColor(...col)}y+=size*1.35}y+=after};
+for(const b of B){if(b.k==='name')put(b.t,{size:20,bold:true,after:2});else if(b.k==='ct')put(b.t,{size:9.5,col:[70,70,70],after:8});else if(b.k==='sec'){y+=6;put(b.t.toUpperCase(),{size:11,bold:true,after:0});doc.setDrawColor(150);doc.line(M,y,W-M,y);y+=6}
+else if(b.k==='role')put(b.t,{bold:true,after:2,right:b.r});else if(b.k==='li'){put('•',{after:-10.5*1.35-3});put(b.t,{ind:12,after:2})}else put((b.l?b.l+' ':'')+b.t,{after:3})}
+return doc.output('blob')}
+async function cvDownload(c,kind,label){const st=$('cvSt');st.textContent=kind==='pdf'?'Building the PDF…':'Building the Word file…';
+try{const B=cvBlocks(c),blob=kind==='docx'?await buildCvDocx(B):await buildCvPdf(B);st.textContent='';await saveAs(`${slug(c.name||'CV')}_CV${label?'_'+slug(label):''}.${kind}`,blob)}catch(e){st.textContent='Could not create the file. '+((e&&e.message)||'')}}
+$('cvDocx').onclick=()=>cvDownload(cvShown||S.cv,'docx',cvShown&&cvShown!==S.cv?$('cvPrevL').textContent:'');
+$('cvPdf').onclick=()=>cvDownload(cvShown||S.cv,'pdf',cvShown&&cvShown!==S.cv?$('cvPrevL').textContent:'');
+
 /* companies to watch */
 function renderWatch(){$('wList').innerHTML=S.watch.map((w,i)=>`<span class="pills"><button class="x" data-w="${i}" aria-label="Remove ${esc(w.co)}"><b>${esc(w.co)}</b>${w.url?'<span class="mut">site</span>':''} ×</button></span>`).join('')||'<span class="mut">No companies yet.</span>'}
 $('wForm').onsubmit=e=>{e.preventDefault();const co=$('wCo').value.trim(),url=$('wUrl').value.trim();if(!co)return;if(S.watch.some(w=>norm(w.co)===norm(co))){toast('Already on your list');return}
@@ -589,7 +723,7 @@ case 'prep':return `Prepared for ${d.role} at ${d.co} (${d.n} questions, ${d.gap
 case 'app_add':return `Applied: ${d.role} at ${d.co}${d.via?` (found in ${d.via})`:''}`;case 'app_stage':return `${d.co}: ${d.from} → ${d.to}`;case 'app_nudge':return `Nudged ${d.co}`;case 'app_delete':return `Removed application: ${d.co}`;
 case 'queue_apply':return `Marked to apply: ${d.role} at ${d.co}`;case 'queue_skip':return `Skipped: ${d.role} at ${d.co}`;case 'queue_move':return `Moved ${d.n} role(s) to Applications`;
 case 'watch_add':return `Watching ${d.co}`;case 'watch_remove':return `Stopped watching ${d.co}`;
-case 'download':return `Downloaded ${d.file}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
+case 'download':return `Downloaded ${d.file}`;case 'cv_edit':return 'Edited your master CV';case 'ats_check':return `Checked CV against ${d.co}: ATS ${d.score}/100`;case 'cv_tailor':return `Tailored CV for ${d.role} at ${d.co}: ${d.from} → ${d.to}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
 default:return e.type}}
 function weekCount(types){const from=Date.now()-7*DAYMS;return S.log.filter(e=>types.includes(e.type)&&new Date(e.t)>=from).length}
 function streak(){let n=0;for(let d=new Date();;d=new Date(d-DAYMS)){const k=isoDay(d),v=S.daily[k];if(v&&Object.keys(v).length){n++}else if(n||k!==isoDay(new Date()))break;if(n>365)break}return n}
@@ -602,7 +736,7 @@ const by={};for(const e of S.log.slice(0,200)){const k=e.t.slice(0,10);(by[k]||(
 $('acL').innerHTML=Object.entries(by).map(([k,es])=>`<div class="day"><h3>${new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</h3>${es.map(e=>`<div class="ev"><time>${new Date(e.t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</time><span>${esc(describe(e))}</span></div>`).join('')}</div>`).join('')||'<p class="mut">Nothing yet. Everything you do from now on appears here.</p>'}
 $('acCopy').onclick=()=>{const from=Date.now()-7*DAYMS,ev=S.log.filter(e=>new Date(e.t)>=from);
 const t=`My job search this week\n- Answers practised: ${weekCount(['practice'])}\n- Applications: ${weekCount(['app_add','queue_move'])}\n- Stories written: ${weekCount(['story_add','star'])}\n- Jobs prepared for: ${weekCount(['prep'])}\n- Nudges sent: ${weekCount(['app_nudge'])}\n- Day streak: ${streak()}\n\n`+ev.slice(0,40).map(e=>`${e.t.slice(0,10)} ${describe(e)}`).join('\n');copy(t,'Weekly summary copied')};
-$('acCsv').onclick=()=>saveAs('interview-ops-activity.csv',toCSV(['time','type','what'],S.log.map(e=>({time:e.t,type:e.type,what:describe(e)}))),'text/csv');
+$('acCsv').onclick=()=>saveAs('offerbound-activity.csv',toCSV(['time','type','what'],S.log.map(e=>({time:e.t,type:e.type,what:describe(e)}))),'text/csv');
 
 /* files: Word (.docx) and PDF, in the language the person picks */
 const LANGS=['English','Türkçe','Deutsch','Français','Español','Português','Italiano','Nederlands','Polski','日本語','中文'];

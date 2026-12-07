@@ -1,10 +1,10 @@
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
-# Interview Ops
+# Offerbound
 
 **Daha az başvur, önemli olanlara daha iyi hazırlan.**
 
-Interview Ops, iş aramanın çoğu aracın atladığı kısmı için ücretsiz ve açık kaynak bir araç seti: mülakata hazırlanmak. Hikâyelerini sayaçla ve mülakatçı sesiyle sesli prova edersin, herhangi bir iş ilanını kendi deneyiminden cevaplanmış olası sorulara çevirirsin, başvurularını, dürtmelerini ve takiplerini tek yerde tutarsın.
+Offerbound, iş aramanın çoğu aracın atladığı kısmı için ücretsiz ve açık kaynak bir araç seti: mülakata hazırlanmak. Hikâyelerini sayaçla ve mülakatçı sesiyle sesli prova edersin, herhangi bir iş ilanını kendi deneyiminden cevaplanmış olası sorulara çevirirsin, başvurularını, dürtmelerini ve takiplerini tek yerde tutarsın.
 
 - 🌐 **Web sitesi:** tarayıcıda çalışır, kurulum yok. Verilerin kendi tarayıcında kalır.
 - 🤖 **AI CLI modları:** Claude Code, Codex ve diğer AI kodlama CLI'leri için isteğe bağlı talimatlar: CV uyarlama, günlük başvuru rutini, mock interview ve dahası.
@@ -12,9 +12,9 @@ Interview Ops, iş aramanın çoğu aracın atladığı kısmı için ücretsiz 
 
 ## Neden
 
-İş arayanlar en kötü kısmın başvurudan sonraki sessizlik olduğunu söylüyor, işe alımcılar ise AI ile yazılmış başvurulara boğuluyor. Çözüm daha fazla başvuru değil. Interview Ops daha az ama daha iyi başvuru göndermene, istediğin işleri takip etmene ve mülakata ezberlenmiş elli cevap yerine prova edilmiş beş hikâyeyle girmene yardım eder.
+İş arayanlar en kötü kısmın başvurudan sonraki sessizlik olduğunu söylüyor, işe alımcılar ise AI ile yazılmış başvurulara boğuluyor. Çözüm daha fazla başvuru değil. Offerbound daha az ama daha iyi başvuru göndermene, istediğin işleri takip etmene ve mülakata ezberlenmiş elli cevap yerine prova edilmiş beş hikâyeyle girmene yardım eder.
 
-[career-ops](https://github.com/career-ops-hq/career-ops) gibi iş bulma araçlarını tamamlar: onlar rolü bulup değerlendirmene, Interview Ops mülakatı kazanmana yardım eder.
+[career-ops](https://github.com/career-ops-hq/career-ops) gibi iş bulma araçlarını tamamlar: onlar rolü bulup değerlendirmene, Offerbound mülakatı kazanmana yardım eder.
 
 ## Özellikler
 
@@ -44,8 +44,8 @@ Sadece site: canlı demoyu aç ya da `index.html` dosyasını tarayıcıda aç.
 
 AI CLI ile:
 ```bash
-git clone https://github.com/<github-kullanici-adin>/interview-ops.git
-cd interview-ops
+git clone https://github.com/<github-kullanici-adin>/offerbound.git
+cd offerbound
 cp templates/profile.example.md profile.md
 cp templates/stories.example.md stories.md
 cp templates/cv.example.json cv.json

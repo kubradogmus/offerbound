@@ -1,4 +1,4 @@
-# Interview Ops: instructions for AI coding agents
+# Offerbound: instructions for AI coding agents
 
 You are helping a job seeker run an honest, focused job search. Read `profile.md`, `stories.md` and `cv.json` in the repo root before any task (create them from `templates/` if they are missing, by asking the user questions one at a time).
 

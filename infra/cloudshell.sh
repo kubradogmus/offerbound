@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Set up Offerbound's AWS hosting from AWS CloudShell (already signed in: no access keys needed).
+# Set up Offerbound's AWS hosting from AWS CloudShell (already signed in: no access keys needed),
+# or from a Mac/Linux terminal where the AWS CLI is already configured.
 #
 #   curl -fsSL https://raw.githubusercontent.com/kubradogmus/offerbound/main/infra/cloudshell.sh | BUDGET_EMAIL=you@example.com bash
 #
@@ -23,7 +24,8 @@ say "2/5 Installing Terraform ${TF_VERSION}"
 mkdir -p "$HOME/bin"; export PATH="$HOME/bin:$PATH"
 if ! terraform version 2>/dev/null | grep -q "v${TF_VERSION}"; then
   case "$(uname -m)" in aarch64|arm64) ARCH=arm64 ;; *) ARCH=amd64 ;; esac
-  curl -fsSLo /tmp/tf.zip "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_${ARCH}.zip"
+  case "$(uname -s)" in Darwin) OS=darwin ;; *) OS=linux ;; esac   # CloudShell is Linux; this also runs on a Mac
+  curl -fsSLo /tmp/tf.zip "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_${OS}_${ARCH}.zip"
   unzip -oq /tmp/tf.zip -d "$HOME/bin" && rm /tmp/tf.zip
 fi
 terraform version | head -1

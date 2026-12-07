@@ -883,6 +883,8 @@ b.textContent='Saved as draft';track('draft_saved',{co:x.company||x.m.from});toa
 catch(err){b.disabled=false;toast(err&&err.code==='approval_required'?'Gmail drafts need your approval: click again to allow it.':'Could not save the draft. Copy it instead.')}}};
 $('ibTz').textContent='Times in '+TZ;
 
+/* test hook: only when a test sets window.__OB_TEST__ */
+if(window.__OB_TEST__)window.__OB={get S(){return S},fix,setStage,dupCheck,jdKeywords,hasKw,cvChecks,atsScore,cvText,slug,toStar,famOf,parseCSV,toCSV,localISO,STAGES,QS,CATS};
 /* start: connect to Claude's account storage, voice and AI when this page runs inside Claude */
 caps();
 (async()=>{if(!window.claude||typeof window.claude.use!=='function'){setSync('Saved in this browser');return}

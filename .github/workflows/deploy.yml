@@ -3,11 +3,11 @@ name: Deploy site to AWS
 on:
   push:
     branches: [main]
-    paths: ["index.html", ".github/workflows/deploy.yml"]
+    paths: ["index.html", "fonts/**", "scripts/build.js", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
-  id-token: write   # lets GitHub get short-lived AWS credentials (OIDC)
+  id-token: write   # lets GitHub get short-lived AWS credentials (OIDC), no stored keys
   contents: read
 
 concurrency:
@@ -20,12 +20,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check the page is valid HTML with a script that parses
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Tests must pass before anything is deployed
         run: |
-          test -s index.html
-          grep -q '<!DOCTYPE html>' index.html
-          node -e "const h=require('fs').readFileSync('index.html','utf8');const m=h.match(/<script>\n\{([\s\S]*)\}\n<\/script>/);if(!m)process.exit(1);new Function(m[1]);console.log('script parses')"
+          npx playwright install --with-deps chromium
+          npm test
+      - run: npm run build
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -34,9 +38,10 @@ jobs:
 
       - name: Upload
         run: |
-          aws s3 cp index.html "s3://${{ vars.SITE_BUCKET }}/index.html" \
-            --content-type "text/html; charset=utf-8" \
-            --cache-control "public, max-age=60"
+          aws s3 sync dist/fonts "s3://${{ vars.SITE_BUCKET }}/fonts" --delete \
+            --content-type font/ttf --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp dist/index.html "s3://${{ vars.SITE_BUCKET }}/index.html" \
+            --content-type "text/html; charset=utf-8" --cache-control "public, max-age=60"
 
       - name: Refresh CloudFront
         run: |

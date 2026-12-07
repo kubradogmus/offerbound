@@ -1,0 +1,25 @@
+{
+  "name": "offerbound",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source job search and interview prep: practise out loud, tailor your CV honestly, track every application.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "playwright test",
+    "test:unit": "playwright test tests/unit.spec.js",
+    "test:app": "playwright test tests/app.spec.js",
+    "check": "node scripts/build.js --check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kubradogmus/offerbound"
+  }
+}

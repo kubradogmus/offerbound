@@ -12,7 +12,7 @@
    PICTURE: the live practice card (question, timer ring, matched story) opens the page
    COLOUR and TYPE: sky field #4fb3e8, white, ink #10223a, orange #ff7a1a for the clock; Outfit + Inter
    LAYOUT: colour band with tabs, one working card per view, stacks below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#12304f);--card:light-dark(#ffffff,#132238);--line:light-dark(#d5e3ee,#24405e);--soft:light-dark(#eef6fb,#0f1d30);--mut:light-dark(#4b6077,#9fb3c8);--hot:#ff7a1a}
+:root{color-scheme:light dark;--g-green:light-dark(#2e7d32,#86c98a);--g-greenbg:light-dark(#e5f4e4,#1f3322);--g-red:light-dark(#c0392b,#ef8a7e);--g-redbg:light-dark(#fbebeb,#3a2222);--g-amber:light-dark(#a5660a,#e3b25e);--g-amberbg:light-dark(#f9eeda,#3a2f1a);--g-gray:light-dark(#62615c,#bdbcb6);--g-graybg:light-dark(#f0efec,#2b2b2e);--g-blue:light-dark(#2f5f98,#8fb7e6);--g-bluebg:light-dark(#e7f1fb,#1d2a3a);--g-slate:light-dark(#4b6077,#9fb3c8);--g-slatebg:light-dark(#eef2f6,#1f2833);--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#12304f);--card:light-dark(#ffffff,#132238);--line:light-dark(#d5e3ee,#24405e);--soft:light-dark(#eef6fb,#0f1d30);--mut:light-dark(#4b6077,#9fb3c8);--hot:#ff7a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -62,6 +62,19 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .swc{position:relative;width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -18px #10223a55;touch-action:pan-y;user-select:none;cursor:grab}.swc.done{cursor:default;text-align:center}
 .swc .stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:8px;font:700 18px Outfit,sans-serif;opacity:0;transition:opacity .15s}.swc .yes{right:18px;color:#16a34a}.swc .no{left:18px;color:#c2410c}.swc.r .yes,.swc.l .no{opacity:1}
 @media(prefers-reduced-motion:reduce){.swc{transition:none!important}}
+.tk .kpi{border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;min-height:auto;padding:14px 16px;display:block;font-weight:400}.tk .kpi.on{outline:2px solid var(--ink)}.tk .kpi i{display:block;height:4px;border-radius:2px;margin-top:10px}.tk .kpi span{display:block}
+.months{display:flex;align-items:flex-end;gap:8px;height:160px}.months>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px}.months .st{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}.months em{display:block}.months small{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.addbox summary{cursor:pointer;min-height:28px}.tools{gap:10px;margin-bottom:6px}.chip{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:500}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tgrp{margin-top:18px}.tgrp h3{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.tcard{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;min-height:auto;font-weight:400;cursor:pointer;gap:2px}.tcard:hover{box-shadow:0 6px 18px -10px #10223a55}
+.tcard .co{font-weight:600;font-size:15px}.tcard .ro{color:var(--mut);font-size:14px;margin-bottom:6px}.tcard .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.pill{background:var(--soft);padding:2px 8px;border-radius:6px}.pill.due{background:var(--hot);color:#10223a;font-weight:600}
+.tcard .no{font-size:13px;color:var(--mut);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.steps{display:flex;gap:3px;margin:4px 0 8px}.steps s{flex:1;height:5px;border-radius:3px;background:var(--soft);text-decoration:none}.steps s.d{background:var(--c)}
+.qbank summary{cursor:pointer}.qb h3{margin:18px 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}.qb ul{list-style:none;padding:0;margin:0}.qb li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.qb li button{min-height:36px;flex:none}
+.prepgrp{margin-top:22px;font-size:18px;color:var(--mut)}
+#tFun .bar{grid-template-columns:9.5em minmax(0,1fr) 3em;margin:8px 0}#tFun .bar i{height:22px;border-radius:6px;background:var(--ink);box-shadow:0 0 0 0}#tFun .bar{background:linear-gradient(var(--soft),var(--soft)) no-repeat calc(9.5em + 10px) 50%/calc(100% - 9.5em - 3em - 20px) 22px;border-radius:6px}
 .tag.au{background:var(--hot);color:#10223a}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -121,6 +134,9 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <dl class="par" id="pPar"></dl>
 </div>
 </div>
+
+
+<details class="card qbank" id="qbank" style="margin-top:20px"><summary><b>All questions by category</b> <span class="mut" id="qbN"></span></summary><div id="qbList"></div></details>
 </section>
 
 <section class="view" id="v-stories">
@@ -162,9 +178,15 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </section>
 
 <section class="view" id="v-tracker">
-<div class="grid">
-<div class="card">
-<h2>Add an application</h2>
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Applications</h2><p class="mut" id="tSum"></p></div>
+<div class="row"><button id="gScan" class="pri" hidden>Find applications in my Gmail</button><button id="aXlsx">Download Excel</button><label class="btn">Import CSV<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save CSV</button></div></div>
+<p class="mut" id="gSt"></p>
+<div class="kpis tk" id="tK"></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>How far each application got</h3><div class="funnel" id="tFun"></div></div>
+<div class="card"><h3>Applications per month</h3><div class="months" id="tMon"></div><div class="legend" id="tLeg"></div></div>
+</div>
+<details class="card addbox" style="margin-top:16px"><summary><b>Add an application</b></summary>
 <form id="tForm">
 <div class="grid" style="gap:12px">
 <div><label for="tCo">Company</label><input id="tCo" required></div>
@@ -172,18 +194,16 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <div><label for="tDate">Applied on</label><input id="tDate" type="date" required></div>
 <div><label for="tSrc">Channel</label><select id="tSrc"><option>Job board</option><option>LinkedIn</option><option>Company site</option><option>Referral</option><option>Recruiter</option><option>Direct outreach</option><option>Apply routine</option></select></div>
 </div>
-<label><input type="checkbox" id="tWant" style="width:auto;min-height:0"> I really want this one (nudge within 48 hours)</label>
+<label class="chk"><input type="checkbox" id="tWant"> I really want this one (nudge within 48 hours)</label>
 <div id="tDup"></div>
 <div class="row" style="margin-top:14px"><button class="pri" type="submit">Save</button></div>
-</form>
+</form></details>
+<div class="card" style="margin-top:16px">
+<div class="row tools"><input id="tQ" type="search" placeholder="Search company, role, notes…" aria-label="Search applications" style="flex:1 1 220px;width:auto"><div class="row" id="tChips" style="gap:6px"></div><button id="tView">Table view</button></div>
+<div id="tCards"></div>
+<div class="scroll" id="tTableWrap" hidden><table class="stack" id="tTab"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Channel</th><th>Stage</th><th>Nudged</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
-<div class="card"><h2>Funnel</h2><p class="mut" id="tSum"></p><div class="funnel" id="tFun"></div></div>
-</div>
-<div class="scroll"><table class="stack" id="tTab"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Channel</th><th>Stage</th><th>Nudged</th><th></th></tr></thead><tbody></tbody></table></div>
-<p class="mut">A coloured edge marks applications you want that still need a nudge.</p>
-<div class="row"><button id="gScan" class="pri" hidden>Find applications in my Gmail</button><button id="aXlsx">Download Excel</button><label class="btn">Import applications.csv<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save applications.csv</button></div>
-<p class="mut" id="gSt"></p>
-<p class="mut">LinkedIn applications show up here when LinkedIn emails you about them (turn on application emails in LinkedIn’s notification settings). You can also import the job-applications file from LinkedIn’s own data export. This page never logs in to LinkedIn.</p>
+<p class="mut" style="margin-top:12px">Click a card to change its stage, add notes or mark it nudged. An orange “Nudge due” label marks roles you want that still need a follow-up. LinkedIn applications appear when LinkedIn emails you about them (turn on application emails in LinkedIn’s notification settings); you can also import the job-applications file from LinkedIn’s own data export. This page never logs in to LinkedIn.</p>
 </section>
 
 <section class="view" id="v-playbook">
@@ -252,7 +272,7 @@ const KEY='interview-ops-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 const SAMPLE_COS=['Northwind Cloud','Brightpath','Tessera Labs','Orbital Data','Lumen Systems','Harbour Pay','Kestrel AI'];
 function fix(x){x=x&&typeof x==='object'?x:structuredClone(SAMPLE);for(const k of['stories','apps','queue','preps','ratings','log','watch'])if(!Array.isArray(x[k]))x[k]=[];if(!x.daily||typeof x.daily!=='object')x.daily={};
-for(const a of x.apps)if(SAMPLE_COS.includes(a.co)&&a.sample===undefined&&a.id<=4)a.sample=1;for(const q of x.queue)if(SAMPLE_COS.includes(q.co)&&q.sample===undefined&&q.id<=4)q.sample=1;return x}
+for(const a of x.apps){if(a.best===undefined){const i=STAGES.indexOf(a.stage);a.best=i>=0&&i<=4?i:0}}for(const a of x.apps)if(SAMPLE_COS.includes(a.co)&&a.sample===undefined&&a.id<=4)a.sample=1;for(const q of x.queue)if(SAMPLE_COS.includes(q.co)&&q.sample===undefined&&q.id<=4)q.sample=1;return x}
 S=fix(S);
 /* account storage (Claude artifact db), falling back to this browser */
 let DB=null,UID=null,DICT=null,TTS=null,AI=null,DL=null,wT=null,writing=false,again=false;
@@ -337,6 +357,12 @@ const r=S.ratings.slice(-20);$('pAvg').textContent=r.length?`Last ${r.length} an
 $('pStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(rated)S.ratings.pop();rated=n;S.ratings.push({n,t:120-left,q:qi});
 const l=S.log[0];if(l&&(l.type==='practice'||l.type==='rated')&&l.d.q===QS[qi][1]){l.d.rating=n;save();renderActivity()}else track('rated',{q:QS[qi][1],rating:n});stars()};
 
+/* question bank grouped by category and role */
+function renderBank(){const groups=[['Intro & motivation',QS.map((q,i)=>[q,i]).filter(([q])=>q[0]==='intro'&&!q[2]&&!q[4])]].concat(Object.entries(CATS).map(([k,v])=>[v,QS.map((q,i)=>[q,i]).filter(([q])=>q[0]===k&&!q[2]&&!q[4])])).concat(Object.entries(ROLES).filter(([k])=>k).map(([k,v])=>[v,QS.map((q,i)=>[q,i]).filter(([q])=>q[4]===k)])).filter(g=>g[1].length);
+$('qbN').textContent=`(${groups.reduce((a,g)=>a+g[1].length,0)} questions in ${groups.length} groups)`;
+$('qbList').innerHTML=`<div class="qb">${groups.map(([t,qs])=>`<h3>${esc(t)} <span class="badge" style="background:var(--soft)">${qs.length}</span></h3><ul>${qs.map(([q,i])=>`<li><span>${esc(q[1])}</span><button data-qi="${i}">Practise</button></li>`).join('')}</ul>`).join('')}</div>`}
+$('qbList').onclick=e=>{const b=e.target.closest('[data-qi]');if(!b)return;qi=+b.dataset.qi;stop();left=120;rated=0;$('pTr').hidden=true;showQ();scrollTo({top:0,behavior:'smooth'});if($('pAuto').checked)speak()};
+
 /* spoken answer -> STAR with Claude (adds nothing the person did not say) */
 function toStar(text,question){return AI.json(`You turn a job candidate's spoken interview answer into a STAR story.
 Rules:
@@ -378,20 +404,49 @@ if(!AI){$('dlg').close();editStory(null,{a:t});return}const st=$('ssSt');$('ssGo
 runStar(t,'',st).finally(()=>{const b=document.getElementById('ssGo');if(b)b.disabled=false})}};
 
 /* tracker */
-const norm=s=>s.toLowerCase().replace(/\b(ltd|limited|inc|plc|gmbh|llc)\b|[^a-z0-9]/g,'');
+const norm=s=>String(s||'').toLowerCase().replace(/\b(ltd|limited|inc|plc|gmbh|llc)\b|[^a-z0-9]/g,'');
 function dupCheck(){const co=norm($('tCo').value),ro=norm($('tRole').value);const d=co&&S.apps.filter(a=>norm(a.co)===co&&(!ro||norm(a.role).includes(ro)||ro.includes(norm(a.role))));$('tDup').innerHTML=d&&d.length?`<div class="warn">Possible duplicate: you applied to ${esc(d[0].co)} for ${esc(d[0].role)} on ${esc(d[0].date)}.</div>`:''}
 $('tCo').oninput=dupCheck;$('tRole').oninput=dupCheck;
 $('tDate').value=new Date().toISOString().slice(0,10);
-$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',nudged:false});track('app_add',{co:$('tCo').value.trim(),role:$('tRole').value.trim()});$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
+$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',best:0,nudged:false});track('app_add',{co:$('tCo').value.trim(),role:$('tRole').value.trim()});$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
 const due=a=>a.want&&!a.nudged&&a.stage==='Applied'&&(Date.now()-new Date(a.date))/864e5>=1;
-function renderTracker(){const A=[...S.apps].sort((a,b)=>b.date.localeCompare(a.date));
-$('tTab').tBodies[0].innerHTML=A.map(a=>`<tr class="${due(a)?'due':''}"><td><b>${esc(a.co)}</b></td><td>${esc(a.role)}</td><td class="n">${esc(a.date)}</td><td>${esc(a.src)}</td><td><select data-s="${a.id}" aria-label="Stage">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" data-n="${a.id}" aria-label="Nudged" style="width:auto;min-height:24px"${a.nudged?' checked':''}></td><td><button data-x="${a.id}" aria-label="Delete">Delete</button></td></tr>`).join('');
-const n=S.apps.length,reach=st=>S.apps.filter(a=>STAGES.indexOf(a.stage)>=STAGES.indexOf(st)&&!['Rejected','Withdrawn'].includes(a.stage)||(st==='Applied')).length;
-const rows=[['Applied',n],['Screen',reach('Screen')],['Interview',reach('Interview')],['Final',reach('Final')],['Offer',reach('Offer')]];
-$('tFun').innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${n?Math.max(v/n*100,v?3:0):0}%"></i><span>${v}</span></div>`).join('');
-const nd=S.apps.filter(a=>a.nudged),ni=nd.filter(a=>STAGES.indexOf(a.stage)>=2&&STAGES.indexOf(a.stage)<5).length;
-$('tSum').textContent=`${n} applications, ${S.apps.filter(due).length} waiting for a nudge. ${nd.length?`${ni} of ${nd.length} nudged ones reached an interview.`:''}`}
-$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s){const from=a.stage;a.stage=t.value;track('app_stage',{co:a.co,from,to:a.stage})}else{a.nudged=t.checked;if(a.nudged)track('app_nudge',{co:a.co});else save()}renderTracker()};
+const today=()=>new Date().toISOString().slice(0,10);
+function setStage(a,st){const from=a.stage,i=STAGES.indexOf(st);a.stage=st;if(i>=0&&i<=4)a.best=Math.max(a.best||0,i);if(['Rejected','Offer','Withdrawn'].includes(st)&&!a.out)a.out=today();if(!['Rejected','Offer','Withdrawn'].includes(st))a.out='';if(from!==st)track('app_stage',{co:a.co,from,to:st})}
+const TG={prog:{n:'In progress',c:'var(--g-green)',bg:'var(--g-greenbg)'},offer:{n:'Offer',c:'var(--g-blue)',bg:'var(--g-bluebg)'},rint:{n:'Rejected after interview',c:'var(--g-red)',bg:'var(--g-redbg)'},closed:{n:'Closed or withdrawn',c:'var(--g-slate)',bg:'var(--g-slatebg)'},rej:{n:'Rejected without interview',c:'var(--g-amber)',bg:'var(--g-amberbg)'},none:{n:'No response yet',c:'var(--g-gray)',bg:'var(--g-graybg)'}};
+const TORD=['prog','offer','rint','closed','rej','none'];
+const grp=a=>a.stage==='Offer'?'offer':a.stage==='Withdrawn'?'closed':a.stage==='Rejected'?((a.best||0)>=1?'rint':'rej'):a.stage==='Applied'?'none':'prog';
+const lvl=a=>Math.min(4,Math.max(1,(a.best||0)+1,STAGES.indexOf(a.stage)<5?STAGES.indexOf(a.stage)+1:1));
+let tF=null,tQ='',tTable=false;
+const dfmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+function renderTracker(){const A=S.apps,n=A.length,ivw=A.filter(a=>(a.best||0)>=1||['Screen','Interview','Final','Offer'].includes(a.stage)).length;
+$('tSum').textContent=n?`${n} applications · ${Math.round(ivw/n*100)}% reached an interview · ${A.filter(due).length} waiting for a nudge`:'No applications yet. Add one, import a CSV, or find them in your Gmail.';
+$('tK').innerHTML=`<button class="kpi${tF===null?' on':''}" data-k=""><b>${n}</b><span>Total applications</span><i style="width:${n?Math.round(ivw/n*100):0}%;background:var(--ink)"></i></button>`+TORD.map(g=>{const c=A.filter(a=>grp(a)===g).length;return c||g!=='offer'&&g!=='closed'?`<button class="kpi${tF===g?' on':''}" data-k="${g}"><b>${c}</b><span>${TG[g].n}</span><i style="width:${n?Math.max(4,c/n*100):0}%;background:${TG[g].c}"></i></button>`:''}).join('');
+const F=[['Applied',n],['First interview',A.filter(a=>(a.best||0)>=1).length],['Technical round',A.filter(a=>(a.best||0)>=2).length],['Final / onsite',A.filter(a=>(a.best||0)>=3).length],['Offer',A.filter(a=>(a.best||0)>=4||a.stage==='Offer').length]];
+$('tFun').innerHTML=F.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${n?Math.max(v/n*100,v?2:0):0}%"></i><span>${v}</span></div>`).join('');
+const M={};for(const a of A){const m=(a.date||a.out||'').slice(0,7);if(!m)continue;(M[m]||(M[m]={}))[grp(a)]=(M[m][grp(a)]||0)+1}
+const ks=Object.keys(M).sort().slice(-8),mx=Math.max(1,...ks.map(k=>Object.values(M[k]).reduce((x,y)=>x+y,0)));
+$('tMon').innerHTML=ks.map(k=>{const t=Object.values(M[k]).reduce((x,y)=>x+y,0);return `<div><b>${t}</b><span class="st" style="height:${Math.round(t/mx*110)}px">${TORD.filter(g=>M[k][g]).map(g=>`<em style="flex:${M[k][g]};background:${TG[g].c}" title="${TG[g].n}: ${M[k][g]}"></em>`).join('')}</span><small>${new Date(k+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short'})}</small></div>`}).join('')||'<p class="mut">No dates yet.</p>';
+$('tLeg').innerHTML=TORD.map(g=>`<span><i style="background:${TG[g].c}"></i>${TG[g].n}</span>`).join('');
+$('tChips').innerHTML=[['All',null],...TORD.map(g=>[TG[g].n,g])].map(([l,g])=>`<button class="chip${tF===g?' on':''}" data-k="${g||''}">${l}</button>`).join('');
+const match=a=>(!tF||grp(a)===tF)&&(!tQ||`${a.co} ${a.role} ${a.notes||''} ${a.stage} ${a.src}`.toLowerCase().includes(tQ));
+$('tCards').innerHTML=TORD.map(g=>{const rows=A.filter(a=>grp(a)===g&&match(a)).sort((x,y)=>(y.out||y.date||'').localeCompare(x.out||x.date||''));if(!rows.length)return '';
+return `<div class="tgrp"><h3>${TG[g].n} <span class="badge" style="background:${TG[g].bg};color:${TG[g].c}">${rows.length}</span></h3><div class="tcards">${rows.map(a=>`<button class="tcard" data-a="${a.id}" style="--c:${TG[g].c}"><span class="co">${esc(a.co)}</span><span class="ro">${esc(a.role||'Role not stated')}</span>${['prog','rint','offer','closed'].includes(g)?`<span class="steps">${[1,2,3,4].map(i=>`<s class="${i<=lvl(a)?'d':''}"></s>`).join('')}</span>`:''}<span class="meta"><span class="pill">Stage: ${esc(a.stage)}</span>${a.date?`<span class="pill">Applied ${dfmt(a.date)}</span>`:''}${a.out?`<span class="pill">${esc(a.stage)} ${dfmt(a.out)}</span>`:''}${a.src?`<span class="pill">${esc(a.src)}</span>`:''}${due(a)?'<span class="pill due">Nudge due</span>':a.nudged?'<span class="pill">Nudged</span>':''}</span>${a.notes?`<span class="no">${esc(a.notes)}</span>`:''}</button>`).join('')}</div></div>`}).join('')||'<p class="mut" style="padding:20px;text-align:center">No applications match.</p>';
+const T=A.filter(match).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+$('tTab').tBodies[0].innerHTML=T.map(a=>`<tr class="${due(a)?'due':''}"><td><b>${esc(a.co)}</b></td><td>${esc(a.role)}</td><td class="n">${esc(a.date)}</td><td>${esc(a.src)}</td><td><select data-s="${a.id}" aria-label="Stage">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" data-n="${a.id}" aria-label="Nudged" style="width:auto;min-height:24px"${a.nudged?' checked':''}></td><td><button data-x="${a.id}" aria-label="Delete">Delete</button></td></tr>`).join('')}
+$('tK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k||null;tF=tF===k?null:k;renderTracker()};
+$('tChips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;tF=b.dataset.k||null;renderTracker()};
+$('tQ').oninput=e=>{tQ=e.target.value.toLowerCase().trim();renderTracker()};
+$('tView').onclick=()=>{tTable=!tTable;$('tView').textContent=tTable?'Card view':'Table view';$('tCards').hidden=tTable;$('tTableWrap').hidden=!tTable};
+$('tCards').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=S.apps.find(x=>x.id==b.dataset.a);if(!a)return;const f=$('dForm');
+f.innerHTML=`<h2>${esc(a.co)}</h2><p class="mut">${esc(a.role)}${a.date?' · applied '+esc(a.date):''}${a.src?' · '+esc(a.src):''}</p>
+<label for="eSt">Stage</label><select id="eSt">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select>
+<label for="eRole">Role</label><input id="eRole" value="${esc(a.role)}"><label for="eLink">Posting link</label><input id="eLink" value="${esc(a.link||'')}" placeholder="https://…">
+<label for="eNo">Notes</label><textarea id="eNo" placeholder="Who you spoke to, dates, feedback…">${esc(a.notes||'')}</textarea>
+<label class="chk"><input type="checkbox" id="eWant"${a.want?' checked':''}> I really want this one</label><label class="chk"><input type="checkbox" id="eNud"${a.nudged?' checked':''}> I’ve sent a nudge</label>
+<div class="row" style="margin-top:16px"><button class="pri" value="ok">Save</button><button value="cancel" formnovalidate>Cancel</button><button value="del" formnovalidate style="margin-left:auto">Delete</button></div>`;
+f.onsubmit=ev=>{const v=ev.submitter?.value;if(v==='del'){const i=S.apps.indexOf(a);S.apps.splice(i,1);track('app_delete',{co:a.co});renderAll();toast('Application deleted',()=>S.apps.splice(i,0,a));return}if(v!=='ok')return;
+const wasN=a.nudged;a.role=$('eRole').value.trim();a.link=/^https:\/\//.test($('eLink').value.trim())?$('eLink').value.trim():'';a.notes=$('eNo').value;a.want=$('eWant').checked;a.nudged=$('eNud').checked;setStage(a,$('eSt').value);if(a.nudged&&!wasN)track('app_nudge',{co:a.co});else save();renderAll()};$('dlg').showModal()};
+$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s){setStage(a,t.value)}else{a.nudged=t.checked;if(a.nudged)track('app_nudge',{co:a.co});else save()}renderTracker()};
 $('tTab').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=S.apps.findIndex(a=>a.id==b.dataset.x);const [x]=S.apps.splice(i,1);track('app_delete',{co:x.co});renderTracker();toast('Application deleted',()=>S.apps.splice(i,0,x))};
 
 /* playbook */
@@ -439,8 +494,8 @@ for(const x of y)if(!isDup(x.co,x.role))S.apps.unshift({id:nid(S.apps),co:x.co,r
 S.queue=S.queue.filter(x=>x.apply!=='yes');track('queue_move',{n:y.length});renderAll();toast(`${y.length} moved to Applications`,()=>{S.queue=oldQ;S.apps=oldA})};
 $('qIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company)continue;if(S.queue.some(x=>norm(x.co)===norm(r.company)&&norm(x.role)===norm(r.role)))continue;S.queue.push({id:nid(S.queue),found:r.found||'',co:r.company,role:r.role||'',loc:r.location||'',sal:r.salary||'',link:r.link||'',why:r.why_it_matches||'',apply:(r.apply||'').toLowerCase()});n++}track('import',{file:'queue.csv',n});renderQueue();toast(n+' roles imported')});
 $('qOut').onclick=()=>saveFile('queue.csv',toCSV(['found','company','role','location','salary','link','why_it_matches','apply'],S.queue.map(x=>({found:x.found,company:x.co,role:x.role,location:x.loc,salary:x.sal,link:x.link,why_it_matches:x.why,apply:x.apply}))));
-$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:STAGES.includes(r.stage)?r.stage:'Applied',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:r.link||'',notes:r.notes||''});n++}track('import',{file:'applications.csv',n});renderTracker();toast(n+' applications imported, duplicates skipped')});
-$('aOut').onclick=()=>saveFile('applications.csv',toCSV(['date','company','role','channel','stage','want','nudged','cv','link','notes'],S.apps.map(a=>({date:a.date,company:a.co,role:a.role,channel:a.src,stage:a.stage,want:a.want?'yes':'no',nudged:a.nudged?'yes':'no',cv:a.cv,link:a.link,notes:a.notes}))));
+$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;const st=STAGES.includes(r.stage)?r.stage:'Applied',bi=STAGES.indexOf(r.reached);S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:st,best:bi>=0&&bi<=4?bi:Math.max(0,Math.min(4,STAGES.indexOf(st))),out:r.outcome_date||'',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:/^https:\/\//.test(r.link||'')?r.link:'',notes:r.notes||''});n++}track('import',{file:'applications.csv',n});renderTracker();toast(n+' applications imported, duplicates skipped')});
+$('aOut').onclick=()=>saveFile('applications.csv',toCSV(['date','company','role','channel','stage','reached','outcome_date','want','nudged','cv','link','notes'],S.apps.map(a=>({date:a.date,company:a.co,role:a.role,channel:a.src,stage:a.stage,reached:STAGES[a.best||0],outcome_date:a.out||'',want:a.want?'yes':'no',nudged:a.nudged?'yes':'no',cv:a.cv,link:a.link,notes:a.notes}))));
 
 /* prep */
 const STOP=new Set('a an and the of to in for with on at by or as is are be you your we our will from into that this have has able strong experience working work skills knowledge ability using across including within other plus about years year e.g etc'.split(' '));
@@ -468,12 +523,12 @@ return [{l:'Gap:',t:'no story covers this yet.',gap:1},{l:'Honest bridge:',t:'�
 const askList=p=>['What’s slowing the team down most right now?','What would someone in this role have achieved in six months for you to call it a great hire?',`How do you measure success for ${p.role}?`,'What does the next step in the process look like?'];
 const KIND={intro:'Opening',why:'Motivation',role:'Motivation',jd:'From the job description',beh:'Behavioural'};
 function prepBlocks(p){const out=[{k:'h1',t:`${p.role} at ${p.co}`},{k:'m',t:`Interview preparation · ${p.date} · built only from your own STAR stories`}];
-for(const i of p.items){out.push({k:'h3',t:i.q});if(i.req)out.push({k:'m',t:'Requirement: '+i.req});for(const x of ansParts(i,p))out.push({k:'p',l:x.l,t:x.t,gap:x.gap})}
+for(const k of ['intro','why','jd','beh']){const its=p.items.filter(i=>k==='why'?(i.kind==='why'||i.kind==='role'):i.kind===k);if(!its.length)continue;out.push({k:'h2',t:{intro:'Opening',why:'Motivation',jd:'From the job description',beh:'Behavioural'}[k]});for(const i of its){out.push({k:'h3',t:i.q});if(i.req)out.push({k:'m',t:'Requirement: '+i.req});for(const x of ansParts(i,p))out.push({k:'p',l:x.l,t:x.t,gap:x.gap})}}
 out.push({k:'h2',t:'Questions to ask them'});for(const q of askList(p))out.push({k:'p',t:'• '+q});return out}
 function showPrep(p){const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
 $('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions · your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` · ${jd.length-cov} gaps to prepare`:''}.</p>
 <div class="row" style="margin:6px 0 4px"><label for="xLang" class="sr">Language</label><select id="xLang" style="width:auto">${LANGS.map(l=>`<option${l!=='English'&&!AI?' disabled':''}>${l}</option>`).join('')}</select><button id="xDocx">Download Word</button><button id="xPdf">Download PDF</button><span class="mut" id="xSt">${AI?'':'Other languages are available when this page is open inside Claude.'}</span></div>
-${p.items.map(i=>`<div class="qa"><span class="tag">${KIND[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ansParts(i,p).map(x=>`<p${x.gap?' class="gap"':''}>${x.l?`<b>${esc(x.l)}</b> `:''}${esc(x.t)}</p>`).join('')}</div></div>`).join('')}
+${['intro','why','jd','beh'].map(k=>{const its=p.items.filter(i=>k==='why'?(i.kind==='why'||i.kind==='role'):i.kind===k);return its.length?`<h3 class="prepgrp">${{intro:'Opening',why:'Motivation',jd:'From the job description',beh:'Behavioural'}[k]} (${its.length})</h3>`+its.map(i=>`<div class="qa"><span class="tag">${KIND[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ansParts(i,p).map(x=>`<p${x.gap?' class="gap"':''}>${x.l?`<b>${esc(x.l)}</b> `:''}${esc(x.t)}</p>`).join('')}</div></div>`).join(''):''}).join('')}
 <h3 style="margin-top:18px">Questions to ask them</h3><ul>${askList(p).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
 $('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
 $('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
@@ -496,7 +551,7 @@ Prepare me for the interview:
 My stories:
 ${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
 
-function renderAll(){renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
+function renderAll(){renderBank();renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
 /* swipe mode: right = apply, left = skip */
 const FAM=[['DevOps / SRE / Platform',/devops|sre|reliab|platform|infra|cloud eng|kubernetes|terraform/i],['Cloud & technical support',/support|tse|tam|customer|escalat/i],['Data',/data|analyst|bi\b|sql/i],['Security',/secur|soc|iam/i],['Software engineering',/engineer|developer|backend|frontend|full.?stack/i]];
 const famOf=x=>{const t=`${x.role} ${x.why}`;for(const [n,re] of FAM)if(re.test(t))return n;return 'General'};
@@ -602,7 +657,7 @@ st.textContent='';if(!list.length){toast('Your tracker is already up to date');r
 const f=$('dForm');f.innerHTML=`<h2>Found in your Gmail</h2><p class="mut">Tick what to add. Nothing changes until you confirm.</p><div style="max-height:52vh;overflow:auto">${list.map((x,i)=>`<label class="chk" style="align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0"><input type="checkbox" data-g="${i}" checked><span>${x.ex?`<b>Update</b> ${esc(x.co)}: ${esc(x.ex.stage)} → ${esc(x.stage)}`:`<b>New</b> ${esc(x.role||'Role not stated')} at ${esc(x.co)} · ${esc(x.stage)}`}<br><span class="mut">${esc(x.date)} · ${esc(x.src)}</span></span></label>`).join('')}</div>
 <div class="row" style="margin-top:14px"><button class="pri" value="ok">Add to my tracker</button><button value="cancel" formnovalidate>Cancel</button></div>`;
 f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;let n=0,u=0;f.querySelectorAll('input[data-g]:checked').forEach(c=>{const x=list[+c.dataset.g];
-if(x.ex){const from=x.ex.stage;x.ex.stage=x.stage;u++;track('app_stage',{co:x.ex.co,from,to:x.stage})}else{S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:x.date,src:x.src,want:false,stage:x.stage,nudged:false,from:'gmail'});track('app_add',{co:x.co,role:x.role||'role not stated',via:'Gmail'});n++}});renderAll();toast(`${n} added, ${u} updated from Gmail`)};$('dlg').showModal()}
+if(x.ex){setStage(x.ex,x.stage);u++}else{const i=STAGES.indexOf(x.stage);S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:x.date,src:x.src,want:false,stage:x.stage,best:i>=0&&i<=4?i:0,out:['Rejected','Offer'].includes(x.stage)?x.date:'',nudged:false,from:'gmail'});track('app_add',{co:x.co,role:x.role||'role not stated',via:'Gmail'});n++}});renderAll();toast(`${n} added, ${u} updated from Gmail`)};$('dlg').showModal()}
 catch(e){const c=e&&e.code;st.textContent=c==='server_not_connected'?'Connect Gmail in claude.ai Settings → Connectors, then try again.':c==='needs_reauth'?'Reconnect Gmail in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Gmail access wasn’t allowed for this page. Click again to allow it.':c==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not read your Gmail just now. Try again.'}
 finally{$('gScan').disabled=false}}
 $('gScan').onclick=gmailScan;
@@ -610,8 +665,8 @@ $('gScan').onclick=gmailScan;
 /* Excel export */
 LIB.XLSX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 $('aXlsx').onclick=async()=>{try{const X=await loadLib('XLSX');const wb=X.utils.book_new();
-const apps=S.apps.map(a=>({Date:a.date,Company:a.co,Role:a.role,Channel:a.src,Stage:a.stage,Want:a.want?'Yes':'No',Nudged:a.nudged?'Yes':'No',Link:a.link||'',Notes:a.notes||''}));
-const ws=X.utils.json_to_sheet(apps.length?apps:[{Date:'',Company:'',Role:'',Channel:'',Stage:'',Want:'',Nudged:'',Link:'',Notes:''}]);ws['!cols']=[12,24,32,16,12,8,9,40,40].map(w=>({wch:w}));ws['!autofilter']={ref:ws['!ref']};X.utils.book_append_sheet(wb,ws,'Applications');
+const apps=S.apps.map(a=>({Group:TG[grp(a)].n,Date:a.date,Company:a.co,Role:a.role,Channel:a.src,Stage:a.stage,'Furthest stage':STAGES[a.best||0],'Outcome date':a.out||'',Want:a.want?'Yes':'No',Nudged:a.nudged?'Yes':'No',Link:a.link||'',Notes:a.notes||''}));
+const ws=X.utils.json_to_sheet(apps.length?apps:[{Group:'',Date:'',Company:''}]);ws['!cols']=[24,12,24,32,16,12,16,13,8,9,40,60].map(w=>({wch:w}));ws['!autofilter']={ref:ws['!ref']};X.utils.book_append_sheet(wb,ws,'Applications');
 const lg=X.utils.json_to_sheet(S.log.map(e=>({Time:e.t.replace('T',' ').slice(0,16),Type:e.type,What:describe(e)})));lg['!cols']=[{wch:17},{wch:14},{wch:90}];X.utils.book_append_sheet(wb,lg,'Activity');
 const out=X.write(wb,{bookType:'xlsx',type:'array'});await saveAs('Job_Applications_Tracker.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){toast('Could not build the Excel file')}};
 

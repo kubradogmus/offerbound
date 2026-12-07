@@ -50,7 +50,19 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .stars button{min-width:44px;padding:0}.stars button.on{background:var(--hot);border-color:var(--hot);color:#10223a}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
 .list .card h3{margin:8px 0 6px}
-.list .card p{margin:4px 0;font-size:15px}.list .card p.tb{margin-top:8px;font-style:italic;color:var(--mut)}.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0 0}.chk input{width:22px;min-height:22px;flex:none}.tr{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}.tr p{margin:8px 0 0;font-size:15px}.tr mark{background:var(--hot);color:#10223a;border-radius:4px;padding:0 3px}.stats{gap:14px;font-size:14px}.stats b{font-family:Outfit,sans-serif;font-size:20px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:16px;margin:0}.btn:focus-within{outline:3px solid var(--hot);outline-offset:2px}.seg{display:flex;gap:4px}.seg button{min-height:38px;padding:0 12px}.seg button.on{background:var(--ink);color:var(--bg)}.seg button.on.no{background:var(--soft);color:var(--mut)}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}.qa{border-top:1px solid var(--line);padding:16px 0}.qa h3{font-size:19px;margin-bottom:6px}.qa .ans{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px}.qa .ans p{margin:4px 0}.gap{color:var(--hot);font-weight:700}.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:38px}.tag.au{background:var(--hot);color:#10223a}
+.list .card p{margin:4px 0;font-size:15px}.list .card p.tb{margin-top:8px;font-style:italic;color:var(--mut)}.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0 0}.chk input{width:22px;min-height:22px;flex:none}.tr{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}.tr p{margin:8px 0 0;font-size:15px}.tr mark{background:var(--hot);color:#10223a;border-radius:4px;padding:0 3px}.stats{gap:14px;font-size:14px}.stats b{font-family:Outfit,sans-serif;font-size:20px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:16px;margin:0}.btn:focus-within{outline:3px solid var(--hot);outline-offset:2px}.seg{display:flex;gap:4px}.seg button{min-height:38px;padding:0 12px}.seg button.on{background:var(--ink);color:var(--bg)}.seg button.on.no{background:var(--soft);color:var(--mut)}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}.qa{border-top:1px solid var(--line);padding:16px 0}.qa h3{font-size:19px;margin-bottom:6px}.qa .ans{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px}.qa .ans p{margin:4px 0}.gap{color:var(--hot);font-weight:700}.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:38px}.sync{font-size:14px;margin:-8px 0 14px;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}.kpi{background:var(--soft);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-family:Outfit,sans-serif;font-size:32px;line-height:1.1}.kpi span{font-size:14px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:12px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mut)}.days i{display:block;width:100%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--sky);min-height:3px}.days div.today i{background:var(--hot)}
+.day h3{margin:22px 0 6px;font-size:16px;color:var(--mut)}.ev time{white-space:nowrap}.ev{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.ev time{color:var(--mut);font-variant-numeric:tabular-nums}
+.miss{background:light-dark(#fff1e6,#3a2412);border-radius:10px;padding:10px 14px;margin:10px 0}.miss li{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pills .x{min-height:38px;padding:0 10px 0 14px;display:inline-flex;gap:8px;align-items:center}.pills .x b{font-weight:600}
+@media(max-width:600px){.days{gap:3px;height:120px}.days div span{display:none}}
+.swbox{display:grid;place-items:center;padding:10px 0 4px;overflow:hidden}
+.swc{position:relative;width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -18px #10223a55;touch-action:pan-y;user-select:none;cursor:grab}.swc.done{cursor:default;text-align:center}
+.swc .stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:8px;font:700 18px Outfit,sans-serif;opacity:0;transition:opacity .15s}.swc .yes{right:18px;color:#16a34a}.swc .no{left:18px;color:#c2410c}.swc.r .yes,.swc.l .no{opacity:1}
+@media(prefers-reduced-motion:reduce){.swc{transition:none!important}}
+.tag.au{background:var(--hot);color:#10223a}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut)}
@@ -80,8 +92,9 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <body>
 <header class="band top"><div class="wrap">
 <h1>Interview Ops</h1>
-<p class="lead">Rehearse five stories out loud, track every application, and keep the habits that turn applications into offers. Everything you type stays in this browser.</p>
-<nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#playbook">Playbook</a></nav>
+<p class="lead">Rehearse your stories out loud, prepare for each job, track every application and see your progress. Your data is private to you.</p>
+<p id="sync" class="sync">Saved in this browser</p>
+<nav id="nav"><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -90,7 +103,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <div class="grid">
 <div class="card">
 <div class="row" style="justify-content:space-between"><span class="tag" id="pCat"></span>
-<select id="pFilter" aria-label="Question category" style="width:auto"></select></div>
+<div class="row"><select id="pRole" aria-label="Role" style="width:auto"></select><select id="pFilter" aria-label="Question category" style="width:auto"></select></div></div>
 <p class="q" id="pQ"></p>
 <div class="clock"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="46" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="54" cy="54" r="46" fill="none" stroke="var(--hot)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 54 54)" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
 <div><b id="pTime">2:00</b><div class="mut">Aim for under two minutes, out loud.</div></div></div>
@@ -98,7 +111,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <label class="chk"><input type="checkbox" id="pAuto"> Interviewer voice: read each new question aloud</label>
 <label class="chk"><input type="checkbox" id="pMic"> Transcribe my answer while the timer runs</label>
 <div id="pVoice" class="mut"></div>
-<div id="pTr" class="tr" hidden><div class="row stats" id="pStats"></div><p id="pText"></p></div>
+<div id="pTr" class="tr" hidden><div class="row stats" id="pStats"></div><p id="pText"></p><div class="row" id="pStarRow" hidden style="margin-top:10px"><button id="pStar" class="pri">Turn my answer into STAR</button><span class="mut" id="pStarSt"></span></div></div>
 <label>How did that go?</label>
 <div class="row stars" id="pStars"></div>
 <p class="mut" id="pAvg"></p>
@@ -111,7 +124,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </section>
 
 <section class="view" id="v-stories">
-<div class="row" style="justify-content:space-between"><div><h2>Your story bank</h2><p class="mut">Five or six STAR stories (Situation, Task, Action, Result) cover most behavioural questions. End each with a tie-back: one line that links it to the role. The first six are the author’s real stories with names and confidential details removed; the rest are illustrative examples from other roles. Edit or delete any of them.</p></div><button class="pri" id="sAdd">Add story</button></div>
+<div class="row" style="justify-content:space-between"><div><h2>Your story bank</h2><p class="mut">Five or six STAR stories (Situation, Task, Action, Result) cover most behavioural questions. End each with a tie-back: one line that links it to the role. The first six are the author’s real stories with names and confidential details removed; the rest are illustrative examples from other roles. Edit or delete any of them.</p></div><div class="row"><button id="sSpeak" class="hot" hidden>Tell a story out loud</button><button class="pri" id="sAdd">Add story</button></div></div>
 <div class="list" id="sList"></div>
 </section>
 
@@ -130,10 +143,22 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 
 <section class="view" id="v-queue">
 <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Job queue</h2><p class="mut" style="max-width:70ch">Roles your apply routine found. Mark the ones you want with <b>Apply</b>. With <code>auto_submit: selected</code>, the routine applies to every marked role on its next run and moves it to Applications. Import the routine’s <code>data/queue.csv</code>, choose, then save it back.</p></div>
-<div class="row"><label class="btn">Import queue.csv<input type="file" accept=".csv,text/csv" id="qIn" hidden></label><button id="qOut" class="pri">Save queue.csv</button></div></div>
-<p id="qSum" class="mut"></p>
+<div class="row"><button id="qMode" class="hot">Swipe mode</button><label class="btn">Import queue.csv<input type="file" accept=".csv,text/csv" id="qIn" hidden></label><button id="qOut" class="pri">Save queue.csv</button></div></div>
+<div id="qSwWrap" hidden><p class="mut">Swipe right (or press →) to apply, left (←) to skip. Marked roles are applied to by your routine with the matching CV.</p><p class="mut" id="qSwN"></p><div id="qSw" class="swbox"></div></div>
+<div id="qListWrap"><p id="qSum" class="mut"></p>
 <div class="scroll"><table class="stack" id="qTab"><thead><tr><th>Found</th><th>Company</th><th>Role</th><th>Location</th><th>Why it matches</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
-<div class="row" style="margin-top:14px"><button id="qAll">Apply to all undecided</button><button id="qMove">Move “Apply” rows to Applications</button></div>
+<div class="row" style="margin-top:14px"><button id="qAll">Apply to all undecided</button><button id="qMove">Move “Apply” rows to Applications</button></div></div>
+<div class="card" style="margin-top:22px"><h3>Companies to watch</h3><p class="mut">The server version will check these companies’ career pages every day and add new matching roles to this queue. A careers page link helps.</p>
+<form id="wForm" class="row"><input id="wCo" aria-label="Company" placeholder="Company" required style="flex:1 1 180px;width:auto"><input id="wUrl" aria-label="Careers page link" placeholder="Careers page link (optional)" style="flex:2 1 260px;width:auto"><button class="pri">Add</button></form>
+<div class="pills" id="wList" style="margin-top:12px"></div></div>
+</section>
+
+<section class="view" id="v-activity">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Activity</h2><p class="mut" style="max-width:70ch">Everything you do here is logged for you: practice answers, stories, job preps, applications, nudges and downloads. It is stored privately in your account; nobody else can see it.</p></div>
+<div class="row"><button id="acCopy">Copy weekly summary</button><button id="acCsv">Download as CSV</button></div></div>
+<div class="kpis" id="acK"></div>
+<div class="card" style="margin-top:18px"><h3>Last 14 days</h3><div class="days" id="acD"></div></div>
+<div id="acL" style="margin-top:8px"></div>
 </section>
 
 <section class="view" id="v-tracker">
@@ -156,7 +181,9 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </div>
 <div class="scroll"><table class="stack" id="tTab"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Channel</th><th>Stage</th><th>Nudged</th><th></th></tr></thead><tbody></tbody></table></div>
 <p class="mut">A coloured edge marks applications you want that still need a nudge.</p>
-<div class="row"><label class="btn">Import applications.csv<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save applications.csv</button></div>
+<div class="row"><button id="gScan" class="pri" hidden>Find applications in my Gmail</button><button id="aXlsx">Download Excel</button><label class="btn">Import applications.csv<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save applications.csv</button></div>
+<p class="mut" id="gSt"></p>
+<p class="mut">LinkedIn applications show up here when LinkedIn emails you about them (turn on application emails in LinkedIn’s notification settings). You can also import the job-applications file from LinkedIn’s own data export. This page never logs in to LinkedIn.</p>
 </section>
 
 <section class="view" id="v-playbook">
@@ -179,8 +206,8 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 <label for="mLen">Length</label><select id="mLen"><option>30-minute screen</option><option>60-minute technical round</option><option>90-minute onsite</option></select>
 <label for="mLang">Feedback language</label><input id="mLang" value="English">
 <div class="row" style="margin-top:12px"><button class="pri" id="mCopy">Copy prompt with my stories</button></div></div>
-<div class="card"><h2>Your data</h2><p class="mut">Stored only in this browser. Copy it out to back it up or move it to another device.</p>
-<div class="row"><button id="dExp">Copy backup</button><button id="dImp">Restore from backup</button><button id="dReset">Reset to sample</button></div></div>
+<div class="card"><h2>Your data</h2><p class="mut">Saved privately to your account when you open this inside Claude, otherwise in this browser. Copy a backup any time.</p>
+<div class="row"><button id="dExp">Copy backup</button><button id="dImp">Restore from backup</button></div><div class="row" style="margin-top:10px"><button id="dClrApps">Remove sample applications</button><button id="dClrStories">Remove example stories</button><button id="dReset">Reset to sample</button></div></div>
 </div>
 </section>
 
@@ -212,19 +239,30 @@ const SAMPLE={stories:[
 {id:8,src:'sample',title:'Two dashboards, two answers',cat:'conflict',s:'Data analyst. Sales and Finance reported different monthly revenue from two dashboards, and both teams said theirs was right.',t:'Get one agreed number before the board meeting.',a:'I traced both queries line by line: one counted refunds in the month of sale, the other in the month of refund. I wrote a one-page definition with both leads and rebuilt a single shared metric.',r:'One number went to the board, and the definition became the company standard.',c:'Most data arguments are definition arguments.'},
 {id:9,src:'sample',title:'A first job with no experience',cat:'win',s:'Graduate, university project. Our team of five had six weeks to build a booking app, and nobody had planned the work.',t:'Get the team delivering without being the official lead.',a:'I split the work into weekly goals on a shared board, set up a 15-minute check-in twice a week and took the backend myself.',r:'We delivered a week early and got the highest grade in the module.',c:'I create structure when a team needs it.'}],
 apps:[
-{id:1,co:'Northwind Cloud',role:'Platform Engineer',date:'2026-11-18',src:'LinkedIn',want:true,stage:'Interview',nudged:true},
-{id:2,co:'Brightpath',role:'SRE',date:'2026-11-27',src:'Job board',want:true,stage:'Applied',nudged:false},
-{id:3,co:'Tessera Labs',role:'Cloud Support Engineer',date:'2026-11-20',src:'Direct outreach',want:false,stage:'Screen',nudged:false},
-{id:4,co:'Orbital Data',role:'DevOps Engineer',date:'2026-11-10',src:'Company site',want:false,stage:'Rejected',nudged:false}],ratings:[],queue:[
-{id:1,found:'2026-12-02',co:'Lumen Systems',role:'Site Reliability Engineer',loc:'Dublin, hybrid',sal:'EUR 70\u201385k',link:'',why:'AWS, on-call, Python automation',apply:''},
-{id:2,found:'2026-12-02',co:'Harbour Pay',role:'Cloud Support Engineer',loc:'Remote, EU',sal:'',link:'',why:'Database troubleshooting, customer escalations',apply:'yes'},
-{id:3,found:'2026-12-01',co:'Kestrel AI',role:'Platform Engineer',loc:'Dublin',sal:'EUR 80\u201395k',link:'',why:'IaC, CI/CD, AI platform',apply:''},
-{id:4,found:'2026-12-01',co:'Northwind Cloud',role:'Platform Engineer (AWS, EKS)',loc:'Dublin',sal:'',link:'',why:'Possible duplicate of an existing application',apply:'no'}]};
+{sample:1,id:1,co:'Northwind Cloud',role:'Platform Engineer',date:'2026-11-18',src:'LinkedIn',want:true,stage:'Interview',nudged:true},
+{sample:1,id:2,co:'Brightpath',role:'SRE',date:'2026-11-27',src:'Job board',want:true,stage:'Applied',nudged:false},
+{sample:1,id:3,co:'Tessera Labs',role:'Cloud Support Engineer',date:'2026-11-20',src:'Direct outreach',want:false,stage:'Screen',nudged:false},
+{sample:1,id:4,co:'Orbital Data',role:'DevOps Engineer',date:'2026-11-10',src:'Company site',want:false,stage:'Rejected',nudged:false}],ratings:[],queue:[
+{sample:1,id:1,found:'2026-12-02',co:'Lumen Systems',role:'Site Reliability Engineer',loc:'Dublin, hybrid',sal:'EUR 70\u201385k',link:'',why:'AWS, on-call, Python automation',apply:''},
+{sample:1,id:2,found:'2026-12-02',co:'Harbour Pay',role:'Cloud Support Engineer',loc:'Remote, EU',sal:'',link:'',why:'Database troubleshooting, customer escalations',apply:'yes'},
+{sample:1,id:3,found:'2026-12-01',co:'Kestrel AI',role:'Platform Engineer',loc:'Dublin',sal:'EUR 80\u201395k',link:'',why:'IaC, CI/CD, AI platform',apply:''},
+{sample:1,id:4,found:'2026-12-01',co:'Northwind Cloud',role:'Platform Engineer (AWS, EKS)',loc:'Dublin',sal:'',link:'',why:'Possible duplicate of an existing application',apply:'no'}]};
 const STAGES=['Applied','Screen','Interview','Final','Offer','Rejected','Withdrawn'];
 const KEY='interview-ops-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
-if(!S)S=structuredClone(SAMPLE);if(!S.queue)S.queue=[];if(!S.preps)S.preps=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SAMPLE_COS=['Northwind Cloud','Brightpath','Tessera Labs','Orbital Data','Lumen Systems','Harbour Pay','Kestrel AI'];
+function fix(x){x=x&&typeof x==='object'?x:structuredClone(SAMPLE);for(const k of['stories','apps','queue','preps','ratings','log','watch'])if(!Array.isArray(x[k]))x[k]=[];if(!x.daily||typeof x.daily!=='object')x.daily={};
+for(const a of x.apps)if(SAMPLE_COS.includes(a.co)&&a.sample===undefined&&a.id<=4)a.sample=1;for(const q of x.queue)if(SAMPLE_COS.includes(q.co)&&q.sample===undefined&&q.id<=4)q.sample=1;return x}
+S=fix(S);
+/* account storage (Claude artifact db), falling back to this browser */
+let DB=null,UID=null,DICT=null,TTS=null,AI=null,DL=null,wT=null,writing=false,again=false;
+async function dbWrite(){if(!DB||!UID)return;if(writing){again=true;return}writing=true;
+try{await DB.doc('data/users/'+UID+'/state').set({json:JSON.stringify(S),at:Date.now()});setSync('Saved to your Claude account')}catch(e){if(e&&e.code==='quota_exceeded')setSync('Your account storage is full. Download a backup and remove old items.');else setSync('Could not save to your account just now; kept in this browser.')}
+writing=false;if(again){again=false;dbWrite()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(DB){clearTimeout(wT);wT=setTimeout(dbWrite,800)}};
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t}
+/* activity tracking */
+function track(type,d){const now=new Date(),day=now.toISOString().slice(0,10);S.log.unshift({t:now.toISOString(),type,d:d||{}});if(S.log.length>600)S.log.length=600;const dd=S.daily[day]||(S.daily[day]={});dd[type]=(dd[type]||0)+1;save();if(typeof renderActivity==='function')renderActivity()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
@@ -234,57 +272,117 @@ $('tUndo').onclick=()=>{if(undo){undo();undo=null;save();renderAll()}$('toast').
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){openText('Copy this text',t)}}
 
 /* routing */
-const VIEWS=['practice','prep','stories','queue','tracker','playbook'];
+const VIEWS=['practice','prep','stories','queue','tracker','activity','playbook'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'practice';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);scrollTo(0,0);for(const a of $('nav').children)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page')}
 addEventListener('hashchange',route);
 
 /* practice */
 let qi=0,timer=null,left=120,rated=0;
 $('pFilter').innerHTML='<option value="">All questions</option><option value="intro">Intro</option>'+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-function pool(){const f=$('pFilter').value;const p=QS.map((q,i)=>[q,i]).filter(([q])=>f==='job'?q[2]:!f||q[0]===f);return p.length?p:QS.map((q,i)=>[q,i])}
+function pool(){const f=$('pFilter').value,r=$('pRole').value;let p;if(f==='job')p=QS.map((q,i)=>[q,i]).filter(([q])=>q[2]);else p=QS.map((q,i)=>[q,i]).filter(([q])=>!q[2]&&(r?(q[4]===r||(!q[4]&&q[0]!=='tech')):true)&&(!f||q[0]===f));return p.length?p:QS.map((q,i)=>[q,i]).filter(([q])=>!q[2])}
 function nextQ(){const p=pool();let pick;do{pick=p[Math.floor(Math.random()*p.length)][1]}while(p.length>1&&pick===qi);qi=pick;stop();left=120;rated=0;$('pTr').hidden=true;showQ();if($('pAuto').checked)speak()}
-function showQ(){const [c,q,jco]=QS[qi];$('pCat').textContent=(jco?jco+' \u00b7 ':'')+(c==='intro'?'Intro':CATS[c]);$('pQ').textContent=q;$('pQ').style.animation='none';$('pQ').offsetHeight;$('pQ').style.animation='';
+function showQ(){const [c,q,jco]=QS[qi];$('pCat').textContent=(jco?jco+' \u00b7 ':'')+(QS[qi][4]?ROLES[QS[qi][4]]:(c==='intro'?'Intro':CATS[c]));$('pQ').textContent=q;$('pQ').style.animation='none';$('pQ').offsetHeight;$('pQ').style.animation='';
 const match=(QS[qi][3]&&S.stories.find(s=>s.id===QS[qi][3]))||S.stories.find(s=>s.cat===c)||S.stories[0];$('pStory').innerHTML=S.stories.map(s=>`<option value="${s.id}"${match&&s.id===match.id?' selected':''}>${esc(s.title)}</option>`).join('')||'<option>No stories yet</option>';showPar();tick();stars()}
 function showPar(){const s=S.stories.find(x=>x.id==$('pStory').value);$('pPar').innerHTML=s?`<dt>Situation</dt><dd>${esc(s.s)}</dd><dt>Task</dt><dd>${esc(s.t)}</dd><dt>Action</dt><dd>${esc(s.a)}</dd><dt>Result</dt><dd>${esc(s.r)}</dd><dt>Tie-back</dt><dd>${esc(s.c)}</dd>`:'<dd class="mut">Add a story in the Story bank.</dd>'}
 function tick(){$('pTime').textContent=`${left<0?'-':''}${Math.floor(Math.abs(left)/60)}:${String(Math.abs(left)%60).padStart(2,'0')}`;$('ring').setAttribute('stroke-dashoffset',String(289*(1-Math.max(left,0)/120)));$('pTime').style.color=left<0?'var(--hot)':''}
-/* voice */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='',interim='';
+/* roles */
+const ROLES={'':'All roles',sre:'SRE / DevOps / Platform',support:'Cloud & technical support',backend:'Backend engineer',frontend:'Frontend engineer',data:'Data analyst / engineer',ai:'AI / ML platform',security:'Security engineer',product:'Product manager',design:'System design',newgrad:'Graduate / first job'};
+const RQ={sre:['How do you define and track SLOs for a service?','Walk me through debugging high latency in production.','How would you design an on-call rotation that doesn’t burn people out?','What does a safe deployment look like, and how do you roll back?','How would you cut alert noise in half?','How do you manage infrastructure as code across many teams?','A disk fills up at 3 a.m. What do you do?','How do you run a blameless post-incident review?'],
+support:['A customer says the database is slow. What do you ask first?','How do you handle an upset customer during an outage?','How do you reproduce a customer’s issue?','When do you escalate, and what goes into a good escalation?','Explain a technical problem to a non-technical customer.','You have five urgent tickets. How do you prioritise?','Tell me about a ticket you couldn’t solve and what you did.'],
+backend:['Design a REST API for booking appointments.','How do you make an API idempotent?','How do you handle retries and timeouts between services?','SQL or NoSQL for a new feature: how do you decide?','How would you find a memory leak?','How do you test code that depends on external services?','How do you roll out a database schema change safely?'],
+frontend:['How do you make a page accessible?','A page is slow. How do you find out why?','How do you manage state in a large app?','Explain how the browser renders a page.','How do you test UI components?','How do you show API errors to users?'],
+data:['How do you check that a metric is correct?','Two dashboards disagree. What do you do?','A JOIN produced duplicate rows. How do you debug it?','How would you design an A/B test?','How do you explain a finding to non-technical stakeholders?','How do you handle missing or messy data?'],
+ai:['How do you evaluate an LLM application?','Agent or fixed workflow: how do you decide?','How do you defend against prompt injection?','How would you monitor an AI service in production?','How do you control cost per request?','Explain RAG and where it fails.','A model version changes. How do you know nothing broke?'],
+security:['How would you secure a new cloud account?','Explain least privilege with an example.','A secret leaked into a repository. What do you do?','How do you patch thousands of servers safely?','How do you investigate a suspicious login?','How do you balance security with developer speed?'],
+product:['How do you decide what to build next?','Tell me about a product you shipped and how you measured it.','How do you say no to a stakeholder?','Improve a product you use every day.','How do you work with engineers on trade-offs?','Which metric would you pick for a new feature, and why?'],
+design:['Design a URL shortener.','Design a rate limiter.','Design a notification system.','How would you scale a read-heavy service?','Design a job queue with retries.','How do you design for a dependency that fails?'],
+newgrad:['Tell me about a project you’re proud of.','How do you learn something new quickly?','Tell me about a team that struggled and what you did.','What did you learn from a part-time job or internship?','Tell me about critical feedback you received.','Where do you want to grow in the next two years?']};
+for(const [r,qs] of Object.entries(RQ))for(const q of qs)QS.push(['tech',q,null,null,r]);
+$('pRole').innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+try{$('pRole').value=localStorage.getItem('io-role')||''}catch(e){}
+$('pRole').onchange=()=>{try{localStorage.setItem('io-role',$('pRole').value)}catch(e){}nextQ()};
+
+/* voice: Claude dictation and voice when available, browser speech otherwise */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micOn=false,heard='',interim='',dT=null,lastAns=null;
 const FILL=['um','uh','erm','like','you know','basically','actually','sort of','kind of','i mean'];
-function speak(){try{const u=new SpeechSynthesisUtterance(QS[qi][1]);u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('pVoice').textContent='This browser cannot read aloud.'}}
+function say(text){if(TTS){TTS.speak(text,{language:'en'}).catch(()=>{});return}try{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('pVoice').textContent='This browser cannot read aloud.'}}
+function speak(){say(QS[qi][1])}
 $('pSay').onclick=speak;
-if(!('speechSynthesis' in window)){$('pSay').disabled=true;$('pAuto').disabled=true}
-if(!SR){$('pMic').disabled=true;$('pVoice').textContent='Transcription needs Chrome, Edge or Safari with microphone access. Practising out loud with the timer works everywhere.'}
-try{$('pAuto').checked=localStorage.getItem('io-auto')==='1';$('pMic').checked=localStorage.getItem('io-mic')==='1'&&!!SR}catch(e){}
+function startMic(t){if(DICT){dT=t;micOn=true;DICT.start().catch(e=>{micOn=false;dT=null;t.err&&t.err(e)});return true}
+if(!SR)return false;try{rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;if(e.results[i].isFinal)t.f(x);else it+=x}t.p(it)};
+rec.onerror=e=>t.err&&t.err({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error});
+rec.onend=()=>{if(rec&&micOn)try{rec.start()}catch(_){}};micOn=true;rec.start();return true}catch(e){return false}}
+function stopMic(){micOn=false;if(DICT){DICT.stop().catch(()=>{})}if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}}
+function caps(){const canMic=!!(DICT||SR),canSay=!!(TTS||('speechSynthesis' in window));$('pMic').disabled=!canMic;$('pSay').disabled=!canSay;$('pAuto').disabled=!canSay;
+$('pVoice').textContent=canMic?'':'Transcription needs Chrome, Edge or Safari with microphone access. Practising out loud with the timer works everywhere.';
+try{$('pAuto').checked=canSay&&localStorage.getItem('io-auto')==='1';$('pMic').checked=canMic&&localStorage.getItem('io-mic')==='1'}catch(e){}
+$('sSpeak').hidden=!(DICT||SR||AI);$('gScan').hidden=!(MCP&&AI)}
 $('pAuto').onchange=()=>{try{localStorage.setItem('io-auto',$('pAuto').checked?'1':'0')}catch(e){}};
 $('pMic').onchange=()=>{try{localStorage.setItem('io-mic',$('pMic').checked?'1':'0')}catch(e){}};
 function analyse(){const txt=(heard+' '+interim).trim();const secs=Math.max(120-left,1),words=txt?txt.split(/\s+/).length:0;let n=0;
 let out=esc(txt);for(const f of FILL){const re=new RegExp('\\b'+f+'\\b','gi');out=out.replace(re,m=>{n++;return '<mark>'+m+'</mark>'})}
 $('pStats').innerHTML=`<span><b>${words}</b> words</span><span><b>${Math.round(words/secs*60)}</b> per minute</span><span><b>${n}</b> filler words</span><span><b>${/\d/.test(txt)?'Yes':'No'}</b> number in it</span>`;
-$('pText').innerHTML=out||'<span class="mut">Listening\u2026</span>';$('pTr').hidden=false}
-function listen(){if(!SR||!$('pMic').checked)return;heard='';interim='';try{rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
-rec.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)heard+=' '+t;else interim+=t}analyse()};
-rec.onerror=e=>{$('pVoice').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone access was blocked here. Open the site in its own tab, or keep practising with the timer.':'Transcription stopped: '+e.error};
-rec.onend=()=>{if(timer&&rec)try{rec.start()}catch(e){}};rec.start();analyse()}catch(e){$('pVoice').textContent='Transcription could not start here.'}}
-function stop(){clearInterval(timer);timer=null;$('pStart').textContent='Start answer';if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}}
+$('pText').innerHTML=out||'<span class="mut">Listening…</span>';$('pTr').hidden=false}
+function listen(){if(!$('pMic').checked)return;heard='';interim='';$('pStarRow').hidden=true;
+const ok=startMic({p:t=>{interim=t;analyse()},f:t=>{heard+=' '+t;interim='';analyse()},err:e=>{$('pVoice').textContent=e&&e.code==='not_granted'?'Microphone access was not allowed. Keep practising with the timer.':'Transcription stopped.'}});if(ok)analyse()}
+const fmt=s=>`${Math.floor(Math.abs(s)/60)}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+function afterAnswer(){const secs=120-left,q=qi;if(secs<5)return;setTimeout(()=>{const txt=(heard+' '+interim).trim();lastAns={q,secs,text:txt};
+track('practice',{q:QS[q][1],secs,words:txt?txt.split(/\s+/).length:0});$('pStarRow').hidden=!(AI&&txt.split(/\s+/).length>=20);$('pStarSt').textContent=''},700)}
+function stop(){const was=!!timer;clearInterval(timer);timer=null;$('pStart').textContent='Start answer';if(micOn)stopMic();if(was)afterAnswer()}
 $('pStart').onclick=()=>{if(timer){stop();return}$('pTr').hidden=true;timer=setInterval(()=>{left--;tick()},1000);$('pStart').textContent='Stop';listen()};
 $('pNext').onclick=nextQ;$('pFilter').onchange=nextQ;$('pStory').onchange=showPar;
 function stars(){$('pStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=rated?'on':''}" aria-label="${n} of 5">${n}</button>`).join('');
 const r=S.ratings.slice(-20);$('pAvg').textContent=r.length?`Last ${r.length} answers: average ${(r.reduce((a,b)=>a+b.n,0)/r.length).toFixed(1)} of 5, ${r.filter(x=>x.t>120).length} ran over two minutes.`:'Rate yourself after each answer to see your trend.'}
-$('pStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(rated)S.ratings.pop();rated=n;S.ratings.push({n,t:120-left,q:qi});save();stars()};
+$('pStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(rated)S.ratings.pop();rated=n;S.ratings.push({n,t:120-left,q:qi});
+const l=S.log[0];if(l&&(l.type==='practice'||l.type==='rated')&&l.d.q===QS[qi][1]){l.d.rating=n;save();renderActivity()}else track('rated',{q:QS[qi][1],rating:n});stars()};
+
+/* spoken answer -> STAR with Claude (adds nothing the person did not say) */
+function toStar(text,question){return AI.json(`You turn a job candidate's spoken interview answer into a STAR story.
+Rules:
+- Use ONLY facts the candidate said. Never add tools, numbers, outcomes, names or details they did not say.
+- Fix grammar, drop filler words, keep their meaning and the first person ("I").
+- If Situation, Task, Action or Result is missing or vague, leave that field as an empty string and add a short coaching question for it to "missing".
+- "c" is one short tie-back line, only if it follows from what they said; otherwise "".
+- "cat" is one of: win, mistake, conflict, teamwork, customer, tech.
+- "title" is 3 to 7 words.
+- "tip" is one sentence on how to make the spoken answer stronger next time.
+Return JSON only: {"title":"","cat":"","s":"","t":"","a":"","r":"","c":"","missing":[],"tip":""}
+${question?'Interview question: '+question+'\n':''}Transcript (between the markers):
+<<<
+${text}
+>>>`,{modelTier:'default'})}
+async function runStar(text,question,stEl){if(!AI){editStory(null,{a:text});return}stEl.textContent='Claude is structuring your answer…';
+try{const r=await toStar(text,question);stEl.textContent='';if(!r||typeof r!=='object')throw 0;r.cat=CATS[r.cat]?r.cat:'tech';r.missing=Array.isArray(r.missing)?r.missing.map(String):[];editStory(null,r,true)}
+catch(e){stEl.textContent=e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was not allowed.':'Could not structure that answer. Try again.'}}
+$('pStar').onclick=()=>{if(lastAns)runStar(lastAns.text,QS[lastAns.q][1],$('pStarSt'))};
 
 /* stories */
-function renderStories(){$('sList').innerHTML=S.stories.map(s=>`<article class="card"><div class="row"><span class="tag">${CATS[s.cat]||''}</span>${s.src==='author'?'<span class="tag au">Author\u2019s real story, anonymised</span>':s.src==='sample'?'<span class="tag">Illustrative example</span>':''}</div><h3>${esc(s.title)}</h3><p><b>S</b> ${esc(s.s)}</p><p><b>T</b> ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p class="tb">${esc(s.c)}</p><div class="row" style="margin-top:10px"><button data-e="${s.id}">Edit</button><button data-d="${s.id}">Delete</button></div></article>`).join('')||'<p class="mut">No stories yet. Start with a win, a mistake, a conflict, an incident and a customer story, each in STAR form.</p>'}
-$('sList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)editStory(S.stories.find(s=>s.id==b.dataset.e));if(b.dataset.d){const i=S.stories.findIndex(s=>s.id==b.dataset.d);const [x]=S.stories.splice(i,1);save();renderAll();toast('Story deleted',()=>S.stories.splice(i,0,x))}};
+function renderStories(){$('sList').innerHTML=S.stories.map(s=>`<article class="card"><div class="row"><span class="tag">${CATS[s.cat]||''}</span>${s.src==='author'?'<span class="tag au">Author’s real story, anonymised</span>':s.src==='sample'?'<span class="tag">Illustrative example</span>':s.src==='voice'?'<span class="tag">From your spoken answer</span>':''}</div><h3>${esc(s.title)}</h3><p><b>S</b> ${esc(s.s)}</p><p><b>T</b> ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p class="tb">${esc(s.c)}</p><div class="row" style="margin-top:10px"><button data-e="${s.id}">Edit</button><button data-d="${s.id}">Delete</button></div></article>`).join('')||'<p class="mut">No stories yet. Start with a win, a mistake, a conflict, an incident and a customer story, each in STAR form.</p>'}
+$('sList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)editStory(S.stories.find(s=>s.id==b.dataset.e));if(b.dataset.d){const i=S.stories.findIndex(s=>s.id==b.dataset.d);const [x]=S.stories.splice(i,1);track('story_delete',{title:x.title});renderAll();toast('Story deleted',()=>S.stories.splice(i,0,x))}};
 $('sAdd').onclick=()=>editStory(null);
-function editStory(s){const f=$('dForm');f.innerHTML=`<h2>${s?'Edit story':'New story'}</h2><label for="fT">Title</label><input id="fT" required value="${esc(s?.title)}"><label for="fC">Category</label><select id="fC">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${s?.cat===k?' selected':''}>${v}</option>`).join('')}</select><label for="fS">Situation (one or two sentences)</label><textarea id="fS">${esc(s?.s)}</textarea><label for="fTk">Task (what you had to achieve)</label><textarea id="fTk">${esc(s?.t)}</textarea><label for="fA">Action (put the technical depth here)</label><textarea id="fA">${esc(s?.a)}</textarea><label for="fR">Result (with a number)</label><textarea id="fR">${esc(s?.r)}</textarea><label for="fCl">Tie-back (one line linking it to the role)</label><input id="fCl" value="${esc(s?.c)}"><div class="row" style="margin-top:16px"><button class="pri" value="ok">Save</button><button value="cancel" formnovalidate>Cancel</button></div>`;
-f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;const v={title:$('fT').value.trim(),cat:$('fC').value,s:$('fS').value,t:$('fTk').value,a:$('fA').value,r:$('fR').value,c:$('fCl').value};if(s)Object.assign(s,v);else S.stories.push({id:nid(S.stories),...v});save();renderAll()};$('dlg').showModal()}
+function editStory(s,pre,fromAI){const v=s||pre||{};const f=$('dForm');
+const note=fromAI?`<p class="mut">Claude structured what you said. It added nothing you didn’t say: check every line, then save.</p>${v.missing&&v.missing.length?`<div class="miss"><b>Missing, add it in your own words:</b><ul>${v.missing.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}${v.tip?`<p><b>Tip:</b> ${esc(v.tip)}</p>`:''}`:'';
+f.innerHTML=`<h2>${s?'Edit story':fromAI?'Your answer as a STAR story':'New story'}</h2>${note}<label for="fT">Title</label><input id="fT" required value="${esc(v.title)}"><label for="fC">Category</label><select id="fC">${Object.entries(CATS).map(([k,n])=>`<option value="${k}"${v.cat===k?' selected':''}>${n}</option>`).join('')}</select><label for="fS">Situation (one or two sentences)</label><textarea id="fS">${esc(v.s)}</textarea><label for="fTk">Task (what you had to achieve)</label><textarea id="fTk">${esc(v.t)}</textarea><label for="fA">Action (put the technical depth here)</label><textarea id="fA">${esc(v.a)}</textarea><label for="fR">Result (with a number)</label><textarea id="fR">${esc(v.r)}</textarea><label for="fCl">Tie-back (one line linking it to the role)</label><input id="fCl" value="${esc(v.c)}"><div class="row" style="margin-top:16px"><button class="pri" value="ok">Save to story bank</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;const nv={title:$('fT').value.trim(),cat:$('fC').value,s:$('fS').value,t:$('fTk').value,a:$('fA').value,r:$('fR').value,c:$('fCl').value};
+if(s){Object.assign(s,nv);track('story_edit',{title:nv.title})}else{S.stories.push({id:nid(S.stories),src:fromAI?'voice':'mine',...nv});track(fromAI?'star':'story_add',{title:nv.title})}renderAll()};$('dlg').showModal()}
+$('sSpeak').onclick=()=>{const f=$('dForm');f.innerHTML=`<h2>Tell a story out loud</h2><p class="mut">Say what happened, what you had to do, what you did and how it ended. ${AI?'Claude turns it into STAR without adding anything you didn’t say.':'You can then sort it into STAR yourself.'}</p>
+<div class="row"><button type="button" id="ssMic" class="hot">Start talking</button><span class="mut" id="ssSt"></span></div><label for="ssTx">Your story</label><textarea id="ssTx" style="min-height:180px" placeholder="Or type it here"></textarea>
+<div class="row" style="margin-top:12px"><button type="button" class="pri" id="ssGo">${AI?'Turn into STAR':'Continue'}</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=()=>{if(micOn)stopMic()};$('dlg').showModal();let base='';$('ssMic').hidden=!(DICT||SR);
+$('ssMic').onclick=()=>{if(micOn){stopMic();$('ssMic').textContent='Start talking';$('ssSt').textContent='';return}base=$('ssTx').value.trim();
+const ok=startMic({p:t=>{$('ssTx').value=(base+' '+t).trim()},f:t=>{base=(base+' '+t).trim();$('ssTx').value=base},err:e=>{$('ssSt').textContent=e&&e.code==='not_granted'?'Microphone was not allowed. You can type instead.':'Listening stopped.';$('ssMic').textContent='Start talking'}});
+if(ok){$('ssMic').textContent='Stop';$('ssSt').textContent='Listening…'}};
+$('ssGo').onclick=()=>{if(micOn)stopMic();const t=$('ssTx').value.trim();if(t.split(/\s+/).length<15){$('ssSt').textContent='Say a bit more first: at least a few sentences.';return}
+if(!AI){$('dlg').close();editStory(null,{a:t});return}const st=$('ssSt');$('ssGo').disabled=true;
+runStar(t,'',st).finally(()=>{const b=document.getElementById('ssGo');if(b)b.disabled=false})}};
 
 /* tracker */
 const norm=s=>s.toLowerCase().replace(/\b(ltd|limited|inc|plc|gmbh|llc)\b|[^a-z0-9]/g,'');
 function dupCheck(){const co=norm($('tCo').value),ro=norm($('tRole').value);const d=co&&S.apps.filter(a=>norm(a.co)===co&&(!ro||norm(a.role).includes(ro)||ro.includes(norm(a.role))));$('tDup').innerHTML=d&&d.length?`<div class="warn">Possible duplicate: you applied to ${esc(d[0].co)} for ${esc(d[0].role)} on ${esc(d[0].date)}.</div>`:''}
 $('tCo').oninput=dupCheck;$('tRole').oninput=dupCheck;
 $('tDate').value=new Date().toISOString().slice(0,10);
-$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',nudged:false});save();$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
+$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',nudged:false});track('app_add',{co:$('tCo').value.trim(),role:$('tRole').value.trim()});$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
 const due=a=>a.want&&!a.nudged&&a.stage==='Applied'&&(Date.now()-new Date(a.date))/864e5>=1;
 function renderTracker(){const A=[...S.apps].sort((a,b)=>b.date.localeCompare(a.date));
 $('tTab').tBodies[0].innerHTML=A.map(a=>`<tr class="${due(a)?'due':''}"><td><b>${esc(a.co)}</b></td><td>${esc(a.role)}</td><td class="n">${esc(a.date)}</td><td>${esc(a.src)}</td><td><select data-s="${a.id}" aria-label="Stage">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" data-n="${a.id}" aria-label="Nudged" style="width:auto;min-height:24px"${a.nudged?' checked':''}></td><td><button data-x="${a.id}" aria-label="Delete">Delete</button></td></tr>`).join('');
@@ -293,13 +391,13 @@ const rows=[['Applied',n],['Screen',reach('Screen')],['Interview',reach('Intervi
 $('tFun').innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${n?Math.max(v/n*100,v?3:0):0}%"></i><span>${v}</span></div>`).join('');
 const nd=S.apps.filter(a=>a.nudged),ni=nd.filter(a=>STAGES.indexOf(a.stage)>=2&&STAGES.indexOf(a.stage)<5).length;
 $('tSum').textContent=`${n} applications, ${S.apps.filter(due).length} waiting for a nudge. ${nd.length?`${ni} of ${nd.length} nudged ones reached an interview.`:''}`}
-$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s)a.stage=t.value;else a.nudged=t.checked;save();renderTracker()};
-$('tTab').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=S.apps.findIndex(a=>a.id==b.dataset.x);const [x]=S.apps.splice(i,1);save();renderTracker();toast('Application deleted',()=>S.apps.splice(i,0,x))};
+$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s){const from=a.stage;a.stage=t.value;track('app_stage',{co:a.co,from,to:a.stage})}else{a.nudged=t.checked;if(a.nudged)track('app_nudge',{co:a.co});else save()}renderTracker()};
+$('tTab').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=S.apps.findIndex(a=>a.id==b.dataset.x);const [x]=S.apps.splice(i,1);track('app_delete',{co:x.co});renderTracker();toast('Application deleted',()=>S.apps.splice(i,0,x))};
 
 /* playbook */
 function nudge(){const t=`Hi ${$('nName').value}, I just applied for the ${$('nRole').value} role. ${$('nHook').value} I'd love to hear what the team needs most. Thanks!`;$('nOut').textContent=t;$('nLen').textContent=`${t.length} / 300 characters`;$('nLen').style.color=t.length>300?'var(--hot)':''}
 for(const id of['nName','nRole','nHook'])$(id).oninput=nudge;
-$('nCopy').onclick=()=>copy($('nOut').textContent,'Message copied');
+$('nCopy').onclick=()=>{copy($('nOut').textContent,'Message copied');track('copy',{what:'a nudge message'})};
 $('mCopy').onclick=()=>{const st=S.stories.map(s=>`- ${s.title} (${CATS[s.cat]}): Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
 copy(`You are a realistic interviewer at ${$('mCo').value}, running a ${$('mLen').value} for a ${$('mRole').value} role. Run the interview first, then coach me.
 
@@ -313,33 +411,35 @@ When I type "done", switch to ${$('mLang').value} and give: a 1-5 score for tech
 Never invent experience for me. Only use the stories below, and probe any claim that sounds bigger than them.
 
 My stories:
-${st}`,'Prompt copied')};
+${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
 
 /* data */
 function openText(title,val,onOk){const f=$('dForm');f.innerHTML=`<h2>${esc(title)}</h2><textarea id="fX" style="min-height:240px">${esc(val||'')}</textarea><div class="row" style="margin-top:12px">${onOk?'<button class="pri" value="ok">Restore</button>':''}<button value="cancel" formnovalidate>Close</button></div>`;f.onsubmit=ev=>{if(onOk&&ev.submitter?.value==='ok')onOk($('fX').value)};$('dlg').showModal();$('fX').select()}
 $('dExp').onclick=()=>copy(JSON.stringify(S),'Backup copied');
-$('dImp').onclick=()=>openText('Paste your backup','',v=>{try{const x=JSON.parse(v);if(!Array.isArray(x.stories)||!Array.isArray(x.apps))throw 0;const old=S;S={ratings:[],...x};save();renderAll();toast('Backup restored',()=>{S=old})}catch(e){toast('That backup could not be read')}});
-$('dReset').onclick=()=>{const old=S;S=structuredClone(SAMPLE);save();renderAll();toast('Reset to sample data',()=>{S=old})};
+$('dImp').onclick=()=>openText('Paste your backup','',v=>{try{const x=JSON.parse(v);if(!Array.isArray(x.stories)||!Array.isArray(x.apps))throw 0;const old=S;S=fix({...x});save();renderAll();toast('Backup restored',()=>{S=old})}catch(e){toast('That backup could not be read')}});
+$('dClrApps').onclick=()=>{const oa=S.apps,oq=S.queue;S.apps=S.apps.filter(a=>!a.sample);S.queue=S.queue.filter(q=>!q.sample);save();renderAll();toast('Sample applications removed',()=>{S.apps=oa;S.queue=oq})};
+$('dClrStories').onclick=()=>{const os=S.stories;S.stories=S.stories.filter(s=>s.src!=='sample'&&s.src!=='author');save();renderAll();toast('Example stories removed',()=>{S.stories=os})};
+$('dReset').onclick=()=>{const old=S;S=fix(structuredClone(SAMPLE));save();renderAll();toast('Reset to sample data',()=>{S=old})};
 
 /* csv */
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);const head=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(x=>Object.fromEntries(head.map((k,i)=>[k,(x[i]||'').trim()])))}
 const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const toCSV=(cols,rows)=>[cols.join(','),...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\n')+'\n';
-function saveFile(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(name+' saved')}catch(e){}if(window.top!==window.self)openText(name+': copy and save as '+name,text)}
+async function saveFile(name,text){const ok=await saveAs(name,text,'text/csv');if(!ok&&!DL&&window.top!==window.self)openText(name+': copy and save as '+name,text)}
 function readFile(inp,fn){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{fn(parseCSV(t))}catch(e){toast('That file could not be read')}inp.value=''})}
 
 /* queue */
 const isDup=(co,role)=>S.apps.some(a=>norm(a.co)===norm(co)&&(norm(a.role).includes(norm(role))||norm(role).includes(norm(a.role))));
 function renderQueue(){const Q=S.queue;$('qTab').tBodies[0].innerHTML=Q.map(x=>`<tr><td class="n">${esc(x.found)}</td><td><b>${esc(x.co)}</b>${isDup(x.co,x.role)?'<div class="mut" style="color:var(--hot)">Already in Applications</div>':''}</td><td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.role)}</a>`:esc(x.role)}${x.sal?`<div class="mut">${esc(x.sal)}</div>`:''}</td><td>${esc(x.loc)}</td><td>${esc(x.why)}</td><td><div class="seg" role="group" aria-label="Decision for ${esc(x.co)}"><button data-q="${x.id}" data-v="yes" class="${x.apply==='yes'?'on':''}">Apply</button><button data-q="${x.id}" data-v="no" class="${x.apply==='no'?'on no':''}">Skip</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="mut">The queue is empty. Import the routine\u2019s queue.csv.</td></tr>';
 const y=Q.filter(x=>x.apply==='yes').length,u=Q.filter(x=>!x.apply).length;$('qSum').textContent=`${Q.length} roles found \u00b7 ${y} marked to apply \u00b7 ${u} undecided`}
-$('qTab').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const x=S.queue.find(q=>q.id==b.dataset.q);x.apply=x.apply===b.dataset.v?'':b.dataset.v;save();renderQueue()};
+$('qTab').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const x=S.queue.find(q=>q.id==b.dataset.q);x.apply=x.apply===b.dataset.v?'':b.dataset.v;if(x.apply)track(x.apply==='yes'?'queue_apply':'queue_skip',{co:x.co,role:x.role});else save();renderQueue()};
 $('qAll').onclick=()=>{const old=S.queue.map(x=>x.apply);S.queue.forEach(x=>{if(!x.apply&&!isDup(x.co,x.role))x.apply='yes'});save();renderQueue();toast('Undecided roles marked to apply',()=>S.queue.forEach((x,i)=>x.apply=old[i]))};
 $('qMove').onclick=()=>{const y=S.queue.filter(x=>x.apply==='yes');if(!y.length){toast('No roles marked Apply');return}const oldQ=S.queue,oldA=[...S.apps];const today=new Date().toISOString().slice(0,10);
 for(const x of y)if(!isDup(x.co,x.role))S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:today,src:'Apply routine',want:false,stage:'Applied',nudged:false,link:x.link});
-S.queue=S.queue.filter(x=>x.apply!=='yes');save();renderAll();toast(`${y.length} moved to Applications`,()=>{S.queue=oldQ;S.apps=oldA})};
-$('qIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company)continue;if(S.queue.some(x=>norm(x.co)===norm(r.company)&&norm(x.role)===norm(r.role)))continue;S.queue.push({id:nid(S.queue),found:r.found||'',co:r.company,role:r.role||'',loc:r.location||'',sal:r.salary||'',link:r.link||'',why:r.why_it_matches||'',apply:(r.apply||'').toLowerCase()});n++}save();renderQueue();toast(n+' roles imported')});
+S.queue=S.queue.filter(x=>x.apply!=='yes');track('queue_move',{n:y.length});renderAll();toast(`${y.length} moved to Applications`,()=>{S.queue=oldQ;S.apps=oldA})};
+$('qIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company)continue;if(S.queue.some(x=>norm(x.co)===norm(r.company)&&norm(x.role)===norm(r.role)))continue;S.queue.push({id:nid(S.queue),found:r.found||'',co:r.company,role:r.role||'',loc:r.location||'',sal:r.salary||'',link:r.link||'',why:r.why_it_matches||'',apply:(r.apply||'').toLowerCase()});n++}track('import',{file:'queue.csv',n});renderQueue();toast(n+' roles imported')});
 $('qOut').onclick=()=>saveFile('queue.csv',toCSV(['found','company','role','location','salary','link','why_it_matches','apply'],S.queue.map(x=>({found:x.found,company:x.co,role:x.role,location:x.loc,salary:x.sal,link:x.link,why_it_matches:x.why,apply:x.apply}))));
-$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:STAGES.includes(r.stage)?r.stage:'Applied',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:r.link||'',notes:r.notes||''});n++}save();renderTracker();toast(n+' applications imported, duplicates skipped')});
+$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:STAGES.includes(r.stage)?r.stage:'Applied',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:r.link||'',notes:r.notes||''});n++}track('import',{file:'applications.csv',n});renderTracker();toast(n+' applications imported, duplicates skipped')});
 $('aOut').onclick=()=>saveFile('applications.csv',toCSV(['date','company','role','channel','stage','want','nudged','cv','link','notes'],S.apps.map(a=>({date:a.date,company:a.co,role:a.role,channel:a.src,stage:a.stage,want:a.want?'yes':'no',nudged:a.nudged?'yes':'no',cv:a.cv,link:a.link,notes:a.notes}))));
 
 /* prep */
@@ -358,17 +458,24 @@ const items=[{q:'Tell me about yourself.',kind:'intro'},{q:`Why do you want to w
 for(const l of lines)items.push({q:toQuestion(l),req:l,kind:'jd'});
 for(const [c,q] of [['mistake','Tell me about a mistake you made and what you changed.'],['conflict','Tell me about a disagreement with a colleague or another team.'],['teamwork','Walk me through the last incident or high-pressure moment you handled.']])items.push({q,kind:'beh',cat:c});
 const p={id:Date.now(),co,role,why:$('jWhy').value.trim(),date:new Date().toISOString().slice(0,10),items:items.map(i=>({...i,story:i.kind==='jd'?bestStory(i.req)?.id:i.kind==='beh'?(S.stories.find(s=>s.cat===i.cat)?.id):null}))};
-S.preps=S.preps.filter(x=>!(x.co===co&&x.role===role));S.preps.unshift(p);save();showPrep(p);renderPreps()}
-function showPrep(p){const top=S.stories.find(s=>s.cat==='win')||S.stories[0];
-const ans=i=>{if(i.kind==='intro')return `<p><b>Shape:</b> present role and what you own \u2192 one line of background \u2192 the thing you\u2019re proudest of${top?` (\u201c${esc(top.title)}\u201d: ${esc(top.r)})`:''} \u2192 why ${esc(p.role)} at ${esc(p.co)} is the next step. Under 60 seconds.</p>`;
-if(i.kind==='why')return `<p>${p.why?`Start from what they do: <b>${esc(p.why)}</b>. `:'Name one concrete thing about their product or customers. '}Then link it to a story where you did similar work, and end with what you want to build there.</p>`;
-if(i.kind==='role')return `<p>Pick the two requirements below where you have the strongest stories, say why that work energises you, and finish with: \u201cThat\u2019s why I\u2019d love to do this at ${esc(p.co)}.\u201d</p>`;
-const s=S.stories.find(x=>x.id===i.story);if(s)return `<p><b>Use: ${esc(s.title)}</b></p><p><b>S/T</b> ${esc(s.s)} ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p><b>Tie-back</b> ${esc(s.c)} That\u2019s what I\u2019d bring to ${esc(p.role)} at ${esc(p.co)}.</p>`;
-return `<p class="gap">Gap: no story covers this yet.</p><p>Honest bridge: \u201cI haven\u2019t done this in production. The closest I\u2019ve done is \u2026 Here\u2019s how I\u2019d approach it: \u2026\u201d Then add a story for it in the Story bank.</p>`};
-const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
-$('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions \u00b7 your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` \u00b7 ${jd.length-cov} gaps to prepare`:''}.</p>
-${p.items.map(i=>`<div class="qa"><span class="tag">${{intro:'Opening',why:'Motivation',role:'Motivation',jd:'From the job description',beh:'Behavioural'}[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ans(i)}</div></div>`).join('')}
-<h3 style="margin-top:18px">Questions to ask them</h3><ul><li>What\u2019s slowing the team down most right now?</li><li>What would someone in this role have achieved in six months for you to call it a great hire?</li><li>How do you measure success for ${esc(p.role)}?</li><li>What does the next step in the process look like?</li></ul></div>`;
+S.preps=S.preps.filter(x=>!(x.co===co&&x.role===role));S.preps.unshift(p);if(S.preps.length>30)S.preps.length=30;const g=p.items.filter(i=>i.kind==='jd'&&!i.story).length;track('prep',{co,role,n:p.items.length,gaps:g});showPrep(p);renderPreps()}
+function ansParts(i,p){const top=S.stories.find(s=>s.cat==='win')||S.stories[0];
+if(i.kind==='intro')return [{l:'Shape:',t:`present role and what you own → one line of background → the thing you’re proudest of${top?` (“${top.title}”: ${top.r})`:''} → why ${p.role} at ${p.co} is the next step. Under 60 seconds.`}];
+if(i.kind==='why')return [{l:'',t:(p.why?`Start from what they do: ${p.why}. `:'Name one concrete thing about their product or customers. ')+'Then link it to a story where you did similar work, and end with what you want to build there.'}];
+if(i.kind==='role')return [{l:'',t:`Pick the two requirements below where you have the strongest stories, say why that work energises you, and finish with: “That’s why I’d love to do this at ${p.co}.”`}];
+const s=S.stories.find(x=>x.id===i.story);if(s)return [{l:'Use:',t:s.title},{l:'S/T',t:`${s.s} ${s.t}`.trim()},{l:'A',t:s.a},{l:'R',t:s.r},{l:'Tie-back',t:`${s.c} That’s what I’d bring to ${p.role} at ${p.co}.`.trim()}];
+return [{l:'Gap:',t:'no story covers this yet.',gap:1},{l:'Honest bridge:',t:'“I haven’t done this in production. The closest I’ve done is … Here’s how I’d approach it: …” Then add a story for it in the Story bank.'}]}
+const askList=p=>['What’s slowing the team down most right now?','What would someone in this role have achieved in six months for you to call it a great hire?',`How do you measure success for ${p.role}?`,'What does the next step in the process look like?'];
+const KIND={intro:'Opening',why:'Motivation',role:'Motivation',jd:'From the job description',beh:'Behavioural'};
+function prepBlocks(p){const out=[{k:'h1',t:`${p.role} at ${p.co}`},{k:'m',t:`Interview preparation · ${p.date} · built only from your own STAR stories`}];
+for(const i of p.items){out.push({k:'h3',t:i.q});if(i.req)out.push({k:'m',t:'Requirement: '+i.req});for(const x of ansParts(i,p))out.push({k:'p',l:x.l,t:x.t,gap:x.gap})}
+out.push({k:'h2',t:'Questions to ask them'});for(const q of askList(p))out.push({k:'p',t:'• '+q});return out}
+function showPrep(p){const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
+$('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions · your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` · ${jd.length-cov} gaps to prepare`:''}.</p>
+<div class="row" style="margin:6px 0 4px"><label for="xLang" class="sr">Language</label><select id="xLang" style="width:auto">${LANGS.map(l=>`<option${l!=='English'&&!AI?' disabled':''}>${l}</option>`).join('')}</select><button id="xDocx">Download Word</button><button id="xPdf">Download PDF</button><span class="mut" id="xSt">${AI?'':'Other languages are available when this page is open inside Claude.'}</span></div>
+${p.items.map(i=>`<div class="qa"><span class="tag">${KIND[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ansParts(i,p).map(x=>`<p${x.gap?' class="gap"':''}>${x.l?`<b>${esc(x.l)}</b> `:''}${esc(x.t)}</p>`).join('')}</div></div>`).join('')}
+<h3 style="margin-top:18px">Questions to ask them</h3><ul>${askList(p).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
+$('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
 $('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
 function renderPreps(){$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
 $('jList').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=S.preps.find(x=>x.id==b.dataset.p);$('jCo').value=p.co;$('jRole').value=p.role;$('jWhy').value=p.why||'';showPrep(p)};
@@ -387,9 +494,139 @@ Prepare me for the interview:
 5. End with five questions I should ask them, and the three answers I should rehearse out loud first.
 
 My stories:
-${st}`,'Prompt copied')};
+${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
 
-function renderAll(){renderStories();renderQueue();renderTracker();renderPreps();showQ()}
+function renderAll(){renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
+/* swipe mode: right = apply, left = skip */
+const FAM=[['DevOps / SRE / Platform',/devops|sre|reliab|platform|infra|cloud eng|kubernetes|terraform/i],['Cloud & technical support',/support|tse|tam|customer|escalat/i],['Data',/data|analyst|bi\b|sql/i],['Security',/secur|soc|iam/i],['Software engineering',/engineer|developer|backend|frontend|full.?stack/i]];
+const famOf=x=>{const t=`${x.role} ${x.why}`;for(const [n,re] of FAM)if(re.test(t))return n;return 'General'};
+let swOn=false;
+function renderSwipe(){const box=$('qSw');if(!box)return;const next=S.queue.filter(x=>!x.apply&&!isDup(x.co,x.role));
+$('qSwN').textContent=next.length?`${next.length} to review`:'';
+if(!next.length){box.innerHTML='<div class="swc done"><h3>All caught up</h3><p class="mut">No undecided roles left. Your apply routine adds new ones here.</p></div>';return}
+const x=next[0];box.innerHTML=`<div class="swc" id="swCard" tabindex="0" aria-label="${esc(x.role)} at ${esc(x.co)}. Right arrow to apply, left arrow to skip."><span class="stamp yes">APPLY</span><span class="stamp no">SKIP</span>
+<span class="tag">${esc(x.found)}</span><h3 class="q" style="margin:10px 0 2px">${esc(x.role)}</h3><p style="font-size:19px;margin:0 0 12px"><b>${esc(x.co)}</b> · ${esc(x.loc||'Location not stated')}${x.sal?` · ${esc(x.sal)}`:''}</p>
+<p><b>Why it matches:</b> ${esc(x.why||'–')}</p><p><b>CV to use:</b> ${esc(famOf(x))}</p>${x.link?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener">Open the posting</a></p>`:''}</div>
+<div class="row" style="justify-content:center;margin-top:16px"><button id="swNo" aria-label="Skip">← Skip</button><button id="swYes" class="hot" aria-label="Apply">Apply →</button></div>`;
+const c=$('swCard');let sx=0,dx=0,drag=false;
+const decide=v=>{c.style.transition='transform .25s, opacity .25s';c.style.transform=`translateX(${v==='yes'?600:-600}px) rotate(${v==='yes'?18:-18}deg)`;c.style.opacity='0';x.apply=v;track(v==='yes'?'queue_apply':'queue_skip',{co:x.co,role:x.role});setTimeout(()=>{renderQueue();renderSwipe();const n=document.getElementById('swCard');if(n)n.focus()},230)};
+$('swYes').onclick=()=>decide('yes');$('swNo').onclick=()=>decide('no');
+c.onkeydown=e=>{if(e.key==='ArrowRight')decide('yes');if(e.key==='ArrowLeft')decide('no')};
+c.onpointerdown=e=>{drag=true;sx=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+c.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;c.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;c.classList.toggle('r',dx>40);c.classList.toggle('l',dx<-40)};
+c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=false;if(dx>110)decide('yes');else if(dx<-110)decide('no');else{c.style.transition='transform .2s';c.style.transform='';c.classList.remove('r','l')}}}
+$('qMode').onclick=()=>{swOn=!swOn;$('qMode').textContent=swOn?'List view':'Swipe mode';$('qSwWrap').hidden=!swOn;$('qListWrap').hidden=swOn;if(swOn){renderSwipe();setTimeout(()=>{const c=document.getElementById('swCard');if(c)c.focus()},50)}};
+
+/* companies to watch */
+function renderWatch(){$('wList').innerHTML=S.watch.map((w,i)=>`<span class="pills"><button class="x" data-w="${i}" aria-label="Remove ${esc(w.co)}"><b>${esc(w.co)}</b>${w.url?'<span class="mut">site</span>':''} ×</button></span>`).join('')||'<span class="mut">No companies yet.</span>'}
+$('wForm').onsubmit=e=>{e.preventDefault();const co=$('wCo').value.trim(),url=$('wUrl').value.trim();if(!co)return;if(S.watch.some(w=>norm(w.co)===norm(co))){toast('Already on your list');return}
+S.watch.push({co,url:/^https:\/\//.test(url)?url:''});$('wCo').value=$('wUrl').value='';track('watch_add',{co});renderWatch()};
+$('wList').onclick=e=>{const b=e.target.closest('button[data-w]');if(!b)return;const i=+b.dataset.w;const [x]=S.watch.splice(i,1);track('watch_remove',{co:x.co});renderWatch();toast('Removed',()=>S.watch.splice(i,0,x))};
+
+/* activity */
+const DAYMS=864e5,isoDay=d=>d.toISOString().slice(0,10);
+function describe(e){const d=e.d||{};switch(e.type){
+case 'practice':return `Practised “${d.q}” · ${fmt(d.secs||0)}${d.words?` · ${d.words} words`:''}${d.rating?` · rated ${d.rating}/5`:''}`;
+case 'rated':return `Rated an answer ${d.rating}/5: “${d.q}”`;
+case 'star':return `Turned a spoken answer into a STAR story: ${d.title}`;
+case 'story_add':return `Added a story: ${d.title}`;case 'story_edit':return `Edited a story: ${d.title}`;case 'story_delete':return `Deleted a story: ${d.title}`;
+case 'prep':return `Prepared for ${d.role} at ${d.co} (${d.n} questions, ${d.gaps} gaps)`;
+case 'app_add':return `Applied: ${d.role} at ${d.co}${d.via?` (found in ${d.via})`:''}`;case 'app_stage':return `${d.co}: ${d.from} → ${d.to}`;case 'app_nudge':return `Nudged ${d.co}`;case 'app_delete':return `Removed application: ${d.co}`;
+case 'queue_apply':return `Marked to apply: ${d.role} at ${d.co}`;case 'queue_skip':return `Skipped: ${d.role} at ${d.co}`;case 'queue_move':return `Moved ${d.n} role(s) to Applications`;
+case 'watch_add':return `Watching ${d.co}`;case 'watch_remove':return `Stopped watching ${d.co}`;
+case 'download':return `Downloaded ${d.file}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
+default:return e.type}}
+function weekCount(types){const from=Date.now()-7*DAYMS;return S.log.filter(e=>types.includes(e.type)&&new Date(e.t)>=from).length}
+function streak(){let n=0;for(let d=new Date();;d=new Date(d-DAYMS)){const k=isoDay(d),v=S.daily[k];if(v&&Object.keys(v).length){n++}else if(n||k!==isoDay(new Date()))break;if(n>365)break}return n}
+function renderActivity(){if(!$('acK'))return;const r=S.ratings.slice(-20),avg=r.length?(r.reduce((a,b)=>a+b.n,0)/r.length).toFixed(1):'–';
+const K=[[streak(),'day streak'],[weekCount(['practice']),'answers practised this week'],[weekCount(['app_add','queue_move']),'applications this week'],[weekCount(['story_add','star']),'stories written this week'],[weekCount(['prep']),'jobs prepared this week'],[avg,'average self-rating']];
+$('acK').innerHTML=K.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+const days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*DAYMS),k=isoDay(d),v=S.daily[k]||{};return{k,n:Object.values(v).reduce((a,b)=>a+b,0),lab:d.toLocaleDateString(undefined,{weekday:'narrow'})}});const mx=Math.max(1,...days.map(d=>d.n));
+$('acD').innerHTML=days.map((d,i)=>`<div class="${i===13?'today':''}" title="${d.k}: ${d.n} actions"><i style="height:${Math.round(d.n/mx*100)}%"></i><span>${d.lab}</span></div>`).join('');
+const by={};for(const e of S.log.slice(0,200)){const k=e.t.slice(0,10);(by[k]||(by[k]=[])).push(e)}
+$('acL').innerHTML=Object.entries(by).map(([k,es])=>`<div class="day"><h3>${new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</h3>${es.map(e=>`<div class="ev"><time>${new Date(e.t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</time><span>${esc(describe(e))}</span></div>`).join('')}</div>`).join('')||'<p class="mut">Nothing yet. Everything you do from now on appears here.</p>'}
+$('acCopy').onclick=()=>{const from=Date.now()-7*DAYMS,ev=S.log.filter(e=>new Date(e.t)>=from);
+const t=`My job search this week\n- Answers practised: ${weekCount(['practice'])}\n- Applications: ${weekCount(['app_add','queue_move'])}\n- Stories written: ${weekCount(['story_add','star'])}\n- Jobs prepared for: ${weekCount(['prep'])}\n- Nudges sent: ${weekCount(['app_nudge'])}\n- Day streak: ${streak()}\n\n`+ev.slice(0,40).map(e=>`${e.t.slice(0,10)} ${describe(e)}`).join('\n');copy(t,'Weekly summary copied')};
+$('acCsv').onclick=()=>saveAs('interview-ops-activity.csv',toCSV(['time','type','what'],S.log.map(e=>({time:e.t,type:e.type,what:describe(e)}))),'text/csv');
+
+/* files: Word (.docx) and PDF, in the language the person picks */
+const LANGS=['English','Türkçe','Deutsch','Français','Español','Português','Italiano','Nederlands','Polski','日本語','中文'];
+const LIB={JSZip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',html2pdf:'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'};
+const libs={};function loadLib(g){return libs[g]||(libs[g]=new Promise((ok,no)=>{if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=LIB[g];s.onload=()=>window[g]?ok(window[g]):no(new Error('library missing'));s.onerror=()=>{delete libs[g];no(new Error('could not load '+g))};document.head.appendChild(s)}))}
+async function saveAs(filename,data,mime){if(DL){try{await DL.save({filename,data});track('download',{file:filename});return true}catch(e){if(!e||e.code!=='declined')toast(e&&e.code==='rejected_extension'?'That file type can’t be saved here':'Saving isn’t available here');return false}}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime||'text/plain'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();track('download',{file:filename});return true}catch(e){return false}}
+const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wRun(t,{b,size=22,color}={}){return `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>${b?'<w:b/>':''}${color?`<w:color w:val="${color}"/>`:''}<w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`}
+function wPara(b){const sp=b.k==='h1'?240:b.k==='h2'?160:b.k==='h3'?80:120,before=b.k==='h3'?240:b.k==='h2'?280:0;
+const runs=b.k==='h1'?wRun(b.t,{b:1,size:36}):b.k==='h2'?wRun(b.t,{b:1,size:28}):b.k==='h3'?wRun(b.t,{b:1,size:24}):b.k==='m'?wRun(b.t,{size:18,color:'5A6B7D'}):(b.l?wRun(b.l+' ',{b:1,color:b.gap?'C2410C':undefined}):'')+wRun(b.t);
+return `<w:p><w:pPr><w:spacing w:before="${before}" w:after="${sp}"/></w:pPr>${runs}</w:p>`}
+async function buildDocx(blocks){const Z=await loadLib('JSZip');const z=new Z();
+z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${blocks.map(wPara).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+async function buildPdf(blocks){const H=await loadLib('html2pdf');
+const body=blocks.map(b=>b.k==='h1'?`<h1 style="font:600 26px/1.15 Outfit,Arial,sans-serif;margin:0 0 6px">${esc(b.t)}</h1>`:b.k==='h2'?`<h2 style="font:600 19px/1.2 Outfit,Arial,sans-serif;margin:22px 0 8px">${esc(b.t)}</h2>`:b.k==='h3'?`<h3 style="font:600 16px/1.25 Outfit,Arial,sans-serif;margin:18px 0 4px;page-break-after:avoid">${esc(b.t)}</h3>`:b.k==='m'?`<p style="margin:0 0 6px;color:#5a6b7d;font-size:12px">${esc(b.t)}</p>`:`<p style="margin:0 0 6px">${b.l?`<b style="${b.gap?'color:#c2410c':''}">${esc(b.l)}</b> `:''}${esc(b.t)}</p>`).join('');
+const html=`<div style="width:680px;background:#fff;color:#10223a;font:14px/1.5 Inter,Arial,sans-serif">${body}</div>`;const y=window.scrollY;
+try{window.scrollTo(0,0);return await H().set({margin:[14,14,14,14],jsPDF:{unit:'mm',format:'a4'},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},pagebreak:{mode:['css','legacy']}}).from(html,'string').outputPdf('blob')}finally{window.scrollTo(0,y)}}
+async function translateBlocks(blocks,lang){const strs=[];const map=[];blocks.forEach((b,i)=>{map.push([i,'t',strs.length]);strs.push(b.t);if(b.l){map.push([i,'l',strs.length]);strs.push(b.l)}});
+const out=await AI.json(`Translate each string in this JSON array into ${lang}. Keep company names, product names and technical terms (AWS, CI/CD, STAR, SLO, Python, Kubernetes) as they are. Keep the meaning exactly and add nothing. Keep any leading bullet. Return only a JSON array of strings with exactly ${strs.length} items, in the same order.\n${JSON.stringify(strs)}`,{modelTier:'default'});
+if(!Array.isArray(out)||out.length!==strs.length)throw new Error('The translation came back incomplete. Try again.');const res=blocks.map(b=>({...b}));for(const [i,k,j] of map)res[i][k]=String(out[j]);return res}
+const slug=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\u0131/g,'i').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'job';
+async function exportPrep(p,kind){const lang=$('xLang').value,st=$('xSt');for(const b of ['xDocx','xPdf'])$(b).disabled=true;
+try{let blocks=prepBlocks(p);if(lang!=='English'){if(!AI)throw new Error('Translation needs Claude. Open this page inside Claude, or choose English.');st.textContent='Translating…';blocks=await translateBlocks(blocks,lang)}
+st.textContent=kind==='pdf'?'Building the PDF…':'Building the Word file…';const blob=kind==='docx'?await buildDocx(blocks):await buildPdf(blocks);
+st.textContent='';await saveAs(`Interview-prep_${slug(p.co)}_${slug(p.role)}${lang==='English'?'':'_'+slug(lang)}.${kind}`,blob)}
+catch(e){st.textContent=(e&&e.code==='rate_limited')?'Too many requests just now. Try again in a minute.':'Could not create the file. '+((e&&e.message)||'')}finally{for(const b of ['xDocx','xPdf'])$(b).disabled=false}}
+
+/* find applications in Gmail (the viewer's own connector), then confirm before anything is added */
+let MCP=null;
+const GQ='newer_than:60d -in:sent -in:chats ("your application" OR "application was sent" OR "thank you for applying" OR "thanks for applying" OR "application received" OR "we received your application" OR "unfortunately" OR "next steps" OR "interview")';
+async function gmailScan(){const st=$('gSt');if(!MCP||!AI){st.textContent='This works when the page is open inside Claude with Gmail connected.';return}
+$('gScan').disabled=true;st.textContent='Searching your Gmail…';
+try{const r=await MCP.callTool('Gmail','search_threads',{query:GQ,pageSize:50,view:'THREAD_VIEW_SUMMARY'});const th=(r.payload&&r.payload.threads)||[];
+const mails=th.map(t=>{const m=(t.messages||[])[0]||{};return{id:t.id,subject:String(m.subject||''),from:String(m.sender||''),date:String(m.date||''),snippet:String(m.snippet||'').slice(0,300)}}).filter(m=>m.subject);
+if(!mails.length){st.textContent='No application emails found in the last 60 days.';return}
+st.textContent=`Reading ${mails.length} emails with Claude…`;
+const out=await AI.json(`These are email summaries from a job seeker's inbox. For each one that is about one of THEIR OWN job applications, return an object. Ignore newsletters, job alerts, recommendations, marketing and anything else.
+Return JSON only: an array of {"id":"<email id>","company":"","role":"","status":"applied|screen|interview|rejected|offer","date":"YYYY-MM-DD","channel":"LinkedIn|Company site|Job board|Recruiter|Other"}.
+Use only what the email says; leave role "" if it is not stated. A rejection is status "rejected". Use the email date for date. Use channel "LinkedIn" only when the sender is LinkedIn.
+Emails:
+${JSON.stringify(mails)}`,{modelTier:'default'});
+const MAP={applied:'Applied',screen:'Screen',interview:'Interview',rejected:'Rejected',offer:'Offer'};
+const found=(Array.isArray(out)?out:[]).filter(x=>x&&x.company&&MAP[x.status]).map(x=>{const co=String(x.company).trim(),role=String(x.role||'').trim(),stage=MAP[x.status];
+const ex=S.apps.find(a=>norm(a.co)===norm(co)&&(!role||!a.role||norm(a.role).includes(norm(role))||norm(role).includes(norm(a.role))));
+const upd=ex&&STAGES.indexOf(stage)>STAGES.indexOf(ex.stage)||(ex&&stage==='Rejected'&&ex.stage!=='Rejected');return{co,role,stage,date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:new Date().toISOString().slice(0,10),src:String(x.channel||'Other'),ex,upd}}).filter(f=>!f.ex||f.upd);
+const seen=new Set();const list=found.filter(f=>{const k=norm(f.co)+'|'+norm(f.role)+'|'+f.stage;if(seen.has(k))return false;seen.add(k);return true});
+st.textContent='';if(!list.length){toast('Your tracker is already up to date');return}
+const f=$('dForm');f.innerHTML=`<h2>Found in your Gmail</h2><p class="mut">Tick what to add. Nothing changes until you confirm.</p><div style="max-height:52vh;overflow:auto">${list.map((x,i)=>`<label class="chk" style="align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0"><input type="checkbox" data-g="${i}" checked><span>${x.ex?`<b>Update</b> ${esc(x.co)}: ${esc(x.ex.stage)} → ${esc(x.stage)}`:`<b>New</b> ${esc(x.role||'Role not stated')} at ${esc(x.co)} · ${esc(x.stage)}`}<br><span class="mut">${esc(x.date)} · ${esc(x.src)}</span></span></label>`).join('')}</div>
+<div class="row" style="margin-top:14px"><button class="pri" value="ok">Add to my tracker</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;let n=0,u=0;f.querySelectorAll('input[data-g]:checked').forEach(c=>{const x=list[+c.dataset.g];
+if(x.ex){const from=x.ex.stage;x.ex.stage=x.stage;u++;track('app_stage',{co:x.ex.co,from,to:x.stage})}else{S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:x.date,src:x.src,want:false,stage:x.stage,nudged:false,from:'gmail'});track('app_add',{co:x.co,role:x.role||'role not stated',via:'Gmail'});n++}});renderAll();toast(`${n} added, ${u} updated from Gmail`)};$('dlg').showModal()}
+catch(e){const c=e&&e.code;st.textContent=c==='server_not_connected'?'Connect Gmail in claude.ai Settings → Connectors, then try again.':c==='needs_reauth'?'Reconnect Gmail in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Gmail access wasn’t allowed for this page. Click again to allow it.':c==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not read your Gmail just now. Try again.'}
+finally{$('gScan').disabled=false}}
+$('gScan').onclick=gmailScan;
+
+/* Excel export */
+LIB.XLSX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+$('aXlsx').onclick=async()=>{try{const X=await loadLib('XLSX');const wb=X.utils.book_new();
+const apps=S.apps.map(a=>({Date:a.date,Company:a.co,Role:a.role,Channel:a.src,Stage:a.stage,Want:a.want?'Yes':'No',Nudged:a.nudged?'Yes':'No',Link:a.link||'',Notes:a.notes||''}));
+const ws=X.utils.json_to_sheet(apps.length?apps:[{Date:'',Company:'',Role:'',Channel:'',Stage:'',Want:'',Nudged:'',Link:'',Notes:''}]);ws['!cols']=[12,24,32,16,12,8,9,40,40].map(w=>({wch:w}));ws['!autofilter']={ref:ws['!ref']};X.utils.book_append_sheet(wb,ws,'Applications');
+const lg=X.utils.json_to_sheet(S.log.map(e=>({Time:e.t.replace('T',' ').slice(0,16),Type:e.type,What:describe(e)})));lg['!cols']=[{wch:17},{wch:14},{wch:90}];X.utils.book_append_sheet(wb,lg,'Activity');
+const out=X.write(wb,{bookType:'xlsx',type:'array'});await saveAs('Job_Applications_Tracker.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){toast('Could not build the Excel file')}};
+
+/* start: connect to Claude's account storage, voice and AI when this page runs inside Claude */
+caps();
+(async()=>{if(!window.claude||typeof window.claude.use!=='function'){setSync('Saved in this browser');return}
+const get=n=>window.claude.use(n).catch(()=>null);const [db,u,d,t,sm,dl]=await Promise.all(['db','user','dictation','tts','sample','downloads'].map(get));
+DICT=d;TTS=t;AI=sm;DL=dl;if(DICT){DICT.onPartial(({text})=>dT&&dT.p(text));DICT.onFinal(({text})=>dT&&dT.f(text));DICT.onState(({state})=>{if(state==='idle')micOn=false})}
+MCP=await get('mcp');caps();renderAll();
+const id=db&&u?await u.id().catch(()=>null):null;if(!id){setSync('Saved in this browser');return}
+setSync('Loading your saved data…');const tm=setTimeout(()=>setSync('Your saved data can’t be reached yet. Changes are kept in this browser.'),10000);
+try{const sn=await db.doc('data/users/'+id+'/state').get();clearTimeout(tm);DB=db;UID=id;
+if(sn.exists){const x=JSON.parse(sn.data().json||'null');if(x){S=fix(x);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll()}setSync('Saved to your Claude account')}else{await dbWrite()}}
+catch(e){clearTimeout(tm);setSync('Saved in this browser only')}})();
+
 qi=Math.floor(Math.random()*QS.length);nudge();route();renderAll();
 }
 </script>

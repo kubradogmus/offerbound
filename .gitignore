@@ -10,3 +10,9 @@ reports/
 .env
 .DS_Store
 __pycache__/
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate*
+infra/terraform.tfvars
+infra/.terraform.lock.hcl

@@ -78,7 +78,7 @@ At every level the agent never enters passwords, creates accounts, solves CAPTCH
 ## Project structure
 
 ```
-interview-ops/
+offerbound/
 ├── index.html            # the website (GitHub Pages serves it as-is)
 ├── AGENTS.md             # rules and mode index for AI CLIs (CLAUDE.md, CODEX.md import it)
 ├── modes/                # one file per workflow

@@ -72,3 +72,13 @@ test('activity log records what you did', async ({ page }) => {
   const types = await page.evaluate(() => __OB.S.log.map(l => l.type || l.t));
   expect(types).toEqual(expect.arrayContaining(['inbox_check', 'draft']));
 });
+
+test('evals screen runs the golden set and grades it', async ({ page }) => {
+  const errors = await open(page, { claude: true, hash: 'evals' });
+  await page.click('#evRun');
+  await expect(page.locator('#evSt')).toContainText('Done', { timeout: 15000 });
+  // the fake Claude returns canned answers, so some cases fail: what matters is that all 13 ran and were graded
+  await expect(page.locator('.ev3')).toHaveCount(13);
+  await expect(page.locator('#evOut .kpi').first()).toContainText('/13');
+  expect(errors).toEqual([]);
+});

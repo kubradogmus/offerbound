@@ -1,6 +1,5 @@
 // Shared helpers: open the app with or without a fake Claude runtime.
-const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const URL = 'http://localhost:8123/index.html';
 
 // A fake window.claude so the "inside Claude" features can be tested offline.
 // Every MCP call is recorded in window.__calls so tests can check what was (and was not) called.
@@ -33,7 +32,7 @@ async function open(page, { claude = false, hash = '' } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   // No network in tests: CDN libraries and web fonts are blocked.
-  await page.route(/^https?:\/\//, r => r.abort());
+  await page.route(u => !u.href.startsWith('http://localhost:8123/'), r => r.abort());
   await page.addInitScript(claude ? FAKE_CLAUDE : 'window.__OB_TEST__ = true;');
   await page.goto(URL + (hash ? '#' + hash : ''));
   await page.waitForFunction(() => window.__OB);

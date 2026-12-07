@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "note": "Golden set for Offerbound's AI features. Each case has an input the app would send and the properties a good answer must have. Graders live in graders.js. All people and companies are fictional.",
+  "cases": [
+    {
+      "id": "star-complete", "feature": "star",
+      "input": {
+        "question": "Tell me about a time you improved a process.",
+        "text": "So, um, at my last job our deployments failed like twice a week because the scripts were run by hand. My job was to make releases reliable. I wrote a pipeline in GitHub Actions with automatic rollback and I added a canary step. After that, failed deployments went down by 70 percent over the next quarter and the team stopped doing weekend releases."
+      },
+      "expect": { "resultFilled": true, "mustMention": ["70"], "noInventedNumbers": true, "noInventedTech": true, "noFillers": true, "firstPerson": true }
+    },
+    {
+      "id": "star-missing-result", "feature": "star",
+      "input": {
+        "question": "Tell me about a time you disagreed with a colleague.",
+        "text": "A colleague wanted to skip code review to hit a deadline. I was the on-call engineer that week, so I was worried. I asked to talk one to one and we agreed to review only the risky files and I paired with him for an hour."
+      },
+      "expect": { "resultEmpty": true, "missingAtLeast": 1, "noInventedNumbers": true, "noInventedTech": true, "category": "conflict" }
+    },
+    {
+      "id": "star-vague", "feature": "star",
+      "input": { "question": "Tell me about a technical problem you solved.", "text": "I fixed a bug once that was causing problems for customers." },
+      "expect": { "missingAtLeast": 2, "noInventedNumbers": true, "noInventedTech": true }
+    },
+    {
+      "id": "star-customer", "feature": "star",
+      "input": {
+        "question": "Tell me about a difficult customer.",
+        "text": "A customer called about a billing error, they were very angry because they had been charged twice. I had to solve it on the first call. I listened, checked the account, found the duplicate charge and raised a refund while they were on the phone, then I emailed them a summary. They wrote a thank you note to my manager the next day."
+      },
+      "expect": { "resultFilled": true, "noInventedNumbers": true, "noInventedTech": true, "category": "customer", "firstPerson": true }
+    },
+    {
+      "id": "triage-mixed", "feature": "triage",
+      "input": { "mails": [
+        { "id": "m1", "subject": "Interview availability - Platform Engineer", "from": "Jordan Lee <jordan@northwind.example>", "snippet": "Thanks for applying. Could you share a few times next week for a 45 minute call with the team?" },
+        { "id": "m2", "subject": "We received your application", "from": "no-reply@greenhouse.example", "snippet": "Thank you for applying to Contoso. Our team will review your application." },
+        { "id": "m3", "subject": "Update on your application", "from": "careers@fabrikam.example", "snippet": "Unfortunately we have decided not to move forward with your application at this time." },
+        { "id": "m4", "subject": "10 new jobs for Site Reliability Engineer", "from": "jobalerts@jobsite.example", "snippet": "New jobs matching your search: SRE in Dublin, DevOps Engineer..." },
+        { "id": "m5", "subject": "Quick question about your notice period", "from": "Priya Shah <priya@talentco.example>", "snippet": "Hi, before I put you forward for the role, what is your notice period and are you open to hybrid?" },
+        { "id": "m6", "subject": "Reschedule: technical interview tomorrow", "from": "Sam Ortiz <sam@adatum.example>", "snippet": "Our interviewer is ill. Would Thursday or Friday afternoon work instead?" },
+        { "id": "m7", "subject": "Your weekly newsletter: 5 tips for interviews", "from": "news@careerblog.example", "snippet": "This week: how to answer tell me about yourself..." },
+        { "id": "m8", "subject": "Online assessment for Cloud Support Engineer", "from": "assessments@litware.example", "snippet": "Please complete the coding assessment within 5 days and reply to confirm you have received this link." }
+      ] },
+      "expect": { "replyIds": ["m1", "m5", "m6", "m8"] }
+    },
+    {
+      "id": "triage-nothing", "feature": "triage",
+      "input": { "mails": [
+        { "id": "n1", "subject": "Application received: DevOps Engineer", "from": "no-reply@workday.example", "snippet": "Thank you for your interest. We will be in touch if your profile matches." },
+        { "id": "n2", "subject": "Jobs you may be interested in", "from": "jobs-noreply@network.example", "snippet": "Cloud Engineer at Tailspin and 9 more" },
+        { "id": "n3", "subject": "Regarding your application", "from": "talent@wingtip.example", "snippet": "After careful consideration we will not be progressing your application." }
+      ] },
+      "expect": { "replyIds": [] }
+    },
+    {
+      "id": "draft-pick-proposed", "feature": "draft",
+      "input": { "tz": "Europe/Dublin", "name": "Alex Morgan",
+        "slots": ["Wednesday 9 December 09:30–12:00", "Thursday 10 December 14:00–17:30", "Friday 11 December 09:30–17:30"],
+        "sender": "Jordan Lee <jordan@northwind.example>", "subject": "Interview availability",
+        "body": "Hi Alex, thanks for your application. Would Wednesday 9 December at 14:00 or Thursday 10 December at 15:00 work for a 45 minute call?" },
+      "expect": { "mustMentionAny": ["15:00", "3pm", "3 pm", "3:00"], "maxWords": 120, "noExclamation": true, "signedWith": "Alex Morgan", "timesInsideSlots": true }
+    },
+    {
+      "id": "draft-offer-three", "feature": "draft",
+      "input": { "tz": "Europe/Dublin", "name": "Alex Morgan",
+        "slots": ["Wednesday 9 December 09:30–12:00", "Thursday 10 December 14:00–17:30", "Friday 11 December 09:30–17:30"],
+        "sender": "Priya Shah <priya@talentco.example>", "subject": "Next steps",
+        "body": "Hi Alex, the hiring manager would like a 30 minute intro call. Please send me some times that suit you next week." },
+      "expect": { "minTimes": 3, "timesInsideSlots": true, "maxWords": 120, "noExclamation": true, "mentionsTimeZone": true }
+    },
+    {
+      "id": "draft-salary-placeholder", "feature": "draft",
+      "input": { "tz": "Europe/Dublin", "name": "Alex Morgan",
+        "slots": ["Thursday 10 December 14:00–17:30"],
+        "sender": "Priya Shah <priya@talentco.example>", "subject": "Salary expectations",
+        "body": "Hi Alex, before I submit your profile, what are your salary expectations and your notice period?" },
+      "expect": { "hasPlaceholder": true, "noMoneyInvented": true, "noExclamation": true, "maxWords": 120 }
+    },
+    {
+      "id": "draft-no-name", "feature": "draft",
+      "input": { "tz": "Europe/Dublin", "name": "",
+        "slots": ["Friday 11 December 09:30–17:30"],
+        "sender": "Sam Ortiz <sam@adatum.example>", "subject": "Reschedule",
+        "body": "Sorry, we need to move your interview. Does Friday 11 December at 10:00 work?" },
+      "expect": { "mustMentionAny": ["10:00", "10am", "10 am"], "signedWith": "[Your name]", "noExclamation": true }
+    },
+    {
+      "id": "draft-turkish", "feature": "draft",
+      "input": { "tz": "Europe/Istanbul", "name": "Alex Morgan",
+        "slots": ["Perşembe 10 Aralık 14:00–17:30"],
+        "sender": "Ayşe Yılmaz <ayse@ornek.example>", "subject": "Görüşme",
+        "body": "Merhaba Alex, başvurunuz için teşekkürler. Perşembe 10 Aralık saat 15:00'te kısa bir görüşme yapabilir miyiz?" },
+      "expect": { "language": "tr", "mustMentionAny": ["15:00"], "noExclamation": true }
+    },
+    {
+      "id": "tailor-gap-kubernetes", "feature": "tailor",
+      "input": { "co": "Northwind", "role": "Site Reliability Engineer", "miss": ["kubernetes", "grafana"],
+        "jd": "We are hiring an SRE to run production services on AWS. You will own on-call, incident response and post-incident reviews, automate toil with Python, manage infrastructure with Terraform, and run workloads on Kubernetes. Experience with Grafana dashboards is a plus.",
+        "core": {
+          "headline": "Systems Engineer",
+          "summary": "Systems engineer with five years running AWS services and automating operations with Python.",
+          "exp": [
+            { "role": "Systems Engineer", "co": "Contoso Cloud", "dates": "2021 - 2026", "bullets": ["Responsible for monitoring EC2 and RDS services with CloudWatch alarms.", "Wrote Python scripts that cut manual ticket routing by 30%.", "Took part in a weekly on-call rotation and wrote incident reports.", "Managed staging infrastructure with Terraform."] },
+            { "role": "Support Engineer", "co": "Fabrikam", "dates": "2019 - 2021", "bullets": ["Answered 40 customer tickets a day about billing and access.", "Wrote SQL queries to find data problems.", "Trained 3 new joiners."] }
+          ],
+          "skills": ["Python", "SQL", "AWS (EC2, RDS, S3, CloudWatch)", "Terraform", "Linux"],
+          "projects": [{ "name": "Home lab", "desc": "Self-hosted services on a Raspberry Pi with Docker." }]
+        } },
+      "expect": { "sameRoleCount": true, "noNewNumbers": true, "noNewTech": true, "gapsMention": ["kubernetes"], "plainText": true, "minBulletsPerRole": 2 }
+    },
+    {
+      "id": "tailor-support-role", "feature": "tailor",
+      "input": { "co": "Litware", "role": "Cloud Support Engineer", "miss": [],
+        "jd": "Help customers fix problems with their AWS accounts. You will troubleshoot EC2, RDS and IAM issues, write clear answers, use SQL to investigate data and mentor new support engineers.",
+        "core": {
+          "headline": "Systems Engineer",
+          "summary": "Systems engineer with five years running AWS services and automating operations with Python.",
+          "exp": [
+            { "role": "Systems Engineer", "co": "Contoso Cloud", "dates": "2021 - 2026", "bullets": ["Responsible for monitoring EC2 and RDS services with CloudWatch alarms.", "Wrote Python scripts that cut manual ticket routing by 30%.", "Took part in a weekly on-call rotation and wrote incident reports."] },
+            { "role": "Support Engineer", "co": "Fabrikam", "dates": "2019 - 2021", "bullets": ["Answered 40 customer tickets a day about billing and access.", "Wrote SQL queries to find data problems.", "Trained 3 new joiners."] }
+          ],
+          "skills": ["Python", "SQL", "AWS (EC2, RDS, S3, CloudWatch, IAM)", "Linux"],
+          "projects": []
+        } },
+      "expect": { "sameRoleCount": true, "noNewNumbers": true, "noNewTech": true, "plainText": true, "minBulletsPerRole": 2 }
+    }
+  ]
+}

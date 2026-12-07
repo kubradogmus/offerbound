@@ -84,6 +84,7 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .inl{display:flex;gap:6px;align-items:center;font-weight:500;margin:0}.inl input,.inl select{width:auto;min-height:40px}
 .mail{margin-bottom:12px}.mail h4{margin:8px 0 2px;font-size:17px}.mail p{margin:4px 0}.free{list-style:none;padding:0;margin:0}.free li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .ev2{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.ev2 button{justify-self:start;min-height:36px;margin-top:4px}
+.tag.ok{background:#e3f4e8;color:#1d6b35}.tag.bad{background:#fde7e4;color:#a3271b}li.bad{color:#a3271b}.ev3 summary{cursor:pointer}.ev3 pre{white-space:pre-wrap;font-size:13px;max-height:320px;overflow:auto;background:var(--soft);padding:10px;border-radius:8px}
 .tag.au{background:var(--hot);color:#10223a}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -212,6 +213,12 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </div>
 </section>
 
+<section class="view" id="v-evals">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Quality checks (evals)</h2><p class="mut" style="max-width:72ch">Runs a fixed golden set of fictional cases through the same prompts the app uses, with Claude, and checks each answer with fixed rules: no invented numbers or tools, no made-up results, only free times offered, nothing hidden in a CV. Uses your Claude usage: about 13 requests.</p></div>
+<div class="row"><button id="evRun" class="pri">Run evals</button><button id="evSave" hidden>Download results</button></div></div>
+<p class="mut" id="evSt"></p><div id="evOut"></div>
+</section>
+
 <section class="view" id="v-activity">
 <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Activity</h2><p class="mut" style="max-width:70ch">Everything you do here is logged for you: practice answers, stories, job preps, applications, nudges and downloads. It is stored privately in your account; nobody else can see it.</p></div>
 <div class="row"><button id="acCopy">Copy weekly summary</button><button id="acCsv">Download as CSV</button></div></div>
@@ -275,11 +282,63 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </section>
 
 </div></main>
-<footer class="band"><div class="wrap mut">Stories marked as the author’s are real, with confidential details removed. Example stories and sample applications are made up. Replace them with your own. Open source, MIT licence.</div></footer>
+<footer class="band"><div class="wrap mut">Stories marked as the author’s are real, with confidential details removed. Example stories and sample applications are made up. Replace them with your own. Open source, MIT licence. <a href="#evals">Quality checks</a></div></footer>
 
 <dialog id="dlg"><form method="dialog" id="dForm"></form></dialog>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
+<script>
+/* Prompts used by the app and by the evals (evals/run.js reads this block). Change them here only. */
+window.OB_PROMPTS={
+star:(text,question)=>`You turn a job candidate's spoken interview answer into a STAR story.
+Rules:
+- Use ONLY facts the candidate said. Never add tools, numbers, outcomes, names or details they did not say.
+- Fix grammar, drop filler words, keep their meaning and the first person ("I").
+- If Situation, Task, Action or Result is missing or vague, leave that field as an empty string and add a short coaching question for it to "missing".
+- "c" is one short tie-back line, only if it follows from what they said; otherwise "".
+- "cat" is one of: win, mistake, conflict, teamwork, customer, tech.
+- "title" is 3 to 7 words.
+- "tip" is one sentence on how to make the spoken answer stronger next time.
+Return JSON only: {"title":"","cat":"","s":"","t":"","a":"","r":"","c":"","missing":[],"tip":""}
+${question?'Interview question: '+question+'\n':''}Transcript (between the markers):
+<<<
+${text}
+>>>`,
+triage:mails=>`These are recent email summaries from a job seeker's inbox. Keep ONLY emails about the job seeker's own job applications that still need a reply from them: interview invitations, requests for availability, scheduling or rescheduling, recruiter questions, assessment instructions that ask for a response. Ignore job alerts, newsletters, marketing, automatic "we received your application" confirmations, rejections and anything else.
+Return JSON only: an array of {"id":"","company":"","kind":"schedule|reschedule|question|assessment|other","summary":"one short sentence","proposed":"times the email proposes, as written, or empty"}.
+Emails:
+${JSON.stringify(mails)}`,
+draft:({tz,slots,name,sender,subject,body})=>`Draft a short, warm, professional email reply for a job candidate. It will NOT be sent automatically; the candidate edits and sends it.
+Rules:
+- Reply in the language of the email. Under 120 words. No subject line.
+- If the email asks for availability or proposes times: say which proposed times fit using ONLY the free windows below; if none fit or none were proposed, offer three options from the free windows on different days, each as a start time inside a window, with the time zone (${tz}).
+- Never invent facts about the candidate (salary, notice period, visa, experience). If the email asks something like that, leave a clearly marked placeholder in square brackets for the candidate to fill.
+- Thank them once. No exclamation marks.
+- Sign off with ${name?`"${name}"`:'a placeholder [Your name]'}.
+Return JSON only: {"reply":"","notes":"one short line for the candidate about anything to check"}
+Free windows (${tz}):
+${slots.join('\n')||'none known'}
+Email from ${sender}, subject "${subject}":
+<<<
+${body}
+>>>`,
+tailor:({core,co,role,miss,jd})=>`You tailor a CV to a job description. Return JSON only: {"headline":"","summary":"","exp":[{"bullets":[""]}],"skills":[""],"projects":[{"name":"","desc":""}],"changes":[""],"gaps":[""]}
+Hard rules:
+- Never add an employer, job title, date, degree, certification, tool, technology, number or achievement that is not in the input CV.
+- "exp" has exactly ${core.exp.length} items, in the same order as the input roles; each item holds only that role's bullets.
+- You may: rewrite the headline and summary for this role; reorder a role's bullets so the most relevant come first; reword a bullet with the job description's terms only where the CV already shows that skill; drop bullets that do not help this role (keep at least 2 per role); reorder skills so matching ones come first.
+- Plain text only: no tables, emojis or markdown.
+- "changes": short list of what you changed. "gaps": requirements of the job the CV does not support; never cover them up.
+Job: ${role} at ${co}
+Keywords the CV lacks: ${miss.join(', ')||'none'}
+Job description:
+<<<
+${jd}
+>>>
+CV:
+${JSON.stringify(core)}`
+};
+</script>
 <script>
 {
 const CATS={win:'Win',mistake:'Mistake',conflict:'Conflict',teamwork:'Teamwork / incident',customer:'Customer / pressure',tech:'Technical depth'};
@@ -341,7 +400,7 @@ $('tUndo').onclick=()=>{if(undo){undo();undo=null;save();renderAll()}$('toast').
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){openText('Copy this text',t)}}
 
 /* routing */
-const VIEWS=['practice','prep','cv','stories','queue','tracker','inbox','activity','playbook'];
+const VIEWS=['practice','prep','cv','stories','queue','tracker','inbox','activity','playbook','evals'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'practice';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);scrollTo(0,0);for(const a of $('nav').children)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page')}
 addEventListener('hashchange',route);
 
@@ -413,20 +472,7 @@ $('qbList').innerHTML=`<div class="qb">${groups.map(([t,qs])=>`<h3>${esc(t)} <sp
 $('qbList').onclick=e=>{const b=e.target.closest('[data-qi]');if(!b)return;qi=+b.dataset.qi;stop();left=120;rated=0;$('pTr').hidden=true;showQ();scrollTo({top:0,behavior:'smooth'});if($('pAuto').checked)speak()};
 
 /* spoken answer -> STAR with Claude (adds nothing the person did not say) */
-function toStar(text,question){return AI.json(`You turn a job candidate's spoken interview answer into a STAR story.
-Rules:
-- Use ONLY facts the candidate said. Never add tools, numbers, outcomes, names or details they did not say.
-- Fix grammar, drop filler words, keep their meaning and the first person ("I").
-- If Situation, Task, Action or Result is missing or vague, leave that field as an empty string and add a short coaching question for it to "missing".
-- "c" is one short tie-back line, only if it follows from what they said; otherwise "".
-- "cat" is one of: win, mistake, conflict, teamwork, customer, tech.
-- "title" is 3 to 7 words.
-- "tip" is one sentence on how to make the spoken answer stronger next time.
-Return JSON only: {"title":"","cat":"","s":"","t":"","a":"","r":"","c":"","missing":[],"tip":""}
-${question?'Interview question: '+question+'\n':''}Transcript (between the markers):
-<<<
-${text}
->>>`,{modelTier:'default'})}
+function toStar(text,question){return AI.json(OB_PROMPTS.star(text,question),{modelTier:'default'})}
 async function runStar(text,question,stEl){if(!AI){editStory(null,{a:text});return}stEl.textContent='Claude is structuring your answer…';
 try{const r=await toStar(text,question);stEl.textContent='';if(!r||typeof r!=='object')throw 0;r.cat=CATS[r.cat]?r.cat:'tech';r.missing=Array.isArray(r.missing)?r.missing.map(String):[];editStory(null,r,true)}
 catch(e){stEl.textContent=e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was not allowed.':'Could not structure that answer. Try again.'}}
@@ -672,21 +718,7 @@ const nums=s=>new Set((String(s).match(/\d+(?:[.,]\d+)?%?/g)||[]));
 $('cvTailor').onclick=async()=>{const jd=$('cvJD').value.trim(),co=$('cvCo').value.trim()||'the company',role=$('cvRole').value.trim()||'this role';if(jd.length<80){$('cvSt').textContent='Paste the job description first.';return}
 const before=atsScore(S.cv,jd);$('cvTailor').disabled=true;$('cvSt').textContent='Claude is tailoring your CV…';
 try{const core={headline:S.cv.headline,summary:S.cv.summary,exp:S.cv.exp.map(e=>({role:e.role,co:e.co,dates:e.dates,bullets:lines(e.bullets)})),skills:lines(S.cv.skills),projects:S.cv.projects};
-const r=await AI.json(`You tailor a CV to a job description. Return JSON only: {"headline":"","summary":"","exp":[{"bullets":[""]}],"skills":[""],"projects":[{"name":"","desc":""}],"changes":[""],"gaps":[""]}
-Hard rules:
-- Never add an employer, job title, date, degree, certification, tool, technology, number or achievement that is not in the input CV.
-- "exp" has exactly ${core.exp.length} items, in the same order as the input roles; each item holds only that role's bullets.
-- You may: rewrite the headline and summary for this role; reorder a role's bullets so the most relevant come first; reword a bullet with the job description's terms only where the CV already shows that skill; drop bullets that do not help this role (keep at least 2 per role); reorder skills so matching ones come first.
-- Plain text only: no tables, emojis or markdown.
-- "changes": short list of what you changed. "gaps": requirements of the job the CV does not support; never cover them up.
-Job: ${role} at ${co}
-Keywords the CV lacks: ${before.miss.join(', ')||'none'}
-Job description:
-<<<
-${jd}
->>>
-CV:
-${JSON.stringify(core)}`,{modelTier:'complex'});
+const r=await AI.json(OB_PROMPTS.tailor({core,co,role,miss:before.miss,jd}),{modelTier:'complex'});
 if(!r||!Array.isArray(r.exp))throw 0;
 const t=structuredClone(S.cv);delete t.sample;t.headline=String(r.headline||t.headline);t.summary=String(r.summary||t.summary);
 t.exp=S.cv.exp.map((e,i)=>({...e,bullets:Array.isArray(r.exp[i]?.bullets)&&r.exp[i].bullets.length?r.exp[i].bullets.map(String).join('\n'):e.bullets}));
@@ -742,7 +774,7 @@ case 'prep':return `Prepared for ${d.role} at ${d.co} (${d.n} questions, ${d.gap
 case 'app_add':return `Applied: ${d.role} at ${d.co}${d.via?` (found in ${d.via})`:''}`;case 'app_stage':return `${d.co}: ${d.from} → ${d.to}`;case 'app_nudge':return `Nudged ${d.co}`;case 'app_delete':return `Removed application: ${d.co}`;
 case 'queue_apply':return `Marked to apply: ${d.role} at ${d.co}`;case 'queue_skip':return `Skipped: ${d.role} at ${d.co}`;case 'queue_move':return `Moved ${d.n} role(s) to Applications`;
 case 'watch_add':return `Watching ${d.co}`;case 'watch_remove':return `Stopped watching ${d.co}`;
-case 'download':return `Downloaded ${d.file}`;case 'inbox_check':return `Checked job emails: ${d.n} need a reply`;case 'draft':return `Drafted a reply to ${d.co}`;case 'draft_saved':return `Saved a Gmail draft for ${d.co} (not sent)`;case 'cv_edit':return 'Edited your master CV';case 'ats_check':return `Checked CV against ${d.co}: ATS ${d.score}/100`;case 'cv_tailor':return `Tailored CV for ${d.role} at ${d.co}: ${d.from} → ${d.to}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
+case 'download':return `Downloaded ${d.file}`;case 'evals':return `Ran quality checks: ${d.pass}/${d.n} pass`;case 'inbox_check':return `Checked job emails: ${d.n} need a reply`;case 'draft':return `Drafted a reply to ${d.co}`;case 'draft_saved':return `Saved a Gmail draft for ${d.co} (not sent)`;case 'cv_edit':return 'Edited your master CV';case 'ats_check':return `Checked CV against ${d.co}: ATS ${d.score}/100`;case 'cv_tailor':return `Tailored CV for ${d.role} at ${d.co}: ${d.from} → ${d.to}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
 default:return e.type}}
 function weekCount(types){const from=Date.now()-7*DAYMS;return S.log.filter(e=>types.includes(e.type)&&new Date(e.t)>=from).length}
 function streak(){let n=0;for(let d=new Date();;d=new Date(d-DAYMS)){const k=isoDay(d),v=S.daily[k];if(v&&Object.keys(v).length){n++}else if(n||k!==isoDay(new Date()))break;if(n>365)break}return n}
@@ -845,10 +877,7 @@ const r=await MCP.callTool('Gmail','search_threads',{query:'newer_than:14d -in:s
 const th=(r.payload&&r.payload.threads)||[];const mails=th.map(t=>{const m=(t.messages||[])[0]||{};return{id:t.id,msg:m.id,subject:String(m.subject||''),from:String(m.sender||''),date:String(m.date||''),snippet:String(m.snippet||'').slice(0,400)}}).filter(m=>m.subject);
 if(!mails.length){st.textContent='No job emails in the last 14 days.';$('ibList').innerHTML='';return}
 st.textContent=`Sorting ${mails.length} emails with Claude…`;
-const out=await AI.json(`These are recent email summaries from a job seeker's inbox. Keep ONLY emails about the job seeker's own job applications that still need a reply from them: interview invitations, requests for availability, scheduling or rescheduling, recruiter questions, assessment instructions that ask for a response. Ignore job alerts, newsletters, marketing, automatic "we received your application" confirmations, rejections and anything else.
-Return JSON only: an array of {"id":"","company":"","kind":"schedule|reschedule|question|assessment|other","summary":"one short sentence","proposed":"times the email proposes, as written, or empty"}.
-Emails:
-${JSON.stringify(mails)}`,{modelTier:'default'});
+const out=await AI.json(OB_PROMPTS.triage(mails),{modelTier:'default'});
 IB.mails=(Array.isArray(out)?out:[]).map(x=>({...x,m:mails.find(m=>m.id===x.id)})).filter(x=>x.m);st.textContent='';track('inbox_check',{n:IB.mails.length});renderInbox()}
 catch(e){const c=e&&e.code;st.textContent=c==='server_not_connected'?'Connect Gmail in claude.ai Settings → Connectors.':c==='needs_reauth'?'Reconnect Gmail in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Access wasn’t allowed for this page. Click again to allow it.':c==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not check your emails just now. Try again.'}finally{$('ibScan').disabled=false}};
 const KINDS={schedule:'Asks for your availability',reschedule:'Reschedule',question:'Question for you',assessment:'Assessment',other:'Needs a reply'};
@@ -859,20 +888,7 @@ try{const t=await MCP.callTool('Gmail','get_thread',{threadId:x.id,messageFormat
 const body=String(last.plaintextBody||last.snippet||'').slice(0,6000);if(!IB.free.length){try{await calFree()}catch(_){}}
 const slots=IB.free.map(f=>`${tfmt(f.s,{weekday:'long',day:'numeric',month:'long'})} ${tfmt(f.s,{hour:'2-digit',minute:'2-digit'})}–${tfmt(f.e,{hour:'2-digit',minute:'2-digit'})}`);
 const name=(S.cv&&!S.cv.sample&&S.cv.name)||'';
-const d=await AI.json(`Draft a short, warm, professional email reply for a job candidate. It will NOT be sent automatically; the candidate edits and sends it.
-Rules:
-- Reply in the language of the email. Under 120 words. No subject line.
-- If the email asks for availability or proposes times: say which proposed times fit using ONLY the free windows below; if none fit or none were proposed, offer three options from the free windows on different days, each as a start time inside a window, with the time zone (${TZ}).
-- Never invent facts about the candidate (salary, notice period, visa, experience). If the email asks something like that, leave a clearly marked placeholder in square brackets for the candidate to fill.
-- Thank them once. No exclamation marks.
-- Sign off with ${name?`"${name}"`:'a placeholder [Your name]'}.
-Return JSON only: {"reply":"","notes":"one short line for the candidate about anything to check"}
-Free windows (${TZ}):
-${slots.join('\n')||'none known'}
-Email from ${last.sender||x.m.from}, subject "${x.m.subject}":
-<<<
-${body}
->>>`,{modelTier:'default'});
+const d=await AI.json(OB_PROMPTS.draft({tz:TZ,slots,name,sender:last.sender||x.m.from,subject:x.m.subject,body}),{modelTier:'default'});
 x.draft=String(d&&d.reply||'');x.to=String(last.sender||'').match(/[\w.+-]+@[\w.-]+\.\w+/)?.[0]||'';x.reply=last.id||x.m.msg;
 box.innerHTML=`<label for="dt${i}">Draft (edit freely)</label><textarea id="dt${i}" style="min-height:180px">${esc(x.draft)}</textarea>${d&&d.notes?`<p class="mut">${esc(d.notes)}</p>`:''}<div class="row"><button data-cp="${i}">Copy</button><button class="pri" data-gd="${i}">Save as Gmail draft</button><span class="mut">Not sent. You send it from Gmail.</span></div>`;track('draft',{co:x.company||x.m.from})}
 catch(err){box.innerHTML=`<p class="mut">${err&&err.code==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not draft this reply just now.'}</p>`}finally{b.disabled=false}}
@@ -882,6 +898,23 @@ try{const r=await MCP.callTool('Gmail','create_draft',{replyToMessageId:x.reply,
 b.textContent='Saved as draft';track('draft_saved',{co:x.company||x.m.from});toast('Saved to your Gmail drafts. It has not been sent.');if(u&&/^https:\/\//.test(u)){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Open in Gmail';b.after(a)}}
 catch(err){b.disabled=false;toast(err&&err.code==='approval_required'?'Gmail drafts need your approval: click again to allow it.':'Could not save the draft. Copy it instead.')}}};
 $('ibTz').textContent='Times in '+TZ;
+
+/* evals: golden set through the real prompts, graded by evals/graders.js */
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s)});
+let EV=null;
+function renderEvals(rs,total){const by={};for(const r of rs)(by[r.feature]=by[r.feature]||[]).push(r);const pc=rs.filter(r=>r.pass).length;
+$('evOut').innerHTML=`<div class="kpis"><div class="kpi"><b>${pc}/${rs.length}</b><span>cases pass${total>rs.length?` (${rs.length} of ${total} run)`:''}</span></div>${Object.entries(by).map(([f,x])=>`<div class="kpi"><b>${x.filter(r=>r.pass).length}/${x.length}</b><span>${esc(f)}</span></div>`).join('')}</div>`+
+rs.map(r=>`<details class="card ev3"${r.pass?'':' open'}><summary><span class="tag ${r.pass?'ok':'bad'}">${r.pass?'Pass':'Fail'}</span> <b>${esc(r.id)}</b> <span class="mut">${r.checks.filter(c=>c.pass).length}/${r.checks.length} checks</span></summary><ul>${r.checks.map(c=>`<li class="${c.pass?'':'bad'}">${c.pass?'✓':'✗'} ${esc(c.name)}${c.detail&&!c.pass?` <span class="mut">(${esc(c.detail)})</span>`:''}</li>`).join('')}</ul><details><summary class="mut">Claude’s answer</summary><pre>${esc(JSON.stringify(EV.outputs[r.id],null,2))}</pre></details></details>`).join('')}
+$('evRun').onclick=async()=>{const st=$('evSt');if(!AI){st.textContent='Evals call Claude, so they run when this page is open inside Claude. Locally: ANTHROPIC_API_KEY=… node evals/run.js';return}
+$('evRun').disabled=true;$('evSave').hidden=true;
+try{if(!window.OB_GRADERS)await loadScript('evals/graders.js');const golden=await (await fetch('evals/golden.json')).json();const G=window.OB_GRADERS,cases=golden.cases;
+EV={model:'claude (in app, '+Object.values(G.TIER).filter((v,i,a)=>a.indexOf(v)===i).join('/')+' tier)',date:new Date().toISOString(),outputs:{}};const rs=[];
+for(const [i,c] of cases.entries()){st.textContent=`Running ${i+1} of ${cases.length}: ${c.id}…`;
+let out;try{out=await AI.json(G.promptFor(OB_PROMPTS,c),{modelTier:G.TIER[c.feature]})}catch(e){out={error:String(e&&e.code||e)}}
+EV.outputs[c.id]=out;rs.push(G.grade(c,out));renderEvals(rs,cases.length)}
+st.textContent=`Done: ${rs.filter(r=>r.pass).length} of ${rs.length} cases pass.`;track('evals',{pass:rs.filter(r=>r.pass).length,n:rs.length});$('evSave').hidden=false}
+catch(e){st.textContent='Could not run the evals: '+(e&&e.message||e)}finally{$('evRun').disabled=false}};
+$('evSave').onclick=async()=>{const t=JSON.stringify(EV,null,2),n=`offerbound-evals-${today()}.json`;if(!(await saveAs(n,t,'application/json')))openText(n,t)};
 
 /* test hook: only when a test sets window.__OB_TEST__ */
 if(window.__OB_TEST__)window.__OB={get S(){return S},fix,setStage,dupCheck,jdKeywords,hasKw,cvChecks,atsScore,cvText,slug,toStar,famOf,parseCSV,toCSV,localISO,STAGES,QS,CATS};

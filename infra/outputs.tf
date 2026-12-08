@@ -35,7 +35,7 @@ output "agent_secret_id" {
 
 output "agent_run_command" {
   description = "Start one run by hand (agent/setup.sh uses this)."
-  value       = join(" ", [
+  value = join(" ", [
     "aws ecs run-task --cluster ${aws_ecs_cluster.agent.name} --launch-type FARGATE",
     "--task-definition ${aws_ecs_task_definition.agent.family}",
     "--network-configuration 'awsvpcConfiguration={subnets=[${join(",", data.aws_subnets.default.ids)}],securityGroups=[${aws_security_group.agent.id}],assignPublicIp=ENABLED}'",

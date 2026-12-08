@@ -1,0 +1,63 @@
+{
+  "language": "en",
+  "auto_submit": "off",
+  "profile_valid_until": "2027-06-30",
+  "report_email": "you@example.com",
+  "cv_files": {
+    "devops": "cv/DevOps.pdf",
+    "cloud": "cv/Cloud.pdf",
+    "dba": "cv/DBA.pdf",
+    "itsupport": "cv/ITSupport.pdf"
+  },
+  "cv_by_role": {
+    "devops": "DevOps, SRE, platform, cloud/infrastructure engineering roles",
+    "cloud": "technical support, support engineering, TSE, TAM, customer-facing cloud roles",
+    "dba": "database reliability, DBA, PostgreSQL/MySQL support roles",
+    "itsupport": "IT support / systems administration roles"
+  },
+  "company_limits": {
+    "examplecorp": {
+      "max": 3,
+      "days": 60
+    }
+  },
+  "rules": {
+    "never_companies": [
+      "Company You Never Want"
+    ]
+  },
+  "contact": {
+    "first_name": "Alex",
+    "last_name": "Example",
+    "legal_name": "Alex Example",
+    "email": "you@example.com",
+    "phone": "+353 00 000 0000",
+    "location": "Dublin, Ireland",
+    "country": "Ireland",
+    "linkedin": "https://www.linkedin.com/in/your-handle/",
+    "github": "https://github.com/your-handle"
+  },
+  "work_authorization": "Authorised to work in Ireland: Yes. Needs visa sponsorship: No.",
+  "employment_status": "Currently employed at Example Ltd as a Cloud Engineer, 2023 - Present. Notice period: 1 month. Reason-for-leaving questions: null.",
+  "work_preferences": "Hybrid up to 3 days in Dublin, or remote in Europe.",
+  "languages": "English (native).",
+  "education": "BSc Computer Science, Example University (2019).",
+  "experience_summary": "5 years in cloud operations and support. Use the CV for dates and details.",
+  "skills_confirmed": "AWS, Linux, Python, Terraform. Not hands-on: anything else.",
+  "stories": [
+    "Short, true stories with numbers that the agent may use in free-text answers."
+  ],
+  "salary_rule": "If a range is posted, answer in its top half. If none, answer EUR 80,000.",
+  "demographics": {
+    "gender": "Decline to self-identify",
+    "other": "Decline to self-identify for all optional diversity questions."
+  },
+  "standard_answers": {
+    "how_did_you_hear": "Company careers page",
+    "previously_worked_here": "No, unless the company is Amazon/AWS",
+    "willing_to_relocate": "No (already in Dublin)",
+    "age_over_18": "Yes",
+    "background_check": "Yes, willing",
+    "cover_letter": "Only if required: 4-6 plain sentences from the profile, specific to the posting."
+  }
+}

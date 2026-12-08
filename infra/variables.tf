@@ -32,3 +32,21 @@ variable "github_oidc_provider_arn" {
   type        = string
   default     = ""
 }
+
+variable "agent_schedule" {
+  description = "When the daily application agent runs (EventBridge Scheduler syntax, Dublin time)."
+  type        = string
+  default     = "cron(41 8 * * ? *)"
+}
+
+variable "agent_enabled" {
+  description = "Turn the daily agent on or off without deleting anything."
+  type        = bool
+  default     = true
+}
+
+variable "agent_max_apply" {
+  description = "Most applications the agent may fill or send in one run."
+  type        = number
+  default     = 15
+}

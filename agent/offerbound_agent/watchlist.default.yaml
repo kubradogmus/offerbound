@@ -1,0 +1,56 @@
+# Companies whose public job boards the agent reads every day.
+# ats: greenhouse | lever | ashby ; board: the token in the company's job-board URL
+#   greenhouse: job-boards.greenhouse.io/<board>   lever: jobs.lever.co/<board>   ashby: jobs.ashbyhq.com/<board>
+# A board that no longer exists shows up under "Boards that could not be read" in the daily report:
+# fix or delete that line. Put your own copy in the bucket as config/watchlist.yaml to override this file.
+boards:
+  # Greenhouse
+  - {company: Intercom, ats: greenhouse, board: intercom}
+  - {company: Stripe, ats: greenhouse, board: stripe}
+  - {company: Datadog, ats: greenhouse, board: datadog}
+  - {company: Cloudflare, ats: greenhouse, board: cloudflare}
+  - {company: MongoDB, ats: greenhouse, board: mongodb}
+  - {company: GitLab, ats: greenhouse, board: gitlab}
+  - {company: Elastic, ats: greenhouse, board: elastic}
+  - {company: Canonical, ats: greenhouse, board: canonical}
+  - {company: Sporty Group, ats: greenhouse, board: sportygroup}
+  - {company: Workhuman, ats: greenhouse, board: workhuman}
+  - {company: Squarespace, ats: greenhouse, board: squarespace}
+  - {company: Toast, ats: greenhouse, board: toast}
+  - {company: Okta, ats: greenhouse, board: okta}
+  - {company: Coinbase, ats: greenhouse, board: coinbase}
+  - {company: Twilio, ats: greenhouse, board: twilio}
+  - {company: Dropbox, ats: greenhouse, board: dropbox}
+  - {company: Samsara, ats: greenhouse, board: samsara}
+  - {company: Grafana Labs, ats: greenhouse, board: grafanalabs}
+  - {company: Cockroach Labs, ats: greenhouse, board: cockroachlabs}
+  - {company: PagerDuty, ats: greenhouse, board: pagerduty}
+  - {company: CircleCI, ats: greenhouse, board: circleci}
+  - {company: Fastly, ats: greenhouse, board: fastly}
+  - {company: Figma, ats: greenhouse, board: figma}
+  - {company: Airbnb, ats: greenhouse, board: airbnb}
+  - {company: Pinterest, ats: greenhouse, board: pinterest}
+  - {company: Reddit, ats: greenhouse, board: reddit}
+  - {company: Anthropic, ats: greenhouse, board: anthropic}
+  - {company: Qualtrics, ats: greenhouse, board: qualtrics}
+  - {company: Personio, ats: greenhouse, board: personio}
+  - {company: Fixify, ats: greenhouse, board: fixify}
+  # Ashby
+  - {company: Wayflyer, ats: ashby, board: wayflyer}
+  - {company: Pliant, ats: ashby, board: pliant}
+  - {company: Percona, ats: ashby, board: percona}
+  - {company: RevenueCat, ats: ashby, board: revenuecat}
+  - {company: OpenAI, ats: ashby, board: openai}
+  - {company: Supabase, ats: ashby, board: supabase}
+  - {company: Linear, ats: ashby, board: linear}
+  - {company: Vanta, ats: ashby, board: vanta}
+  - {company: Ramp, ats: ashby, board: ramp}
+  - {company: PostHog, ats: ashby, board: posthog}
+  - {company: ClickHouse, ats: ashby, board: clickhouse}
+  - {company: Deel, ats: ashby, board: deel}
+  - {company: Notion, ats: ashby, board: notion}
+  - {company: Confluent, ats: ashby, board: confluent}
+  # Lever
+  - {company: Shape (Laminar Projects), ats: lever, board: laminarprojects}
+  - {company: Palantir, ats: lever, board: palantir}
+  - {company: Mistral AI, ats: lever, board: mistral}

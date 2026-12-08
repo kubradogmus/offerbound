@@ -56,9 +56,10 @@ terraform apply -input=false -auto-approve \
   -var "region=${REGION}" -var "github_repo=${REPO}" -var "budget_email=${BUDGET_EMAIL}" \
   -var "github_oidc_provider_arn=${OIDC_ARN}"
 
-say "Done. Copy these three lines back to Claude (they are not secrets):"
+say "Done. Copy these lines back to Claude (they are not secrets):"
 echo "AWS_DEPLOY_ROLE_ARN=$(terraform output -raw deploy_role_arn)"
 echo "SITE_BUCKET=$(terraform output -raw bucket_name)"
 echo "CF_DISTRIBUTION_ID=$(terraform output -raw distribution_id)"
+echo "AGENT_ECR_REPOSITORY=$(terraform output -raw agent_ecr_repository)"
 echo
 echo "Site address (live after the first deploy): $(terraform output -raw site_url)"

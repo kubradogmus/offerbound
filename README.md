@@ -20,6 +20,10 @@ Job seekers say the worst part of searching is silence after applying, and recru
 
 It complements job-hunting pipelines such as [career-ops](https://github.com/career-ops-hq/career-ops): they help you find and evaluate roles, Offerbound helps you win the interview.
 
+## Daily agent in the cloud
+
+`agent/` is an optional agent that runs every day in your own AWS account, even with your computer off: it reads the public job boards of the companies you follow, filters and de-duplicates roles, fills (and, if you allow it, submits) applications using only facts from your profile, and emails you a report. See [agent/README.md](agent/README.md).
+
 ## Features
 
 | | What it does |

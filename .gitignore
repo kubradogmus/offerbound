@@ -21,3 +21,7 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+
+# agent: private files never live in the repo
+agent/private/
+agent/**/state/

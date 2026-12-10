@@ -51,6 +51,10 @@ OIDC_ARN="$(aws iam list-open-id-connect-providers --query "OpenIDConnectProvide
 terraform init -input=false -reconfigure \
   -backend-config="bucket=${STATE}" -backend-config="key=offerbound/site.tfstate" -backend-config="region=${REGION}" >/dev/null
 
+# If this Terraform state created the provider itself, keep managing it here: passing its ARN in
+# as "existing" would make Terraform delete it, and GitHub deploys would then fail to sign in.
+if terraform state list 2>/dev/null | grep -q '^aws_iam_openid_connect_provider.github'; then OIDC_ARN=""; fi
+
 say "5/5 Creating the site (this shows the plan, then applies it)"
 terraform apply -input=false -auto-approve \
   -var "region=${REGION}" -var "github_repo=${REPO}" -var "budget_email=${BUDGET_EMAIL}" \

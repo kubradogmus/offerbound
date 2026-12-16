@@ -23,3 +23,4 @@ Design rules
 - **Code first, model second.** Listing, filtering and de-duplicating are plain Python. A model is called only for a job that already passed the rules, and a per-run call cap stops runaway use (`OFFERBOUND_MAX_CALLS`).
 - **Bring your own key.** Gemini free tier by default; Claude API only on request. A refused request stops the run, it never moves to a paid path.
 - **Personal data stays in your private repo.** This public repo holds generic code, and CI fails if an email address or phone number sneaks in.
+- **Dependencies are passed in, not patched.** The model (`LLM(provider=...)`), storage (`LocalStore` / `AwsStore`) and the outside world (`Deps`: job fetching, the clock, the browser) are handed to `run()` and `find()`. Production wires the defaults in one place (`main()`); tests pass fakes, so the suite needs no network, no browser and no paid model call.

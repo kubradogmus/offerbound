@@ -7,6 +7,7 @@ import subprocess
 import pytest
 
 from offerbound_agent import filters, find_jobs, sources
+from offerbound_agent.deps import Deps
 from offerbound_agent.sources import Job
 from offerbound_agent.store import LocalStore
 
@@ -77,7 +78,7 @@ def test_get_does_not_hide_other_http_errors(monkeypatch):
 
 # ---------- find_jobs ----------
 @pytest.fixture
-def folder(tmp_path, monkeypatch):
+def folder(tmp_path):
     (tmp_path / "config").mkdir()
     (tmp_path / "config/profile.json").write_text(json.dumps({"auto_submit": "all", "profile_valid_until": "2999-01-01"}))
     (tmp_path / "config/applied_seed.json").write_text(json.dumps([{"company": "Acme", "role": "Platform Engineer", "date": "2026-12-01"}]))
@@ -91,37 +92,36 @@ def folder(tmp_path, monkeypatch):
                 job("Site Reliability Engineer", jid="2"),                                # keep
                 job("Staff Engineer", company="Beta", jid="3", source="ashby"),           # filtered by level
                 job("Technical Support Engineer", "Remote - EMEA", company="Beta", jid="4", source="ashby")], ["Gamma: HTTP 404"]
-    monkeypatch.setattr(find_jobs, "fetch_all", fake_fetch)
-    return tmp_path, seen
+    return tmp_path, seen, Deps(fetch_jobs=fake_fetch)
 
 
 def test_find_lists_new_matching_jobs(folder):
-    path, _ = folder
-    out = find_jobs.find(LocalStore(str(path)))
+    path, _, deps = folder
+    out = find_jobs.find(LocalStore(str(path)), deps=deps)
     assert sorted(c["title"] for c in out["candidates"]) == ["Site Reliability Engineer", "Technical Support Engineer"]
     assert out["skipped"]["duplicate or company limit"] == 1 and out["board_errors"] == ["Gamma: HTTP 404"]
     assert out["submit_allowed"] is True and {"key", "apply_url", "description"} <= set(out["candidates"][0])
 
 
 def test_find_respects_max_and_source(folder):
-    path, seen = folder
-    out = find_jobs.find(LocalStore(str(path)), max_n=1)
+    path, seen, deps = folder
+    out = find_jobs.find(LocalStore(str(path)), max_n=1, deps=deps)
     assert len(out["candidates"]) == 1 and out["more_candidates"] == 1
     seen.clear()
-    out = find_jobs.find(LocalStore(str(path)), only={"ashby"})
+    out = find_jobs.find(LocalStore(str(path)), only={"ashby"}, deps=deps)
     assert [e["ats"] for e in seen] == ["ashby"] and {c["source"] for c in out["candidates"]} == {"ashby"}
 
 
 def test_find_blocks_submit_after_profile_date(folder):
-    path, _ = folder
+    path, _, deps = folder
     (path / "config/profile.json").write_text(json.dumps({"auto_submit": "all", "profile_valid_until": "2000-01-01"}))
-    out = find_jobs.find(LocalStore(str(path)))
+    out = find_jobs.find(LocalStore(str(path)), deps=deps)
     assert out["submit_allowed"] is False and "2000-01-01" in out["why"]
 
 
 def test_cli_prints_json_and_rejects_unknown_source(folder, capsys):
-    path, _ = folder
-    find_jobs.main(["--local", str(path), "--source", "ashby"])
+    path, _, deps = folder
+    find_jobs.main(["--local", str(path), "--source", "ashby"], deps)
     assert json.loads(capsys.readouterr().out)["total_jobs_read"] == 2
     with pytest.raises(SystemExit):
         find_jobs.main(["--local", str(path), "--source", "workday"])
@@ -137,17 +137,17 @@ def test_posted_dates_sort_across_boards():
 
 
 def test_find_skips_jobs_the_agent_already_saw(folder):
-    path, _ = folder
+    path, _, deps = folder
     store = LocalStore(str(path))
     store.put_job("greenhouse#acme#2", {"status": "filtered"})
-    out = find_jobs.find(store)
+    out = find_jobs.find(store, deps=deps)
     assert [c["title"] for c in out["candidates"]] == ["Technical Support Engineer"]
 
 
-def test_find_handles_negative_max_and_boards_without_ats(folder, monkeypatch):
-    path, seen = folder
+def test_find_handles_negative_max_and_boards_without_ats(folder):
+    path, seen, deps = folder
     (path / "config/watchlist.yaml").write_text("boards:\n  - {company: X, board: x}\n  - {company: Beta, ats: ashby, board: beta}\n")
-    out = find_jobs.find(LocalStore(str(path)), max_n=-3, only={"ashby"})
+    out = find_jobs.find(LocalStore(str(path)), max_n=-3, only={"ashby"}, deps=deps)
     assert out["candidates"] == [] and [b["company"] for b in seen] == ["Beta"]
 
 

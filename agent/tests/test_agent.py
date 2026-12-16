@@ -134,7 +134,7 @@ class FakeLLM:
         return fake_answers(fields)
 
 
-def test_full_run_local(tmp_path, monkeypatch):
+def test_full_run_local(tmp_path):
     from offerbound_agent import main as m
     from offerbound_agent.store import LocalStore
     (tmp_path / "config").mkdir()
@@ -147,14 +147,14 @@ def test_full_run_local(tmp_path, monkeypatch):
     (tmp_path / "config" / "applied_seed.json").write_text(json.dumps([{"company": "Old Co", "role": "Platform Engineer"}]))
     jobs = [job(company="New Co"), job(company="Old Co"), job(title="Support Engineer", company="Other"),
             job(title="Staff Platform Engineer", company="Big")]
-    monkeypatch.setattr(m, "fetch_all", lambda wl: (jobs, ["Gone Co (greenhouse/gone): HTTP 404"]))
+    from offerbound_agent.deps import Deps
+    deps = Deps(fetch_jobs=lambda wl: (jobs, ["Gone Co (greenhouse/gone): HTTP 404"]))   # injected, nothing patched
     if CHROMIUM:
         import playwright.async_api as pa
-        orig = pa.async_playwright
 
         class Wrap:
             def __init__(self):
-                self.cm = orig()
+                self.cm = pa.async_playwright()
 
             async def __aenter__(self):
                 pw = await self.cm.__aenter__()
@@ -164,15 +164,15 @@ def test_full_run_local(tmp_path, monkeypatch):
 
             async def __aexit__(self, *a):
                 return await self.cm.__aexit__(*a)
-        monkeypatch.setattr(pa, "async_playwright", Wrap)
+        deps.playwright = Wrap
     store = LocalStore(str(tmp_path))
-    out = asyncio.run(m.run(store, FakeLLM(), True, 10, 10, tmp_path / "work"))
+    out = asyncio.run(m.run(store, FakeLLM(), True, 10, 10, tmp_path / "work", deps))
     st = {r["company"]: r["status"] for r in out["results"]}
     assert st == {"New Co": "submitted", "Old Co": "skipped", "Other": "skipped"}, out["results"]
     report = next((tmp_path / "runs").rglob("report.txt")).read_text()
     assert "New Co" in report and "HTTP 404" in report
     # second run: nothing new, and New Co is never sent twice
-    out2 = asyncio.run(m.run(LocalStore(str(tmp_path)), FakeLLM(), True, 10, 10, tmp_path / "work"))
+    out2 = asyncio.run(m.run(LocalStore(str(tmp_path)), FakeLLM(), True, 10, 10, tmp_path / "work", deps))
     assert out2["results"] == []
 
 

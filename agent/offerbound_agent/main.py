@@ -22,7 +22,7 @@ import yaml
 
 from . import filters, report
 from .apply import run_application
-from .sources import fetch_all
+from .deps import Deps
 from .store import AwsStore, LocalStore, today
 
 
@@ -57,24 +57,26 @@ def anthropic_key() -> str | None:
 from .providers import BudgetExceeded, QuotaExceeded  # noqa: E402
 
 
-def submit_allowed(profile: dict) -> tuple[bool, str]:
+def submit_allowed(profile: dict, today_fn=today) -> tuple[bool, str]:
     if str(profile.get("auto_submit", "off")).lower() not in ("all", "true", "yes"):
         return False, "auto_submit is off"
     until = profile.get("profile_valid_until")
-    if until and today() > until:
+    if until and today_fn() > until:
         # e.g. the profile says "currently employed" only until a known date; past it, stop and ask.
         return False, f"profile facts were confirmed only until {until}: update config/profile.json"
     return True, ""
 
 
-async def run(store, llm, submit: bool, max_apply: int, max_assess: int, workdir: Path) -> dict:
+async def run(store, llm, submit: bool, max_apply: int, max_assess: int, workdir: Path, deps: Deps | None = None) -> dict:
+    deps = deps or Deps()
+    today = deps.today
     profile, watchlist, seed = load_config(store)
     rules = {**filters.DEFAULT_RULES, **profile.get("rules", {})}
-    allowed, why_not = submit_allowed(profile)
+    allowed, why_not = submit_allowed(profile, today)
     submit = submit and allowed
     applied = list(seed) + [{"company": a.get("company"), "role": a.get("title"), "ref": a.get("pk"), "date": a.get("date")}
                             for a in store.applied()]
-    jobs, errors = fetch_all(watchlist)
+    jobs, errors = deps.fetch_jobs(watchlist)
     results, checked, fit = [], 0, 0
 
     cv_files = profile.get("cv_files", {})                 # {"devops": "cv/DevOps.pdf", ...}
@@ -102,8 +104,7 @@ async def run(store, llm, submit: bool, max_apply: int, max_assess: int, workdir
             continue
         candidates.append(job)
 
-    from playwright.async_api import async_playwright
-    async with async_playwright() as pw:
+    async with deps.playwright() as pw:
         browser = await pw.chromium.launch(args=["--no-sandbox"])
         ctx = await browser.new_context(viewport={"width": 1280, "height": 1600}, locale="en-IE", timezone_id="Europe/Dublin")
         done = 0
@@ -175,7 +176,7 @@ def main(argv=None):
     from .llm import LLM
     llm = LLM(anthropic_key())   # provider comes from OFFERBOUND_PROVIDER / GEMINI_API_KEY
     with tempfile.TemporaryDirectory() as tmp:
-        asyncio.run(run(store, llm, not args.no_submit, args.limit, args.assess, Path(tmp)))
+        asyncio.run(run(store, llm, not args.no_submit, args.limit, args.assess, Path(tmp), Deps()))   # the one wiring point
 
 
 if __name__ == "__main__":

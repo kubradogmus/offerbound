@@ -123,18 +123,18 @@ ENDPOINTS = {
 }
 
 
-def fetch_board(entry: dict) -> list[Job]:
-    """entry = {"company": "Acme", "ats": "ashby", "board": "acme"}"""
+def fetch_board(entry: dict, get=None) -> list[Job]:
+    """entry = {"company": "Acme", "ats": "ashby", "board": "acme"}; get(url) -> parsed JSON (injectable)"""
     url, parse = ENDPOINTS[entry["ats"]]
-    data = _get(url.format(b=entry["board"]))
+    data = (get or _get)(url.format(b=entry["board"]))
     return parse(entry.get("company") or entry["board"], entry["board"], data)
 
 
-def fetch_all(watchlist: list[dict]) -> tuple[list[Job], list[str]]:
+def fetch_all(watchlist: list[dict], get=None) -> tuple[list[Job], list[str]]:
     jobs, errors = [], []
     for e in watchlist:
         try:
-            jobs += fetch_board(e)
+            jobs += fetch_board(e, get)
         except urllib.error.HTTPError as ex:
             errors.append(f"{e.get('company')} ({e['ats']}/{e['board']}): HTTP {ex.code}")
         except Exception as ex:  # network hiccup on one board must not stop the run

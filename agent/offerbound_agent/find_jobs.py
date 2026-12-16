@@ -15,7 +15,7 @@ from collections import Counter
 
 from . import filters
 from .main import load_config, submit_allowed
-from .sources import fetch_all
+from .deps import Deps
 from .store import LocalStore
 
 SOURCES = {"greenhouse", "ashby", "lever"}
@@ -32,15 +32,16 @@ def posted_iso(p: str) -> str:
     return p
 
 
-def find(store, max_n: int = 15, only: set[str] | None = None) -> dict:
+def find(store, max_n: int = 15, only: set[str] | None = None, deps: Deps | None = None) -> dict:
+    deps = deps or Deps()
     profile, watchlist, seed = load_config(store)
     only = only or set()
     max_n = max(0, max_n)
     rules = {**filters.DEFAULT_RULES, **profile.get("rules", {})}
-    allowed, why = submit_allowed(profile)
+    allowed, why = submit_allowed(profile, deps.today)
     applied = list(seed) + [{"company": a.get("company"), "role": a.get("title"), "ref": a.get("pk"), "date": a.get("date")}
                             for a in store.applied()]
-    jobs, errors = fetch_all([b for b in watchlist if not only or b.get("ats") in only])
+    jobs, errors = deps.fetch_jobs([b for b in watchlist if not only or b.get("ats") in only])
     jobs = [j for j in jobs if not only or j.source in only]
     skipped, cands = Counter(), []
     for j in jobs:
@@ -64,7 +65,7 @@ def find(store, max_n: int = 15, only: set[str] | None = None) -> dict:
             "more_candidates": max(0, len(cands) - max_n), "skipped": dict(skipped), "board_errors": errors}
 
 
-def main(argv=None):
+def main(argv=None, deps: Deps | None = None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--local", required=True, help="folder with config/ (profile.json, applied_seed.json, watchlist.yaml)")
     ap.add_argument("--max", type=int, default=15)
@@ -73,7 +74,7 @@ def main(argv=None):
     only = {x.strip().lower() for x in a.source.split(",") if x.strip()}
     if only - SOURCES:
         ap.error(f"unknown source: {', '.join(sorted(only - SOURCES))}")
-    print(json.dumps(find(LocalStore(a.local), a.max, only), ensure_ascii=False, indent=1))
+    print(json.dumps(find(LocalStore(a.local), a.max, only, deps or Deps()), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

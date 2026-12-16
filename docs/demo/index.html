@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offerbound demo (fictional data)</title>
+<style>
+:root{--ink:#1d1d1f;--mute:#666;--line:#e2e0da;--red:#e03131;--green:#2e7d32;--navy:#1f3864}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ee;color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.banner{background:#fff3cd;border:1px solid #e6cf7a;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:var(--mute);margin:0 0 18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.lab{font:11.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#666;margin-bottom:8px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kp div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kp b{display:block;font:600 26px ui-monospace,Menlo,monospace}.kp span{color:var(--mute);font-size:12.5px}
+.ags{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.ag{display:flex;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;align-items:center}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4px}.av i{display:block;flex:none;width:6px;height:9px;background:#fff;border-radius:3px}
+.pulse{animation:p 1.8s ease-in-out infinite}@keyframes p{0%,100%{box-shadow:0 0 0 0 #2e7d3266}50%{box-shadow:0 0 0 6px #2e7d3200}}
+.ag b{display:block;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.12em}.ag span{display:block;font-size:13px}.ag small{font:10.5px ui-monospace,Menlo,monospace}
+.q{display:flex;gap:8px;flex-wrap:wrap}.q i{font-style:normal;background:#e7efe5;border:1px solid #9cc79e;border-radius:8px;padding:6px 10px;line-height:1.25}.q small{display:block;font:11px ui-monospace,Menlo,monospace;color:#444}
+.log div{font:12.5px ui-monospace,Menlo,monospace;padding:3px 0;display:grid;grid-template-columns:90px 90px 1fr;gap:10px}.log em{font-style:normal;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+img{max-width:100%}
+</style></head><body><div class="wrap">
+<div class="banner"><b>Demo with fictional data.</b> Every name, company and number below is invented. Nothing here comes from a real job search.</div>
+<h1>Alex Example's Job Search Engine</h1><p class="sub">Offerbound dashboard demo · one router, eight small agents, you decide</p>
+<div class="box"><div class="lab">THIS WEEK (FICTIONAL)</div><div class="kp" id="kp"></div></div>
+<div class="box"><div class="lab">AGENTS · 8</div><div class="ags" id="ags"></div></div>
+<div class="two">
+<div class="box"><div class="lab">APPROVAL QUEUE · nothing goes out without your OK</div><div class="q" id="q"></div><small style="color:#666">drafts → mailbox → you → recruiter</small></div>
+<div class="box"><div class="lab">EVENT LOG</div><div class="log" id="log"></div></div>
+</div>
+<div class="box"><div class="lab">ARCHITECTURE</div><img src="../architecture.svg" alt="Architecture diagram"></div>
+</div>
+<script>
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+[["roles scouted",42],["fit your profile",9],["dry runs",3],["drafts waiting",4]].forEach(([l,n])=>{const d=el("div");d.append(el("b",null,n),el("span",null,l));kp.append(d)});
+const A=[["SCOUT","Nova","#e03131","finds roles on public boards","running · daily","p"],["APPLY","Atlas","#111","fills forms, dry run first","paused · dry run OK",""],["TAILOR","Tess","#b3261e","picks the right CV","manual",""],["HUNT","Hawk","#111","finds the hiring manager","manual",""],["REACH","Remi","#f07070","drafts outreach","manual",""],["FOLLOW","Fern","#555","drafts follow-ups","running · drafts only","p"],["PREP","Pip","#111","briefs each interview","running · drafts only","p"],["OFFER","Otto","#2e7d32","checks an offer vs your rule","manual",""]];
+A.forEach(([n,nm,c,s,st,p])=>{const r=el("div","ag"),av=el("span","av"+(p?" pulse":""));av.style.background=c;av.append(el("i"),el("i"));const x=el("div"),b=el("b",null,n+" · "+nm);const sm=el("small",null,st);sm.style.color=p?"#2e7d32":"#777";x.append(b,el("span",null,s),sm);r.append(av,x);ags.append(r)});
+[["Northwind","PREP draft"],["Contoso","FOLLOW draft"],["Acme","FOLLOW draft"],["Globex","REACH draft"]].forEach(([t,a])=>{const i=el("i");i.append(el("b",null,t),el("small",null,a+" · in mailbox"));q.append(i)});
+[["Mon 14 Dec","FOUND","Initech · Platform Engineer"],["Mon 14 Dec","SKIPPED","Umbrella · needs a visa sponsor"],["Tue 15 Dec","DRYRUN","Acme · form filled, not submitted"],["Tue 15 Dec","DRAFT","Contoso · follow-up ready"],["Wed 16 Dec","HANDED","Globex · asked for an emailed code, left to you"]].forEach(([d,a,t])=>{const r=el("div");r.append(el("span",null,d),el("em",null,a),el("span",null,t));log.append(r)});
+</script></body></html>

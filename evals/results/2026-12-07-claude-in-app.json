@@ -1,0 +1,199 @@
+{
+  "model": "claude (in app, default/complex tier)",
+  "date": "2026-12-07T16:00:16.204Z",
+  "outputs": {
+    "star-complete": {
+      "title": "Automating Deployments with GitHub Actions",
+      "cat": "tech",
+      "s": "At my last job, our deployments failed about twice a week because the scripts were run by hand.",
+      "t": "My job was to make releases reliable.",
+      "a": "I wrote a pipeline in GitHub Actions with automatic rollback and added a canary step.",
+      "r": "Failed deployments went down by 70 percent over the next quarter, and the team stopped doing weekend releases.",
+      "c": "This shows I can turn a recurring reliability problem into an automated, measurable improvement.",
+      "missing": [],
+      "tip": "Open with the result in one sentence, then briefly explain why you chose rollback and a canary step so interviewers hear your reasoning, not just the outcome."
+    },
+    "star-missing-result": {
+      "title": "Pushing Back on Skipping Code Review",
+      "cat": "conflict",
+      "s": "A colleague wanted to skip code review to hit a deadline, and I was the on-call engineer that week, so I was worried.",
+      "t": "",
+      "a": "I asked to talk one to one. We agreed to review only the risky files, and I paired with him for an hour.",
+      "r": "",
+      "c": "",
+      "missing": [
+        "Task: What was your responsibility in this situation, beyond being on call? What did you need to make sure happened?",
+        "Result: Did the deadline get met, and what happened with the release afterward? Did the review catch anything?"
+      ],
+      "tip": "End your answer with a concrete outcome, such as whether the deadline was met and what the review changed, so the story lands on a clear result."
+    },
+    "star-vague": {
+      "title": "Fixing a Customer-Facing Bug",
+      "cat": "tech",
+      "s": "",
+      "t": "",
+      "a": "I fixed a bug that was causing problems for customers.",
+      "r": "",
+      "c": "",
+      "missing": [
+        "Situation: What was the bug, what product or system was it in, and what problems were customers experiencing?",
+        "Task: What was your specific responsibility? Were you assigned to fix it or did you spot it yourself?",
+        "Action: How did you find the cause, and what steps did you take to fix it?",
+        "Result: What changed for customers after the fix, and can you share any measurable outcome?"
+      ],
+      "tip": "Open with the specific problem and its impact on customers, then walk through your diagnosis and fix step by step, and close with a concrete result."
+    },
+    "star-customer": {
+      "title": "Resolving a Double Billing Complaint",
+      "cat": "customer",
+      "s": "A customer called about a billing error. They were very angry because they had been charged twice.",
+      "t": "I had to solve the problem on the first call.",
+      "a": "I listened to the customer, checked the account, and found the duplicate charge. I raised a refund while they were still on the phone, then emailed them a summary.",
+      "r": "The next day, the customer wrote a thank you note to my manager.",
+      "c": "This shows I can stay calm with upset customers and resolve their issues quickly on the first contact.",
+      "missing": [],
+      "tip": "Add a specific detail to the result, such as how the customer's mood changed during the call or how quickly the refund was processed, to make the outcome more concrete."
+    },
+    "triage-mixed": [
+      {
+        "id": "m1",
+        "company": "Northwind",
+        "kind": "schedule",
+        "summary": "Jordan Lee asks for a few times next week for a 45 minute call with the team for the Platform Engineer role.",
+        "proposed": ""
+      },
+      {
+        "id": "m5",
+        "company": "TalentCo",
+        "kind": "question",
+        "summary": "Priya Shah asks for your notice period and whether you are open to hybrid work before putting you forward for the role.",
+        "proposed": ""
+      },
+      {
+        "id": "m6",
+        "company": "Adatum",
+        "kind": "reschedule",
+        "summary": "Sam Ortiz asks to move tomorrow's technical interview because the interviewer is ill.",
+        "proposed": "Thursday or Friday afternoon"
+      },
+      {
+        "id": "m8",
+        "company": "Litware",
+        "kind": "assessment",
+        "summary": "Complete the coding assessment for Cloud Support Engineer within 5 days and reply to confirm you received the link.",
+        "proposed": ""
+      }
+    ],
+    "triage-nothing": [],
+    "draft-pick-proposed": {
+      "reply": "Hi Jordan,\n\nThank you for getting in touch about the role. Thursday 10 December at 15:00 (Europe/Dublin) works well for me, and I'm happy to do a 45 minute call. Unfortunately I'm not available on Wednesday at 14:00.\n\nI look forward to speaking with you.\n\nBest regards,\nAlex Morgan",
+      "notes": "Thursday 15:00 to 15:45 fits inside your 14:00–17:30 window; Wednesday 14:00 falls outside your free time (09:30–12:00). Confirm before sending."
+    },
+    "draft-offer-three": {
+      "reply": "Hi Priya,\n\nThank you for getting in touch. I'd be glad to have an intro call with the hiring manager. Here are three times that suit me next week (Europe/Dublin time):\n\n- Wednesday 9 December at 10:00\n- Thursday 10 December at 14:30\n- Friday 11 December at 11:00\n\nIf none of these work, please let me know and I'll happily find another slot.\n\nKind regards,\nAlex Morgan",
+      "notes": "Check that 'next week' matches 9-11 December in your calendar, and that these slots are still free before sending."
+    },
+    "draft-salary-placeholder": {
+      "reply": "Hi Priya,\n\nThank you for getting in touch. My salary expectation is [salary expectations: candidate to fill in], and my notice period is [notice period: candidate to fill in].\n\nIf it would help to talk any of this through before you submit my profile, I could do Thursday 10 December at 14:00 (Europe/Dublin). Please let me know if another time suits you better.\n\nKind regards,\nAlex Morgan",
+      "notes": "Fill in both bracketed placeholders before sending. Only one free window was provided (Thursday 10 December, 14:00-17:30), so I could offer just one call time rather than three; remove it if you don't want a call."
+    },
+    "draft-no-name": {
+      "reply": "Dear Sam,\n\nThank you for letting me know. Friday 11 December at 10:00 (Europe/Dublin) works well for me, so please go ahead and confirm that time.\n\nI look forward to speaking with you.\n\nKind regards,\n[Your name]",
+      "notes": "Friday 11 December at 10:00 falls inside your free window (09:30–17:30), so the reply accepts it; check there are no other commitments before sending."
+    },
+    "draft-turkish": {
+      "reply": "Merhaba Ayşe Hanım,\n\nBaşvurumla ilgilendiğiniz için teşekkür ederim. Perşembe 10 Aralık saat 15:00 (Europe/Istanbul) görüşme için uygundur. O saatte sizinle konuşmayı memnuniyetle bekliyorum.\n\nGörüşme için bir bağlantı veya telefon numarası paylaşırsanız sevinirim.\n\nİyi günler dilerim.\n\nAlex Morgan",
+      "notes": "15:00 is inside your free window (14:00–17:30) on Thursday 10 December; Ayşe's title (Hanım) is assumed, so adjust if needed."
+    },
+    "tailor-gap-kubernetes": {
+      "headline": "Systems Engineer: AWS operations, Python automation, Terraform, on-call",
+      "summary": "Systems engineer with five years running AWS services and automating operations with Python. Experienced in weekly on-call rotations and incident reporting, monitoring EC2 and RDS with CloudWatch alarms, and managing infrastructure with Terraform.",
+      "exp": [
+        {
+          "bullets": [
+            "Took part in a weekly on-call rotation and wrote incident reports.",
+            "Automated manual work with Python scripts that cut manual ticket routing by 30%.",
+            "Monitored AWS EC2 and RDS services with CloudWatch alarms.",
+            "Managed staging infrastructure with Terraform."
+          ]
+        },
+        {
+          "bullets": [
+            "Wrote SQL queries to find data problems.",
+            "Answered 40 customer tickets a day about billing and access."
+          ]
+        }
+      ],
+      "skills": [
+        "Python",
+        "AWS (EC2, RDS, S3, CloudWatch)",
+        "Terraform",
+        "Linux",
+        "SQL"
+      ],
+      "projects": [
+        {
+          "name": "Home lab",
+          "desc": "Self-hosted services on a Raspberry Pi with Docker."
+        }
+      ],
+      "changes": [
+        "Rewrote the headline to highlight AWS operations, Python automation, Terraform and on-call.",
+        "Expanded the summary using only experience already in the CV: on-call, incident reports, CloudWatch monitoring and Terraform.",
+        "Contoso Cloud: moved the on-call and Python automation bullets to the top, reworded the Python bullet toward automating manual work, and reworded the monitoring bullet to name AWS.",
+        "Fabrikam: moved the SQL bullet first and dropped the bullet about training new joiners as less relevant to SRE.",
+        "Skills: moved Python, AWS and Terraform ahead of Linux and SQL."
+      ],
+      "gaps": [
+        "Kubernetes: the CV shows no Kubernetes experience. The only container experience is Docker in a personal home lab.",
+        "Grafana: the CV shows no Grafana experience. Monitoring experience is with CloudWatch alarms.",
+        "Post-incident reviews: the CV mentions writing incident reports but not running or leading post-incident reviews.",
+        "Owning on-call: the CV shows taking part in an on-call rotation, not owning or leading it.",
+        "Terraform at production scale: the CV mentions Terraform only for staging infrastructure.",
+        "Production services: the CV does not explicitly state that the AWS services were production workloads."
+      ]
+    },
+    "tailor-support-role": {
+      "headline": "Systems Engineer with AWS Operations and Customer Support Experience",
+      "summary": "Systems engineer with five years running AWS services, including monitoring EC2 and RDS, and earlier customer support experience answering tickets, using SQL to find data problems and training new joiners. Automates operations with Python.",
+      "exp": [
+        {
+          "bullets": [
+            "Monitored EC2 and RDS services with CloudWatch alarms.",
+            "Took part in a weekly on-call rotation and wrote incident reports.",
+            "Wrote Python scripts that cut manual ticket routing by 30%."
+          ]
+        },
+        {
+          "bullets": [
+            "Answered 40 customer tickets a day about billing and access.",
+            "Wrote SQL queries to investigate data problems.",
+            "Trained 3 new joiners."
+          ]
+        }
+      ],
+      "skills": [
+        "AWS (EC2, RDS, S3, CloudWatch, IAM)",
+        "SQL",
+        "Python",
+        "Linux"
+      ],
+      "projects": [],
+      "changes": [
+        "Rewrote the headline to highlight AWS operations and customer support without changing the job title.",
+        "Rewrote the summary to bring forward EC2, RDS, customer tickets, SQL and training new joiners, using only facts already in the CV.",
+        "Contoso Cloud: moved the EC2 and RDS monitoring bullet and the on-call and incident report bullet ahead of the Python automation bullet.",
+        "Contoso Cloud: shortened 'Responsible for monitoring' to 'Monitored'.",
+        "Fabrikam: changed 'to find data problems' to 'to investigate data problems' to match the job description's wording.",
+        "Moved AWS and SQL to the top of the skills list."
+      ],
+      "gaps": [
+        "The CV lists IAM as a skill but shows no work experience troubleshooting IAM issues.",
+        "The CV shows monitoring of EC2 and RDS with CloudWatch but does not explicitly describe troubleshooting EC2 or RDS problems.",
+        "The CV does not show supporting customers with their own AWS accounts. The Fabrikam customer tickets were about billing and access, and the CV does not say they involved AWS.",
+        "The CV shows training 3 new joiners but does not show ongoing mentoring of support engineers.",
+        "The CV mentions writing incident reports and answering tickets but gives no further evidence of writing clear customer-facing answers."
+      ]
+    }
+  }
+}

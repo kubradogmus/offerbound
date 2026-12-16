@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Offerbound agent architecture">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="960" height="600" fill="#f3f2ee"/>
+<text x="30" y="40" font-size="22" font-weight="800" fill="#1d1d1f">Offerbound: one router, small agents, you decide</text>
+<text x="30" y="62" font-size="13" fill="#666">Nothing personal leaves your accounts without your OK. No passwords, CAPTCHAs or emailed codes are ever handled.</text>
+
+<g font-size="13">
+<rect x="30" y="95" width="190" height="150" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="46" y="120" font-weight="700">PUBLIC SOURCES</text>
+<text x="46" y="148">Greenhouse boards</text><text x="46" y="170">Ashby boards</text><text x="46" y="192">Lever boards</text>
+<text x="46" y="220" fill="#666" font-size="12">official public job APIs</text>
+
+<rect x="260" y="95" width="200" height="150" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="276" y="120" font-weight="700">SCOUT · find_jobs</text>
+<text x="276" y="146">role + location rules</text><text x="276" y="166">duplicate check</text><text x="276" y="186">per-company limits</text><text x="276" y="206">no model call needed</text>
+
+<rect x="500" y="95" width="200" height="150" rx="12" fill="#fff" stroke="#e03131" stroke-width="2"/>
+<text x="516" y="120" font-weight="700" fill="#e03131">ROUTER · needs you?</text>
+<text x="516" y="146">fit check vs your profile</text><text x="516" y="166">only facts from your CV</text><text x="516" y="186">unknown answer → skip</text><text x="516" y="206">call cap per run</text>
+
+<rect x="740" y="95" width="190" height="150" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="756" y="120" font-weight="700">MODEL (your key)</text>
+<text x="756" y="146">Gemini free tier</text><text x="756" y="166">or Claude (opt-in)</text><text x="756" y="186">quota hit → stop</text><text x="756" y="206">never switches to paid</text>
+</g>
+
+<g stroke="#555" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M220 170H258"/><path d="M460 170H498"/><path d="M700 170H738"/>
+</g>
+
+<text x="30" y="285" font-size="14" font-weight="700">AGENTS</text>
+<g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="30" y="298" width="105" height="54" rx="10" fill="#e03131"/><text x="82" y="322">SCOUT</text><text x="82" y="340" font-weight="400">finds roles</text>
+<rect x="145" y="298" width="105" height="54" rx="10" fill="#111"/><text x="197" y="322">APPLY</text><text x="197" y="340" font-weight="400">fills forms</text>
+<rect x="260" y="298" width="105" height="54" rx="10" fill="#b3261e"/><text x="312" y="322">TAILOR</text><text x="312" y="340" font-weight="400">picks CV</text>
+<rect x="375" y="298" width="105" height="54" rx="10" fill="#111"/><text x="427" y="322">HUNT</text><text x="427" y="340" font-weight="400">finds contact</text>
+<rect x="490" y="298" width="105" height="54" rx="10" fill="#f07070"/><text x="542" y="322">REACH</text><text x="542" y="340" font-weight="400">drafts note</text>
+<rect x="605" y="298" width="105" height="54" rx="10" fill="#555"/><text x="657" y="322">FOLLOW</text><text x="657" y="340" font-weight="400">drafts nudge</text>
+<rect x="720" y="298" width="105" height="54" rx="10" fill="#111"/><text x="772" y="322">PREP</text><text x="772" y="340" font-weight="400">interview brief</text>
+<rect x="835" y="298" width="95" height="54" rx="10" fill="#2e7d32"/><text x="882" y="322">OFFER</text><text x="882" y="340" font-weight="400">checks offer</text>
+</g>
+<path d="M600 245V270H480V296" stroke="#555" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<g font-size="13">
+<rect x="30" y="395" width="420" height="165" rx="12" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+<text x="46" y="420" font-weight="700" fill="#2e7d32">HUMAN GATE · approval queue</text>
+<text x="46" y="446">Outreach and follow-ups are Gmail drafts, never sent</text>
+<text x="46" y="466">Calls, interviews and offers always go to you</text>
+<text x="46" y="486">Applications: dry run first, small daily cap, logged</text>
+<text x="46" y="506">CAPTCHA or emailed code → stop and hand it to you</text>
+<text x="46" y="526" fill="#666" font-size="12">drafts → Gmail → you → recruiter</text>
+
+<rect x="490" y="395" width="215" height="165" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="506" y="420" font-weight="700">PRIVATE REPO (yours)</text>
+<text x="506" y="446">profile.json</text><text x="506" y="466">CVs</text><text x="506" y="486">applied list</text><text x="506" y="506">logs</text>
+<text x="506" y="530" fill="#666" font-size="12">personal data lives only here</text>
+
+<rect x="725" y="395" width="205" height="165" rx="12" fill="#fff" stroke="#ddd"/>
+<text x="741" y="420" font-weight="700">PUBLIC REPO (Offerbound)</text>
+<text x="741" y="446">generic code only</text><text x="741" y="466">tests + CI scan for</text><text x="741" y="486">emails / phone numbers</text>
+<text x="741" y="530" fill="#666" font-size="12">no personal data, ever</text>
+</g>
+<path d="M705 477H723" stroke="#555" stroke-width="2" marker-end="url(#a)" fill="none"/>
+</svg>

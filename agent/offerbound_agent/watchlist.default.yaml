@@ -1,0 +1,20 @@
+# Companies whose public job boards the agent reads every day.
+# ats: greenhouse | lever | ashby ; board: the token in the company's job-board URL
+#   greenhouse: job-boards.greenhouse.io/<board>   lever: jobs.lever.co/<board>   ashby: jobs.ashbyhq.com/<board>
+# A board that no longer exists shows up under "Boards that could not be read" in the daily report:
+# fix or delete that line. Put your own copy in the bucket as config/watchlist.yaml to override this file.
+boards:
+  # A small, neutral starter list of large companies with public boards. Replace it with your own.
+  # Greenhouse
+  - {company: Cloudflare, ats: greenhouse, board: cloudflare}
+  - {company: GitLab, ats: greenhouse, board: gitlab}
+  - {company: Figma, ats: greenhouse, board: figma}
+  - {company: Airbnb, ats: greenhouse, board: airbnb}
+  - {company: Pinterest, ats: greenhouse, board: pinterest}
+  - {company: Reddit, ats: greenhouse, board: reddit}
+  # Ashby
+  - {company: Linear, ats: ashby, board: linear}
+  - {company: Notion, ats: ashby, board: notion}
+  - {company: Ramp, ats: ashby, board: ramp}
+  # Lever
+  - {company: Palantir, ats: lever, board: palantir}

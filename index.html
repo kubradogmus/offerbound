@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offerbound</title>
+<meta name="claude:search" content="Offerbound is a free, open-source interview practice and job-search tool. You run a mock interview out loud for any role or a job you prepared, then review your answer's most-used words, job terms, STAR coverage, filler words and pace. It also keeps a story bank, CV checks and an application tracker. Similar to an interview warmup or mock interview coach.">
+<style>
+/* DESIGN: "bound for an offer". The page is a route: practise, apply, interview, offer.
+   SIGNATURE: the route line in the header shows how far your applications have travelled, from your own data.
+   COLOUR: harbour #1d3f63 (header), ink #142033, signal amber #f2b33d (clock, nudges), offer green #2e8b57, paper #f4f6f9.
+   TYPE: Bricolage Grotesque (self-hosted, 600/700) for headings and numbers; the system face for reading, so every language renders.
+   LAYOUT: header with route + grouped tabs (Prepare / Apply / You); one working surface per view. */
+@font-face{font-family:Bricolage;font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Bricolage;font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Bricolage;font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Bricolage;font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--hot-ink:light-dark(#8a5a00,#f2c66e);--g-green:light-dark(#2e7d32,#86c98a);--g-greenbg:light-dark(#e5f4e4,#1f3322);--g-red:light-dark(#c0392b,#ef8a7e);--g-redbg:light-dark(#fbebeb,#3a2222);--g-amber:light-dark(#a5660a,#e3b25e);--g-amberbg:light-dark(#f9eeda,#3a2f1a);--g-gray:light-dark(#62615c,#bdbcb6);--g-graybg:light-dark(#f0efec,#2b2b2e);--g-blue:light-dark(#2f5f98,#8fb7e6);--g-bluebg:light-dark(#e7f1fb,#1d2a3a);--g-slate:light-dark(#4b6077,#9fb3c8);--g-slatebg:light-dark(#eef2f6,#1f2833);--bg:light-dark(#f4f6f9,#0c1522);--ink:light-dark(#142033,#e9eef5);--sky:light-dark(#2f6aa3,#7fb0e0);--band:light-dark(#1d3f63,#102338);--card:light-dark(#ffffff,#14202f);--line:light-dark(#d9e0ea,#26364a);--soft:light-dark(#eaeff5,#111c2a);--mut:light-dark(#566477,#9fb0c4);--hot:#f2b33d;--go:light-dark(#2e8b57,#7fcf9f);--display:Bricolage,ui-sans-serif,system-ui,sans-serif;--r:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Arabic',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:28px}h2{font-size:26px}h3{font-size:18px;font-weight:600}
+main h2{margin-bottom:4px}
+.band{padding:clamp(22px,3.5vw,40px) max(5vw,16px)}
+.top{background:var(--band);color:#eef3f9;padding-top:18px;padding-bottom:0}
+:root[data-theme=dark] .top,.top:where(:root:not([data-theme=light]) *){}
+
+.wrap{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.brand h1{color:#fff}.brand .lead{flex:1 1 320px;margin:0;font-size:15px;color:#c3d3e6;max-width:60ch}
+.lang select{min-height:36px;width:auto;padding:4px 10px;border-radius:8px;border-color:#3d5f84;background:#173553;color:#eef3f9;font-size:14px}
+.brand .side{margin-left:auto;display:flex;align-items:center;gap:12px}.sync{margin:0;font-size:13px;color:#9db5cf}
+.route{list-style:none;display:flex;margin:20px 0 4px;padding:0;max-width:760px}
+.route li{flex:1;position:relative;padding-top:22px}
+.route li::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:#3d5f84}
+.route li:first-child::before{left:7px}.route li:last-child::before{right:auto;width:7px}
+.route li.on::before{background:var(--hot)}
+.route a{color:inherit;text-decoration:none;display:block;padding-right:8px}
+.route a::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--band);border:2px solid #5d7fa4;box-sizing:border-box}
+.route li.on a::before{background:var(--hot);border-color:var(--hot)}.route li.win a::before{background:#5fd08f;border-color:#5fd08f}
+.route b{display:block;font:700 22px/1.1 var(--display);color:#fff}.route span{font-size:13px;color:#b8cbe0}
+.route a:hover span{color:#fff;text-decoration:underline}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+nav .grp{font-size:12px;color:#93acc8;padding:0 6px 13px 14px;align-self:flex-end}nav .grp:first-child{padding-left:0}
+nav a{padding:10px 14px;border-radius:10px 10px 0 0;color:#dfe8f2;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff14;color:#fff}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}nav a{white-space:nowrap;flex:none}.sync{display:none}nav .grp{display:none}.route b{font-size:18px}.route span{font-size:12px}.brand .lead{display:none}}
+main .view{display:none}main .view.on{display:block}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;transition:background-color .12s,border-color .12s}
+button:hover:not(:disabled){border-color:var(--mut)}button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--ink);color:light-dark(#fff,#0c1522);border-color:var(--ink)}button.pri:hover:not(:disabled){background:light-dark(#22324d,#fff)}
+button.hot{background:var(--hot);color:#142033;border-color:var(--hot)}button.hot:hover:not(:disabled){background:#f5c15e;border-color:#f5c15e}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid light-dark(#2f6aa3,#f2b33d);outline-offset:2px}
+.top a:focus-visible,.top select:focus-visible{outline-color:var(--hot)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#b5c1d1,#3d5470)}
+textarea{min-height:88px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 1px 2px light-dark(#14203308,#0000)}
+.q{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,38px);line-height:1.12;letter-spacing:-.015em;margin:14px 0 20px;text-wrap:balance}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--soft);font-size:13px;font-weight:600;color:var(--mut)}
+.clock{display:flex;align-items:center;gap:18px;margin:8px 0 18px}
+.clock svg{width:108px;height:108px;flex:none}
+.clock b{font-family:var(--display);font-size:34px}
+.mut{color:var(--mut);font-size:14px}
+.par dt{font-weight:700;margin-top:10px}.par dd{margin:2px 0 0}
+.stars button{min-width:44px;padding:0}.stars button.on{background:var(--hot);border-color:var(--hot);color:#142033}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.list .card h3{margin:8px 0 6px}
+.list .card p{margin:4px 0;font-size:15px}.list .card p.tb{margin-top:8px;font-style:italic;color:var(--mut)}.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0 0}.chk input{width:22px;min-height:22px;flex:none}.tr{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}.tr p{margin:8px 0 0;font-size:15px}.tr mark{background:var(--hot);color:#142033;border-radius:4px;padding:0 3px}.stats{gap:14px;font-size:14px}.stats b{font-family:var(--display);font-size:20px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:16px;margin:0}.btn:focus-within{outline:3px solid var(--hot);outline-offset:2px}.seg{display:flex;gap:4px}.seg button{min-height:38px;padding:0 12px}.seg button.on{background:var(--ink);color:var(--bg)}.seg button.on.no{background:var(--soft);color:var(--mut)}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}.qa{border-top:1px solid var(--line);padding:16px 0}.qa h3{font-size:19px;margin-bottom:6px}.qa .ans{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px}.qa .ans p{margin:4px 0}.gap{color:var(--hot-ink);font-weight:700}.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:38px}.sync{font-size:14px;margin:-8px 0 14px;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}.kpi{background:var(--soft);border-radius:var(--r);padding:14px 16px}.kpi b{display:block;font-family:var(--display);font-size:32px;line-height:1.1}.kpi span{font-size:14px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:12px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mut)}.days i{display:block;width:100%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--sky);min-height:3px}.days div.today i{background:var(--hot)}
+.day h3{margin:22px 0 6px;font-size:16px;color:var(--mut)}.ev time{white-space:nowrap}.ev{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.ev time{color:var(--mut);font-variant-numeric:tabular-nums}
+.miss{background:light-dark(#fff1e6,#3a2412);border-radius:10px;padding:10px 14px;margin:10px 0}.miss li{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pills .x{min-height:38px;padding:0 10px 0 14px;display:inline-flex;gap:8px;align-items:center}.pills .x b{font-weight:600}
+@media(max-width:600px){.days{gap:3px;height:120px}.days div span{display:none}}
+.swbox{display:grid;place-items:center;padding:10px 0 4px;overflow:hidden}
+.swc{position:relative;width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -18px #10223a55;touch-action:pan-y;user-select:none;cursor:grab}.swc.done{cursor:default;text-align:center}
+.swc .stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:8px;font:700 18px var(--display);opacity:0;transition:opacity .15s}.swc .yes{right:18px;color:#16a34a}.swc .no{left:18px;color:#c2410c}.swc.r .yes,.swc.l .no{opacity:1}
+@media(prefers-reduced-motion:reduce){.swc{transition:none!important}}
+.tk .kpi{border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;min-height:auto;padding:14px 16px;display:block;font-weight:400}.tk .kpi.on{outline:2px solid var(--ink)}.tk .kpi i{display:block;height:4px;border-radius:2px;margin-top:10px}.tk .kpi span{display:block}
+.months{display:flex;align-items:flex-end;gap:8px;height:160px}.months>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px}.months .st{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}.months em{display:block}.months small{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.addbox summary{cursor:pointer;min-height:28px}.tools{gap:10px;margin-bottom:6px}.chip{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;font-weight:500}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tgrp{margin-top:18px}.tgrp h3{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.tcard{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;min-height:auto;font-weight:400;cursor:pointer;gap:2px}.tcard:hover{box-shadow:0 6px 18px -10px #10223a55}
+.tcard .co{font-weight:600;font-size:15px}.tcard .ro{color:var(--mut);font-size:14px;margin-bottom:6px}.tcard .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.pill{background:var(--soft);padding:2px 8px;border-radius:6px}.pill.due{background:var(--hot);color:#142033;font-weight:600}
+.tcard .no{font-size:13px;color:var(--mut);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.steps{display:flex;gap:3px;margin:4px 0 8px}.steps s{flex:1;height:5px;border-radius:3px;background:var(--soft);text-decoration:none}.steps s.d{background:var(--c)}
+.qbank summary{cursor:pointer}.qb h3{margin:18px 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}.qb ul{list-style:none;padding:0;margin:0}.qb li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.qb li button{min-height:36px;flex:none}
+.prepgrp{margin-top:22px;font-size:18px;color:var(--mut)}
+#tFun .bar{grid-template-columns:9.5em minmax(0,1fr) 3em;margin:8px 0}#tFun .bar i{height:22px;border-radius:6px;background:var(--sky);box-shadow:0 0 0 0}#tFun .bar{background:linear-gradient(var(--soft),var(--soft)) no-repeat calc(9.5em + 10px) 50%/calc(100% - 9.5em - 3em - 20px) 22px;border-radius:6px}
+.cvblk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.cvblk>button,#cvEd [data-add]{margin-top:8px}
+.sc{position:relative;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--hot) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;flex:none}.sc::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.sc b,.sc span{position:relative}.sc b{font:600 26px var(--display);line-height:1}.sc span{font-size:11px;color:var(--mut);margin-top:-14px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}.kw{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}.kw.ok{background:var(--g-greenbg);color:var(--g-green)}.kw.no{background:var(--g-amberbg);color:var(--g-amber)}
+.ats h4,#cvRes h4,#cvEd h4{margin:16px 0 8px;font-size:15px}.checks{list-style:none;padding:0;margin:0}.checks li{padding:5px 0;font-size:15px}.checks li.ok b{color:var(--g-green)}.checks li.no b{color:var(--g-red)}
+.cvdoc{background:#fff;color:#141414;border:1px solid var(--line);border-radius:8px;padding:28px 34px;font:14px/1.45 Roboto,Inter,Arial,sans-serif;max-width:820px}.cvdoc h2{font:700 24px Roboto,Arial,sans-serif;margin:0}.cvdoc .ct{color:#555;margin:4px 0 10px;font-size:13px}.cvdoc h4{text-transform:uppercase;font-size:13px;letter-spacing:.02em;border-bottom:1px solid #999;padding-bottom:2px;margin:16px 0 6px}.cvdoc p{margin:3px 0}.cvdoc .rl{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.cvdoc .rl span{color:#555;white-space:nowrap}.cvdoc ul{margin:2px 0 4px;padding-left:18px}
+.pills .x button{min-height:36px}
+.inl{display:flex;gap:6px;align-items:center;font-weight:500;margin:0}.inl input,.inl select{width:auto;min-height:40px}
+.mail{margin-bottom:12px}.mail h4{margin:8px 0 2px;font-size:17px}.mail p{margin:4px 0}.free{list-style:none;padding:0;margin:0}.free li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.ev2{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.ev2 button{justify-self:start;min-height:36px;margin-top:4px}
+.tag.ok{background:#e3f4e8;color:#1d6b35}.tag.bad{background:#fde7e4;color:#a3271b}li.bad{color:#a3271b}.ev3 summary{cursor:pointer}.ev3 pre{white-space:pre-wrap;font-size:13px;max-height:320px;overflow:auto;background:var(--soft);padding:10px;border-radius:8px}
+.tag.au{background:light-dark(#fbeccb,#3a2f14);color:light-dark(#7a5208,#f2c66e)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap}
+tr.due td:first-child{box-shadow:inset 4px 0 var(--hot)}
+.funnel{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
+.bar span:last-child{text-align:right}
+.warn{background:light-dark(#fff1e6,#3a2412);border:1px solid var(--hot);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0}
+.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--sky);color:#142033;font-weight:700;display:grid;place-items:center;font-size:14px}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px;font-size:14px;margin:10px 0;overflow-x:auto}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(640px,94vw);padding:22px}
+dialog::backdrop{background:#0008}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:light-dark(#fff,#0c1522);box-shadow:0 10px 30px -10px #0006;padding:12px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9}
+.toast.on{display:flex}.toast button{min-height:36px}
+footer{border-top:1px solid var(--line);margin-top:24px}footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.q{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:10px 12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+.mock{margin-bottom:20px;border-top:4px solid var(--hot)}.mock .said{background:var(--soft);border-radius:10px;padding:12px 14px;line-height:1.65}.mock mark.mw{background:light-dark(#fde7b5,#5a4416);color:inherit;border-radius:3px}.mock mark.mf{background:var(--g-redbg);color:var(--g-red);font-weight:600;border-radius:3px;text-decoration:line-through}.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;margin:4px 4px 0 0;color:var(--ink)}.chip.on{background:var(--g-greenbg);border-color:transparent;color:var(--g-green)}.stars4{display:inline-flex;gap:4px}.st{width:26px;height:26px;border-radius:6px;display:inline-grid;place-items:center;font-weight:700;font-size:13px;background:var(--soft);color:var(--mut)}.st.on{background:var(--g-greenbg);color:var(--g-green)}.tips{margin:8px 0;padding-left:20px}.mock .ai p{margin:6px 0}.mock .qa{margin-top:16px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<div class="brand"><h1>Offerbound</h1><p class="lead">Practise interviews out loud, for any role or the exact job you applied to. Free and open source, in your browser: no sign-up, no API key, nothing to install. Your answers stay private to you.</p><div class="side"><p id="sync" class="sync">Saved in this browser</p><label class="lang"><span class="sr">Interface language</span><select id="uiLang" aria-label="Interface language"></select></label></div></div>
+<ol class="route" id="route" aria-label="How far your applications have got"></ol>
+<nav id="nav" aria-label="Sections"><span class="grp" aria-hidden="true">Prepare</span><a href="#practice">Practice</a><a href="#prep">Prep for a job</a><a href="#stories">Story bank</a><a href="#cv">CV</a><span class="grp" aria-hidden="true">Apply</span><a href="#queue">Job queue</a><a href="#tracker">Applications</a><a href="#inbox">Interviews</a><span class="grp" aria-hidden="true">You</span><a href="#activity">Activity</a><a href="#playbook">Playbook</a></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-practice">
+<div class="card mock" id="mock">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 380px"><h2>Mock interview</h2><p class="mut" style="max-width:70ch;margin:4px 0 0">Questions one after another, answered out loud, then a review of what you actually said: most-used words, job terms, STAR coverage, filler words and pace. Like <a href="https://grow.google/certificates/interview-warmup/" target="_blank" rel="noopener">Google’s Interview Warmup</a>, but for any role, or for a job you prepared.</p></div>
+<div class="row"><select id="mSrc" aria-label="Interview for" style="width:auto;max-width:260px"></select><select id="mN" aria-label="Number of questions" style="width:auto"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="8">8 questions</option></select><button class="hot" id="mGo">Start mock interview</button></div></div>
+<div id="mRun" hidden>
+<div class="row" style="justify-content:space-between;margin-top:18px"><span class="tag" id="mPos"></span><span class="mut" id="mClock">0:00</span></div>
+<p class="q" id="mQ"></p>
+<div class="row"><button class="hot" id="mAns">Start answer</button><button id="mSay">Read aloud</button><button id="mSkip">Skip</button><button id="mEnd">End interview</button></div>
+<label for="mText">Your answer <span class="mut" style="font-weight:400" id="mHint"></span></label>
+<textarea id="mText" rows="5" placeholder="Your words appear here as you speak. You can also type."></textarea>
+</div>
+<div id="mRev" hidden></div>
+</div>
+<div class="grid">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span class="tag" id="pCat"></span>
+<div class="row"><select id="pRole" aria-label="Role" style="width:auto"></select><select id="pFilter" aria-label="Question category" style="width:auto"></select></div></div>
+<p class="q" id="pQ"></p>
+<div class="clock"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="46" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="54" cy="54" r="46" fill="none" stroke="var(--hot)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 54 54)" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+<div><b id="pTime">2:00</b><div class="mut">Aim for under two minutes, out loud.</div></div></div>
+<div class="row"><button class="hot" id="pStart">Start answer</button><button id="pSay" aria-label="Read the question aloud">Read aloud</button><button id="pNext">Next question</button></div>
+<label class="chk"><input type="checkbox" id="pAuto"> Interviewer voice: read each new question aloud</label>
+<label class="chk"><input type="checkbox" id="pMic"> Transcribe my answer while the timer runs</label>
+<div id="pVoice" class="mut"></div>
+<div id="pTr" class="tr" hidden><div class="row stats" id="pStats"></div><p id="pText"></p><div class="row" id="pStarRow" hidden style="margin-top:10px"><button id="pStar" class="pri">Turn my answer into STAR</button><span class="mut" id="pStarSt"></span></div></div>
+<label>How did that go?</label>
+<div class="row stars" id="pStars"></div>
+<p class="mut" id="pAvg"></p>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2>Story to use</h2><select id="pStory" aria-label="Story" style="width:auto;max-width:60%"></select></div>
+<dl class="par" id="pPar"></dl>
+</div>
+</div>
+
+
+<details class="card qbank" id="qbank" style="margin-top:20px"><summary><b>All questions by category</b> <span class="mut" id="qbN"></span></summary><div id="qbList"></div></details>
+</section>
+
+<section class="view" id="v-cv">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>CV</h2><p class="mut" style="max-width:72ch">Write your master CV once. Check it against any job description for ATS keywords and formatting, then let Claude tailor a copy without inventing anything. Downloads are one column with standard headings and real, selectable text, so applicant tracking systems can read them.</p></div>
+<div class="row"><button id="cvDocx">Download Word</button><button id="cvPdf">Download PDF</button></div></div>
+<div class="grid">
+<div class="card"><h3>Master CV</h3><p class="mut" id="cvSample"></p><div id="cvEd"></div></div>
+<div>
+<div class="card"><h3>Check and tailor for a job</h3>
+<div class="grid" style="gap:10px"><div><label for="cvCo">Company</label><input id="cvCo" placeholder="e.g. Lumen Systems"></div><div><label for="cvRole">Role</label><input id="cvRole" placeholder="e.g. Site Reliability Engineer"></div></div>
+<label for="cvJD">Job description</label><textarea id="cvJD" style="min-height:170px" placeholder="Paste the job description"></textarea>
+<div class="row" style="margin-top:12px"><button class="pri" id="cvCheck">Check ATS match</button><button class="hot" id="cvTailor" hidden>Tailor with Claude</button></div><p class="mut" id="cvSt"></p>
+</div>
+<div id="cvRes"></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Tailored versions</h3><div id="cvVers"></div></div>
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Preview</h3><span class="mut" id="cvPrevL">Master CV</span></div><div id="cvPrev" class="cvdoc"></div></div>
+</section>
+
+<section class="view" id="v-stories">
+<div class="row" style="justify-content:space-between"><div><h2>Your story bank</h2><p class="mut">Five or six STAR stories (Situation, Task, Action, Result) cover most behavioural questions. End each with a tie-back: one line that links it to the role. The first six are the author’s real stories with names and confidential details removed; the rest are illustrative examples from other roles. Edit or delete any of them.</p></div><div class="row"><button id="sSpeak" class="hot" hidden>Tell a story out loud</button><button class="pri" id="sAdd">Add story</button></div></div>
+<div class="list" id="sList"></div>
+</section>
+
+<section class="view" id="v-prep">
+<div class="grid">
+<div class="card"><h2>Which job are you preparing for?</h2>
+<div class="grid" style="gap:12px"><div><label for="jCo">Company</label><input id="jCo" placeholder="e.g. Lumen Systems"></div><div><label for="jRole">Role</label><input id="jRole" placeholder="e.g. Site Reliability Engineer"></div></div>
+<label for="jWhy">What you know about the company (optional)</label><input id="jWhy" placeholder="e.g. payments platform for small businesses, runs on AWS">
+<label for="jJD">Paste the job description</label><textarea id="jJD" style="min-height:200px" placeholder="Paste responsibilities and requirements. Each line or bullet becomes a likely question."></textarea>
+<div class="row" style="margin-top:14px"><button class="pri" id="jGo">Prepare questions and answers</button><button id="jAI">Copy AI prompt for deeper answers</button></div>
+<p class="mut">Answers are built only from your story bank. Nothing is invented: if no story fits, the question is marked as a gap with an honest bridge answer.</p></div>
+<div class="card"><h2>Saved preps</h2><div id="jList" class="mut">None yet.</div><div id="jCov" style="margin-top:14px"></div></div>
+</div>
+<div id="jOut"></div>
+</section>
+
+<section class="view" id="v-queue">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Job queue</h2><p class="mut" style="max-width:70ch">Roles your apply routine found. Mark the ones you want with <b>Apply</b>. With <code>auto_submit: selected</code>, the routine applies to every marked role on its next run and moves it to Applications. Import the routine’s <code>data/queue.csv</code>, choose, then save it back.</p></div>
+<div class="row"><button id="qMode" class="hot">Swipe mode</button><label class="btn">Import queue.csv<input type="file" accept=".csv,text/csv" id="qIn" hidden></label><button id="qOut" class="pri">Save queue.csv</button></div></div>
+<div id="qSwWrap" hidden><p class="mut">Swipe right (or press →) to apply, left (←) to skip. Marked roles are applied to by your routine with the matching CV.</p><p class="mut" id="qSwN"></p><div id="qSw" class="swbox"></div></div>
+<div id="qListWrap"><p id="qSum" class="mut"></p>
+<div class="scroll"><table class="stack" id="qTab"><thead><tr><th>Found</th><th>Company</th><th>Role</th><th>Location</th><th>Why it matches</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:14px"><button id="qAll">Apply to all undecided</button><button id="qMove">Move “Apply” rows to Applications</button></div></div>
+<div class="card" style="margin-top:22px"><h3>Companies to watch</h3><p class="mut">The server version will check these companies’ career pages every day and add new matching roles to this queue. A careers page link helps.</p>
+<form id="wForm" class="row"><input id="wCo" aria-label="Company" placeholder="Company" required style="flex:1 1 180px;width:auto"><input id="wUrl" aria-label="Careers page link" placeholder="Careers page link (optional)" style="flex:2 1 260px;width:auto"><button class="pri">Add</button></form>
+<div class="pills" id="wList" style="margin-top:12px"></div></div>
+</section>
+
+<section class="view" id="v-inbox">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Interviews &amp; replies</h2><p class="mut" style="max-width:72ch">Finds job-application emails that need a reply, checks your calendar for free times, and drafts the reply. Nothing is ever sent: you edit the draft, then copy it or save it to Gmail as a draft and send it yourself.</p></div>
+<button id="ibScan" class="pri">Check job emails</button></div>
+<div class="card" style="margin-top:12px"><div class="row" style="gap:14px">
+<label class="inl">From <input id="ibFrom" type="time" value="09:30"></label><label class="inl">to <input id="ibTo" type="time" value="17:30"></label>
+<label class="inl">Slot <select id="ibDur"><option>30</option><option selected>45</option><option>60</option></select> min</label>
+<label class="inl">Next <select id="ibDays"><option>5</option><option selected>10</option><option>14</option></select> days</label>
+<label class="chk" style="margin:0"><input type="checkbox" id="ibWk" checked> Weekdays only</label>
+<span class="mut" id="ibTz"></span></div></div>
+<p class="mut" id="ibSt"></p>
+<div class="grid" style="margin-top:6px">
+<div><h3>Emails that need a reply</h3><div id="ibList"><p class="mut">Click “Check job emails”.</p></div></div>
+<div><h3>Upcoming interviews</h3><div id="ibCal"><p class="mut">Your interview events appear here.</p></div><h3 style="margin-top:20px">Your free times</h3><div id="ibFree" class="mut">–</div></div>
+</div>
+</section>
+
+<section class="view" id="v-evals">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Quality checks (evals)</h2><p class="mut" style="max-width:72ch">Runs a fixed golden set of fictional cases through the same prompts the app uses, with Claude, and checks each answer with fixed rules: no invented numbers or tools, no made-up results, only free times offered, nothing hidden in a CV. Uses your Claude usage: about 13 requests.</p></div>
+<div class="row"><button id="evRun" class="pri">Run evals</button><button id="evSave" hidden>Download results</button></div></div>
+<p class="mut" id="evSt"></p><div id="evOut"></div>
+</section>
+
+<section class="view" id="v-activity">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Activity</h2><p class="mut" style="max-width:70ch">Everything you do here is logged for you: practice answers, stories, job preps, applications, nudges and downloads. It is stored privately in your account; nobody else can see it.</p></div>
+<div class="row"><button id="acCopy">Copy weekly summary</button><button id="acCsv">Download as CSV</button></div></div>
+<div class="kpis" id="acK"></div>
+<div class="card" style="margin-top:18px"><h3>Last 14 days</h3><div class="days" id="acD"></div></div>
+<div id="acL" style="margin-top:8px"></div>
+</section>
+
+<section class="view" id="v-tracker">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Applications</h2><p class="mut" id="tSum"></p></div>
+<div class="row"><button id="gScan" class="pri" hidden>Find applications in my Gmail</button><button id="aXlsx">Download Excel</button><label class="btn">Import CSV<input type="file" accept=".csv,text/csv" id="aIn" hidden></label><button id="aOut">Save CSV</button></div></div>
+<p class="mut" id="gSt"></p>
+<div class="kpis tk" id="tK"></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>How far each application got</h3><div class="funnel" id="tFun"></div></div>
+<div class="card"><h3>Applications per month</h3><div class="months" id="tMon"></div><div class="legend" id="tLeg"></div></div>
+</div>
+<details class="card addbox" style="margin-top:16px"><summary><b>Add an application</b></summary>
+<form id="tForm">
+<div class="grid" style="gap:12px">
+<div><label for="tCo">Company</label><input id="tCo" required></div>
+<div><label for="tRole">Role</label><input id="tRole" required></div>
+<div><label for="tDate">Applied on</label><input id="tDate" type="date" required></div>
+<div><label for="tSrc">Channel</label><select id="tSrc"><option>Job board</option><option>LinkedIn</option><option>Company site</option><option>Referral</option><option>Recruiter</option><option>Direct outreach</option><option>Apply routine</option></select></div>
+</div>
+<label class="chk"><input type="checkbox" id="tWant"> I really want this one (nudge within 48 hours)</label>
+<div id="tDup"></div>
+<div class="row" style="margin-top:14px"><button class="pri" type="submit">Save</button></div>
+</form></details>
+<div class="card" style="margin-top:16px">
+<div class="row tools"><input id="tQ" type="search" placeholder="Search company, role, notes…" aria-label="Search applications" style="flex:1 1 220px;width:auto"><div class="row" id="tChips" style="gap:6px"></div><button id="tView">Table view</button></div>
+<div id="tCards"></div>
+<div class="scroll" id="tTableWrap" hidden><table class="stack" id="tTab"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Channel</th><th>Stage</th><th>Nudged</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<p class="mut" style="margin-top:12px">Click a card to change its stage, add notes or mark it nudged. An orange “Nudge due” label marks roles you want that still need a follow-up. LinkedIn applications appear when LinkedIn emails you about them (turn on application emails in LinkedIn’s notification settings); you can also import the job-applications file from LinkedIn’s own data export. This page never logs in to LinkedIn.</p>
+</section>
+
+<section class="view" id="v-playbook">
+<div class="pb">
+<div class="card"><h2>Live exercise with an AI coding tool</h2><p class="mut">They are watching how you steer the tool, not how fast you type.</p>
+<ol class="steps"><li><b>Clarify.</b> Inputs, outputs, what "done" means. Repeat it back.</li><li><b>Explore.</b> "Give me an overview first. Don't modify any files."</li><li><b>Plan.</b> Small steps, each one testable.</li><li><b>Prompt.</b> What, where, details, limits.</li><li><b>Read.</b> Read what it wrote; ask about any line you can't explain.</li><li><b>Run.</b> Look at the real output.</li><li><b>Test.</b> An existing case, a missing case, and the old behaviour.</li><li><b>Close.</b> What I built, how I tested it, what I'd do next.</li></ol></div>
+<div class="card"><h2>Answer shapes</h2>
+<p><b>STAR + tie-back.</b> Situation and Task in two sentences, Action with the technical depth (say “I”, not “we”), Result with a number, then one line that ties it to the job.</p>
+<p><b>Four beats for "why" questions.</b> Context in one sentence, the decision and what you ruled out, the result, what you'd do today.</p>
+<p><b>Gaps.</b> "I haven't done that in production. The closest I've done is… Here's how I'd approach it."</p>
+<p><b>Know your audience.</b> Executives get strategy, hiring managers get technical detail, recruiters get fit and next steps.</p>
+<h3 style="margin-top:16px">Lines that save you</h3>
+<p>"Let me rephrase that." · "Let me think about that for a moment." · "Do you mind if I take a few notes?" · "Let me repeat it to make sure I got it."</p></div>
+<div class="card"><h2>Nudge message</h2><p class="mut">Send within 48 hours to the recruiter or hiring manager. Keep it under 300 characters.</p>
+<div class="grid" style="gap:10px"><div><label for="nName">Their name</label><input id="nName" value="Sam"></div><div><label for="nRole">Role</label><input id="nRole" value="Platform Engineer"></div></div>
+<label for="nHook">Your one-line proof</label><input id="nHook" value="I built a tool that took ticket-routing coverage from about 50% to nearly 100% across 300 teams.">
+<pre id="nOut"></pre><div class="row"><button id="nCopy">Copy message</button><span class="mut" id="nLen"></span></div></div>
+<div class="card"><h2>Mock interview prompt</h2><p class="mut">Paste into Claude or ChatGPT (voice mode works). It plays the interviewer, then coaches you.</p>
+<div class="grid" style="gap:10px"><div><label for="mRole">Role and level</label><input id="mRole" value="Site Reliability Engineer, mid-level"></div><div><label for="mCo">Company</label><input id="mCo" value="a cloud software company"></div></div>
+<label for="mLen">Length</label><select id="mLen"><option>30-minute screen</option><option>60-minute technical round</option><option>90-minute onsite</option></select>
+<label for="mLang">Feedback language</label><input id="mLang" value="English">
+<div class="row" style="margin-top:12px"><button class="pri" id="mCopy">Copy prompt with my stories</button></div></div>
+<div class="card"><h2>Your data</h2><p class="mut">Saved privately to your account when you open this inside Claude, otherwise in this browser. Copy a backup any time.</p>
+<div class="row"><button id="dExp">Copy backup</button><button id="dImp">Restore from backup</button></div><div class="row" style="margin-top:10px"><button id="dClrApps">Remove sample applications</button><button id="dClrStories">Remove example stories</button><button id="dReset">Reset to sample</button></div></div>
+</div>
+</section>
+
+</div></main>
+<footer class="band"><div class="wrap mut">Stories marked as the author’s are real, with confidential details removed. Example stories and sample applications are made up. Replace them with your own. Open source, MIT licence. <a href="#evals">Quality checks</a></div></footer>
+
+<dialog id="dlg"><form method="dialog" id="dForm"></form></dialog>
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script>
+/* Prompts used by the app and by the evals (evals/run.js reads this block). Change them here only. */
+window.OB_PROMPTS={
+mock:(items)=>`You are an experienced, fair interviewer reviewing a candidate's spoken answers from a practice interview.
+For each answer give:
+- "strength": one short sentence on what worked, quoting or naming something they actually said.
+- "improve": one short, concrete sentence on how to make this answer stronger (structure, a missing result, their own role, a number, focus).
+- "followup": the single most likely follow-up question a real interviewer would ask next, based on what they said.
+Rules: judge only what they said. Never invent facts, tools or numbers about the candidate. Be direct and kind. Plain English.
+Return JSON only: an array of objects {"i": number, "strength": string, "improve": string, "followup": string}, one per answer, same "i" values.
+Answers:
+${JSON.stringify(items)}`,
+star:(text,question)=>`You turn a job candidate's spoken interview answer into a STAR story.
+Rules:
+- Use ONLY facts the candidate said. Never add tools, numbers, outcomes, names or details they did not say.
+- Fix grammar, drop filler words, keep their meaning and the first person ("I").
+- If Situation, Task, Action or Result is missing or vague, leave that field as an empty string and add a short coaching question for it to "missing".
+- "c" is one short tie-back line, only if it follows from what they said; otherwise "".
+- "cat" is one of: win, mistake, conflict, teamwork, customer, tech.
+- "title" is 3 to 7 words.
+- "tip" is one sentence on how to make the spoken answer stronger next time.
+Return JSON only: {"title":"","cat":"","s":"","t":"","a":"","r":"","c":"","missing":[],"tip":""}
+${question?'Interview question: '+question+'\n':''}Transcript (between the markers):
+<<<
+${text}
+>>>`,
+triage:mails=>`These are recent email summaries from a job seeker's inbox. Keep ONLY emails about the job seeker's own job applications that still need a reply from them: interview invitations, requests for availability, scheduling or rescheduling, recruiter questions, assessment instructions that ask for a response. Ignore job alerts, newsletters, marketing, automatic "we received your application" confirmations, rejections and anything else.
+Return JSON only: an array of {"id":"","company":"","kind":"schedule|reschedule|question|assessment|other","summary":"one short sentence","proposed":"times the email proposes, as written, or empty"}.
+Emails:
+${JSON.stringify(mails)}`,
+draft:({tz,slots,name,sender,subject,body})=>`Draft a short, warm, professional email reply for a job candidate. It will NOT be sent automatically; the candidate edits and sends it.
+Rules:
+- Reply in the language of the email. Under 120 words. No subject line.
+- If the email asks for availability or proposes times: say which proposed times fit using ONLY the free windows below; if none fit or none were proposed, offer three options from the free windows on different days, each as a start time inside a window, with the time zone (${tz}).
+- Never invent facts about the candidate (salary, notice period, visa, experience). If the email asks something like that, leave a clearly marked placeholder in square brackets for the candidate to fill.
+- Thank them once. No exclamation marks.
+- Sign off with ${name?`"${name}"`:'a placeholder [Your name]'}.
+Return JSON only: {"reply":"","notes":"one short line for the candidate about anything to check"}
+Free windows (${tz}):
+${slots.join('\n')||'none known'}
+Email from ${sender}, subject "${subject}":
+<<<
+${body}
+>>>`,
+tailor:({core,co,role,miss,jd})=>`You tailor a CV to a job description. Return JSON only: {"headline":"","summary":"","exp":[{"bullets":[""]}],"skills":[""],"projects":[{"name":"","desc":""}],"changes":[""],"gaps":[""]}
+Hard rules:
+- Never add an employer, job title, date, degree, certification, tool, technology, number or achievement that is not in the input CV.
+- "exp" has exactly ${core.exp.length} items, in the same order as the input roles; each item holds only that role's bullets.
+- You may: rewrite the headline and summary for this role; reorder a role's bullets so the most relevant come first; reword a bullet with the job description's terms only where the CV already shows that skill; drop bullets that do not help this role (keep at least 2 per role); reorder skills so matching ones come first.
+- Plain text only: no tables, emojis or markdown.
+- "changes": short list of what you changed. "gaps": requirements of the job the CV does not support; never cover them up.
+Job: ${role} at ${co}
+Keywords the CV lacks: ${miss.join(', ')||'none'}
+Job description:
+<<<
+${jd}
+>>>
+CV:
+${JSON.stringify(core)}`
+};
+</script>
+<script>
+{
+const CATS={win:'Win',mistake:'Mistake',conflict:'Conflict',teamwork:'Teamwork / incident',customer:'Customer / pressure',tech:'Technical depth'};
+const QS=[
+['intro','Tell me about yourself.'],['intro','Why do you want this role?'],['intro','Why are you looking to move?'],
+['win','Tell me about something you built that other teams used.'],['win','What are you most proud of in your current role?'],['win','Tell me about a time you took ownership of a problem nobody owned.'],
+['mistake','Tell me about a mistake you made.'],['mistake','Describe a failure and what you changed afterwards.'],
+['conflict','Tell me about a disagreement with another team.'],['conflict','How did you influence a decision without authority?'],
+['teamwork','Walk me through the last real incident you handled.'],['teamwork','Tell me about working closely with another team under pressure.'],
+['customer','Tell me about a difficult customer.'],['customer','Tell me about a tight deadline you met.'],['customer','Tell me about working outside your comfort zone.'],
+['tech','How do you use AI in your daily work?'],['tech','How would you monitor a service in production?'],['tech','A dependency starts throttling you. What do you do?'],['tech','You changed a prompt or a config. How do you know it still works?']];
+const SAMPLE={stories:[
+{id:1,src:'author',title:'Fixing ticket routing nobody owned',cat:'win',s:'On a large operations team, about half of incoming ticket titles had no owning team mapped. On-call engineers lost around ten minutes per ticket working out where it belonged.',t:'Nobody owned the problem. I decided to close the gap and keep it closed, not do a one-off cleanup.',a:'I wrote Python tooling on the ticketing APIs that tested each team’s title patterns against eight months of real tickets, after filtering out test traffic. It ran weekly as a scheduled serverless job, deployed with infrastructure as code, and turned each gap into one ready-to-run fix for the owning team.',r:'Coverage went from about 50% to 95–100% across 300+ teams, saving roughly four engineer-hours a week per team.',c:'Build it once, and every team benefits.'},
+{id:2,src:'author',title:'The report that was silently stale',cat:'mistake',s:'My tool sent a weekly report to leadership. One Friday its numbers were exactly the same as the week before, although many gaps had been fixed that week.',t:'Find out why before the report went out.',a:'I traced it to an expired auth token. The job didn’t fail; it quietly built the report from old data. I caught it about half an hour before sending.',r:'I added a freshness check, so the job now fails loudly instead of producing a wrong report that looks right.',c:'A wrong answer that looks right is worse than an error.'},
+{id:3,src:'author',title:'Two teams, the same tool',cat:'conflict',s:'After I presented my tool, a manager from another team said his engineers had built almost the same thing. We agreed to merge, but each side wanted to build on its own.',t:'Reach a decision both teams could accept, without authority over the other team.',a:'I didn’t argue about whose tool was better. I explained the one difference that mattered in a regulated environment: mine kept the data inside the secure boundary, theirs moved it out. I also named what was better in theirs.',r:'They agreed. We kept mine and added their best features to it.',c:'I settle disagreements on evidence and take the best of both.'},
+{id:4,src:'author',title:'The alarm that came back at 2 a.m.',cat:'teamwork',s:'I was on call when an alarm paged me at night, after it had already been resolved once.',t:'Decide whether it was noise or a real problem, without making things worse at night.',a:'I checked customer impact first (none), then the alarm history: it had fired at the same time every day for a week, so it wasn’t random. I did the root-cause work the next morning with the owning team instead of changing their system alone at night.',r:'We traced it to a change deployed the previous Monday with a missing test case, rolled it back and closed the gap in a blameless review.',c:'When something breaks, my first question is: what changed?'},
+{id:5,src:'author',title:'A Sunday database escalation',cat:'customer',s:'On a Sunday, a customer’s database replication was about two days behind, with their leadership meeting the next day. The database engine wasn’t my specialty, and the experts were busy.',t:'Get replication caught up before the meeting.',a:'I took ownership, checked the source settings, target error logs and task metrics, and reproduced the setup in my own environment. The fix was on the source settings plus more workers; we applied it in staging first, then production.',r:'Replication caught up before the meeting, and their VP called the next day to say thanks.',c:'Under pressure, I reproduce the problem before I change anything.'},
+{id:6,src:'author',title:'Using AI without trusting it blindly',cat:'tech',s:'We had deployment pipelines that hadn’t completed in over 30 days, and checking each stage by hand was slow.',t:'Find the failing stages faster without guessing.',a:'I set up an AI assistant with tool access (via MCP) to analyse each stage and suggest likely causes. Then I went to the failing stage myself, confirmed the error and wrote up the fix. Day to day, I also have AI review my code before the human review.',r:'The search narrowed quickly, and every fix was one I had verified myself.',c:'The AI narrows the search, and I verify.'},
+{id:7,src:'sample',title:'An accessibility regression before launch',cat:'mistake',s:'Frontend developer. Two days before a release, QA found our new checkout form couldn’t be used with a keyboard.',t:'I had built the form, so I owned the fix and the release date.',a:'I reproduced it with only a keyboard and a screen reader, replaced custom div buttons with real buttons and labels, and added an automated accessibility check to CI.',r:'We shipped on time, and the CI check caught three more issues in the next month.',c:'I test the way real users use the product.'},
+{id:8,src:'sample',title:'Two dashboards, two answers',cat:'conflict',s:'Data analyst. Sales and Finance reported different monthly revenue from two dashboards, and both teams said theirs was right.',t:'Get one agreed number before the board meeting.',a:'I traced both queries line by line: one counted refunds in the month of sale, the other in the month of refund. I wrote a one-page definition with both leads and rebuilt a single shared metric.',r:'One number went to the board, and the definition became the company standard.',c:'Most data arguments are definition arguments.'},
+{id:9,src:'sample',title:'A first job with no experience',cat:'win',s:'Graduate, university project. Our team of five had six weeks to build a booking app, and nobody had planned the work.',t:'Get the team delivering without being the official lead.',a:'I split the work into weekly goals on a shared board, set up a 15-minute check-in twice a week and took the backend myself.',r:'We delivered a week early and got the highest grade in the module.',c:'I create structure when a team needs it.'}],
+apps:[
+{sample:1,id:1,co:'Northwind Cloud',role:'Platform Engineer',date:'2026-11-18',src:'LinkedIn',want:true,stage:'Interview',nudged:true},
+{sample:1,id:2,co:'Brightpath',role:'SRE',date:'2026-11-27',src:'Job board',want:true,stage:'Applied',nudged:false},
+{sample:1,id:3,co:'Tessera Labs',role:'Cloud Support Engineer',date:'2026-11-20',src:'Direct outreach',want:false,stage:'Screen',nudged:false},
+{sample:1,id:4,co:'Orbital Data',role:'DevOps Engineer',date:'2026-11-10',src:'Company site',want:false,stage:'Rejected',nudged:false}],ratings:[],queue:[
+{sample:1,id:1,found:'2026-12-02',co:'Lumen Systems',role:'Site Reliability Engineer',loc:'Dublin, hybrid',sal:'EUR 70\u201385k',link:'',why:'AWS, on-call, Python automation',apply:''},
+{sample:1,id:2,found:'2026-12-02',co:'Harbour Pay',role:'Cloud Support Engineer',loc:'Remote, EU',sal:'',link:'',why:'Database troubleshooting, customer escalations',apply:'yes'},
+{sample:1,id:3,found:'2026-12-01',co:'Kestrel AI',role:'Platform Engineer',loc:'Dublin',sal:'EUR 80\u201395k',link:'',why:'IaC, CI/CD, AI platform',apply:''},
+{sample:1,id:4,found:'2026-12-01',co:'Northwind Cloud',role:'Platform Engineer (AWS, EKS)',loc:'Dublin',sal:'',link:'',why:'Possible duplicate of an existing application',apply:'no'}]};
+const STAGES=['Applied','Screen','Interview','Final','Offer','Rejected','Withdrawn'];
+const KEY='interview-ops-v2';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+const CV0={sample:1,name:'Alex Morgan',headline:'Site Reliability Engineer',email:'alex@example.com',phone:'+353 00 000 0000',location:'Dublin, Ireland',links:'linkedin.com/in/example · github.com/example',
+summary:'Site reliability engineer with 5+ years across cloud operations and software development. I run production services on call, automate the toil I find and write the runbooks other engineers use.',
+exp:[{co:'Example Cloud',role:'Site Reliability Engineer',dates:'2023 – Present',loc:'Dublin',bullets:'Built Python tooling that closed ticket-routing gaps for 300+ teams, saving about four engineer-hours a week per team.\nRun production services in a 24/7 on-call rotation; lead root-cause reviews and close test gaps after incidents.\nDeploy infrastructure changes with CDK and CloudFormation through CI/CD pipelines.'},
+{co:'Example Software',role:'Software Developer',dates:'2020 – 2023',loc:'Istanbul',bullets:'Built full-stack features in C# and JavaScript in a Scrum team.\nCut page load time by 40% by fixing slow SQL queries.'}],
+skills:'Cloud: AWS (EC2, S3, RDS, Lambda, IAM), Terraform, CDK\nOperations: on-call, incident response, monitoring, CloudWatch\nLanguages: Python, SQL, Bash, C#',
+edu:[{school:'Example University',degree:'BSc Computer Engineering',dates:'2012 – 2016'}],certs:'AWS Certified Solutions Architect – Associate',projects:[{name:'EKS platform lab',desc:'Kubernetes cluster on EKS with Terraform; deployed a containerised app with Helm.'}],langs:'English (fluent)'};
+const SAMPLE_COS=['Northwind Cloud','Brightpath','Tessera Labs','Orbital Data','Lumen Systems','Harbour Pay','Kestrel AI'];
+function fix(x){x=x&&typeof x==='object'?x:structuredClone(SAMPLE);for(const k of['stories','apps','queue','preps','ratings','log','watch','cvs'])if(!Array.isArray(x[k]))x[k]=[];if(!x.cv||typeof x.cv!=='object')x.cv=structuredClone(CV0);for(const k of['exp','edu','projects'])if(!Array.isArray(x.cv[k]))x.cv[k]=[];if(!x.daily||typeof x.daily!=='object')x.daily={};
+for(const a of x.apps){if(a.best===undefined){const i=STAGES.indexOf(a.stage);a.best=i>=0&&i<=4?i:0}}for(const a of x.apps)if(SAMPLE_COS.includes(a.co)&&a.sample===undefined&&a.id<=4)a.sample=1;for(const q of x.queue)if(SAMPLE_COS.includes(q.co)&&q.sample===undefined&&q.id<=4)q.sample=1;return x}
+S=fix(S);
+/* account storage (Claude artifact db), falling back to this browser */
+let DB=null,UID=null,DICT=null,TTS=null,AI=null,DL=null,wT=null,writing=false,again=false;
+async function dbWrite(){if(!DB||!UID)return;if(writing){again=true;return}writing=true;
+try{await DB.doc('data/users/'+UID+'/state').set({json:JSON.stringify(S),at:Date.now()});setSync('Saved to your Claude account')}catch(e){if(e&&e.code==='quota_exceeded')setSync('Your account storage is full. Download a backup and remove old items.');else setSync('Could not save to your account just now; kept in this browser.')}
+writing=false;if(again){again=false;dbWrite()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(DB){clearTimeout(wT);wT=setTimeout(dbWrite,800)}};
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t}
+/* activity tracking */
+function track(type,d){const now=new Date(),day=now.toISOString().slice(0,10);S.log.unshift({t:now.toISOString(),type,d:d||{}});if(S.log.length>600)S.log.length=600;const dd=S.daily[day]||(S.daily[day]={});dd[type]=(dd[type]||0)+1;save();if(typeof renderActivity==='function')renderActivity()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+let undo=null,tt;
+function toast(msg,fn){$('tMsg').textContent=msg;undo=fn;$('tUndo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+$('tUndo').onclick=()=>{if(undo){undo();undo=null;save();renderAll()}$('toast').classList.remove('on')};
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){openText('Copy this text',t)}}
+
+/* routing */
+const VIEWS=['practice','prep','cv','stories','queue','tracker','inbox','activity','playbook','evals'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'practice';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);scrollTo(0,0);for(const a of $('nav').querySelectorAll('a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page')}
+addEventListener('hashchange',route);
+
+/* practice */
+let qi=0,timer=null,left=120,rated=0;
+$('pFilter').innerHTML='<option value="">All questions</option><option value="intro">Intro</option>'+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function pool(){const f=$('pFilter').value,r=$('pRole').value;let p;if(f==='job')p=QS.map((q,i)=>[q,i]).filter(([q])=>q[2]);else p=QS.map((q,i)=>[q,i]).filter(([q])=>!q[2]&&(r?(q[4]===r||(!q[4]&&q[0]!=='tech')):true)&&(!f||q[0]===f));return p.length?p:QS.map((q,i)=>[q,i]).filter(([q])=>!q[2])}
+function nextQ(){const p=pool();let pick;do{pick=p[Math.floor(Math.random()*p.length)][1]}while(p.length>1&&pick===qi);qi=pick;stop();left=120;rated=0;$('pTr').hidden=true;showQ();if($('pAuto').checked)speak()}
+function showQ(){const [c,q,jco]=QS[qi];$('pCat').textContent=(jco?jco+' \u00b7 ':'')+(QS[qi][4]?ROLES[QS[qi][4]]:(c==='intro'?'Intro':CATS[c]));$('pQ').textContent=q;$('pQ').style.animation='none';$('pQ').offsetHeight;$('pQ').style.animation='';
+const match=(QS[qi][3]&&S.stories.find(s=>s.id===QS[qi][3]))||S.stories.find(s=>s.cat===c)||S.stories[0];$('pStory').innerHTML=S.stories.map(s=>`<option value="${s.id}"${match&&s.id===match.id?' selected':''}>${esc(s.title)}</option>`).join('')||'<option>No stories yet</option>';showPar();tick();stars()}
+function showPar(){const s=S.stories.find(x=>x.id==$('pStory').value);$('pPar').innerHTML=s?`<dt>Situation</dt><dd>${esc(s.s)}</dd><dt>Task</dt><dd>${esc(s.t)}</dd><dt>Action</dt><dd>${esc(s.a)}</dd><dt>Result</dt><dd>${esc(s.r)}</dd><dt>Tie-back</dt><dd>${esc(s.c)}</dd>`:'<dd class="mut">Add a story in the Story bank.</dd>'}
+function tick(){$('pTime').textContent=`${left<0?'-':''}${Math.floor(Math.abs(left)/60)}:${String(Math.abs(left)%60).padStart(2,'0')}`;$('ring').setAttribute('stroke-dashoffset',String(289*(1-Math.max(left,0)/120)));$('pTime').style.color=left<0?'var(--hot)':''}
+/* roles */
+const ROLES={'':'All roles',sre:'SRE / DevOps / Platform',support:'Cloud & technical support',backend:'Backend engineer',frontend:'Frontend engineer',data:'Data analyst / engineer',ai:'AI / ML platform',security:'Security engineer',product:'Product manager',design:'System design',newgrad:'Graduate / first job'};
+const RQ={sre:['How do you define and track SLOs for a service?','Walk me through debugging high latency in production.','How would you design an on-call rotation that doesn’t burn people out?','What does a safe deployment look like, and how do you roll back?','How would you cut alert noise in half?','How do you manage infrastructure as code across many teams?','A disk fills up at 3 a.m. What do you do?','How do you run a blameless post-incident review?'],
+support:['A customer says the database is slow. What do you ask first?','How do you handle an upset customer during an outage?','How do you reproduce a customer’s issue?','When do you escalate, and what goes into a good escalation?','Explain a technical problem to a non-technical customer.','You have five urgent tickets. How do you prioritise?','Tell me about a ticket you couldn’t solve and what you did.'],
+backend:['Design a REST API for booking appointments.','How do you make an API idempotent?','How do you handle retries and timeouts between services?','SQL or NoSQL for a new feature: how do you decide?','How would you find a memory leak?','How do you test code that depends on external services?','How do you roll out a database schema change safely?'],
+frontend:['How do you make a page accessible?','A page is slow. How do you find out why?','How do you manage state in a large app?','Explain how the browser renders a page.','How do you test UI components?','How do you show API errors to users?'],
+data:['How do you check that a metric is correct?','Two dashboards disagree. What do you do?','A JOIN produced duplicate rows. How do you debug it?','How would you design an A/B test?','How do you explain a finding to non-technical stakeholders?','How do you handle missing or messy data?'],
+ai:['How do you evaluate an LLM application?','Agent or fixed workflow: how do you decide?','How do you defend against prompt injection?','How would you monitor an AI service in production?','How do you control cost per request?','Explain RAG and where it fails.','A model version changes. How do you know nothing broke?'],
+security:['How would you secure a new cloud account?','Explain least privilege with an example.','A secret leaked into a repository. What do you do?','How do you patch thousands of servers safely?','How do you investigate a suspicious login?','How do you balance security with developer speed?'],
+product:['How do you decide what to build next?','Tell me about a product you shipped and how you measured it.','How do you say no to a stakeholder?','Improve a product you use every day.','How do you work with engineers on trade-offs?','Which metric would you pick for a new feature, and why?'],
+design:['Design a URL shortener.','Design a rate limiter.','Design a notification system.','How would you scale a read-heavy service?','Design a job queue with retries.','How do you design for a dependency that fails?'],
+newgrad:['Tell me about a project you’re proud of.','How do you learn something new quickly?','Tell me about a team that struggled and what you did.','What did you learn from a part-time job or internship?','Tell me about critical feedback you received.','Where do you want to grow in the next two years?']};
+for(const [r,qs] of Object.entries(RQ))for(const q of qs)QS.push(['tech',q,null,null,r]);
+$('pRole').innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+try{$('pRole').value=localStorage.getItem('io-role')||''}catch(e){}
+$('pRole').onchange=()=>{try{localStorage.setItem('io-role',$('pRole').value)}catch(e){}nextQ()};
+
+/* voice: Claude dictation and voice when available, browser speech otherwise */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micOn=false,heard='',interim='',dT=null,lastAns=null;
+const FILL=['um','uh','erm','like','you know','basically','actually','sort of','kind of','i mean'];
+function say(text){if(TTS){TTS.speak(text,{language:'en'}).catch(()=>{});return}try{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('pVoice').textContent='This browser cannot read aloud.'}}
+function speak(){say(QS[qi][1])}
+$('pSay').onclick=speak;
+function startMic(t){if(DICT){dT=t;micOn=true;DICT.start().catch(e=>{micOn=false;dT=null;t.err&&t.err(e)});return true}
+if(!SR)return false;try{rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;if(e.results[i].isFinal)t.f(x);else it+=x}t.p(it)};
+rec.onerror=e=>t.err&&t.err({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error});
+rec.onend=()=>{if(rec&&micOn)try{rec.start()}catch(_){}};micOn=true;rec.start();return true}catch(e){return false}}
+function stopMic(){micOn=false;if(DICT){DICT.stop().catch(()=>{})}if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}}
+function caps(){const canMic=!!(DICT||SR),canSay=!!(TTS||('speechSynthesis' in window));$('pMic').disabled=!canMic;$('pSay').disabled=!canSay;$('pAuto').disabled=!canSay;
+$('pVoice').textContent=canMic?'':'Transcription needs Chrome, Edge or Safari with microphone access. Practising out loud with the timer works everywhere.';
+try{$('pAuto').checked=canSay&&localStorage.getItem('io-auto')==='1';$('pMic').checked=canMic&&localStorage.getItem('io-mic')==='1'}catch(e){}
+$('sSpeak').hidden=!(DICT||SR||AI);$('gScan').hidden=!(MCP&&AI);$('ibScan').disabled=!(MCP&&AI)}
+$('pAuto').onchange=()=>{try{localStorage.setItem('io-auto',$('pAuto').checked?'1':'0')}catch(e){}};
+$('pMic').onchange=()=>{try{localStorage.setItem('io-mic',$('pMic').checked?'1':'0')}catch(e){}};
+function analyse(){const txt=(heard+' '+interim).trim();const secs=Math.max(120-left,1),words=txt?txt.split(/\s+/).length:0;let n=0;
+let out=esc(txt);for(const f of FILL){const re=new RegExp('\\b'+f+'\\b','gi');out=out.replace(re,m=>{n++;return '<mark>'+m+'</mark>'})}
+$('pStats').innerHTML=`<span><b>${words}</b> words</span><span><b>${Math.round(words/secs*60)}</b> per minute</span><span><b>${n}</b> filler words</span><span><b>${/\d/.test(txt)?'Yes':'No'}</b> number in it</span>`;
+$('pText').innerHTML=out||'<span class="mut">Listening…</span>';$('pTr').hidden=false}
+function listen(){if(!$('pMic').checked)return;heard='';interim='';$('pStarRow').hidden=true;
+const ok=startMic({p:t=>{interim=t;analyse()},f:t=>{heard+=' '+t;interim='';analyse()},err:e=>{$('pVoice').textContent=e&&e.code==='not_granted'?'Microphone access was not allowed. Keep practising with the timer.':'Transcription stopped.'}});if(ok)analyse()}
+const fmt=s=>`${Math.floor(Math.abs(s)/60)}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+function afterAnswer(){const secs=120-left,q=qi;if(secs<5)return;setTimeout(()=>{const txt=(heard+' '+interim).trim();lastAns={q,secs,text:txt};
+track('practice',{q:QS[q][1],secs,words:txt?txt.split(/\s+/).length:0});$('pStarRow').hidden=!(AI&&txt.split(/\s+/).length>=20);$('pStarSt').textContent=''},700)}
+function stop(){const was=!!timer;clearInterval(timer);timer=null;$('pStart').textContent='Start answer';if(micOn)stopMic();if(was)afterAnswer()}
+$('pStart').onclick=()=>{if(timer){stop();return}$('pTr').hidden=true;timer=setInterval(()=>{left--;tick()},1000);$('pStart').textContent='Stop';listen()};
+$('pNext').onclick=nextQ;$('pFilter').onchange=nextQ;$('pStory').onchange=showPar;
+function stars(){$('pStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=rated?'on':''}" aria-label="${n} of 5">${n}</button>`).join('');
+const r=S.ratings.slice(-20);$('pAvg').textContent=r.length?`Last ${r.length} answers: average ${(r.reduce((a,b)=>a+b.n,0)/r.length).toFixed(1)} of 5, ${r.filter(x=>x.t>120).length} ran over two minutes.`:'Rate yourself after each answer to see your trend.'}
+$('pStars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(rated)S.ratings.pop();rated=n;S.ratings.push({n,t:120-left,q:qi});
+const l=S.log[0];if(l&&(l.type==='practice'||l.type==='rated')&&l.d.q===QS[qi][1]){l.d.rating=n;save();renderActivity()}else track('rated',{q:QS[qi][1],rating:n});stars()};
+
+/* question bank grouped by category and role */
+function renderBank(){const groups=[['Intro & motivation',QS.map((q,i)=>[q,i]).filter(([q])=>q[0]==='intro'&&!q[2]&&!q[4])]].concat(Object.entries(CATS).map(([k,v])=>[v,QS.map((q,i)=>[q,i]).filter(([q])=>q[0]===k&&!q[2]&&!q[4])])).concat(Object.entries(ROLES).filter(([k])=>k).map(([k,v])=>[v,QS.map((q,i)=>[q,i]).filter(([q])=>q[4]===k)])).filter(g=>g[1].length);
+$('qbN').textContent=`(${groups.reduce((a,g)=>a+g[1].length,0)} questions in ${groups.length} groups)`;
+$('qbList').innerHTML=`<div class="qb">${groups.map(([t,qs])=>`<h3>${esc(t)} <span class="badge" style="background:var(--soft)">${qs.length}</span></h3><ul>${qs.map(([q,i])=>`<li><span>${esc(q[1])}</span><button data-qi="${i}">Practise</button></li>`).join('')}</ul>`).join('')}</div>`}
+$('qbList').onclick=e=>{const b=e.target.closest('[data-qi]');if(!b)return;qi=+b.dataset.qi;stop();left=120;rated=0;$('pTr').hidden=true;showQ();scrollTo({top:0,behavior:'smooth'});if($('pAuto').checked)speak()};
+
+/* spoken answer -> STAR with Claude (adds nothing the person did not say) */
+function toStar(text,question){return AI.json(OB_PROMPTS.star(text,question),{modelTier:'default'})}
+async function runStar(text,question,stEl){if(!AI){editStory(null,{a:text});return}stEl.textContent='Claude is structuring your answer…';
+try{const r=await toStar(text,question);stEl.textContent='';if(!r||typeof r!=='object')throw 0;r.cat=CATS[r.cat]?r.cat:'tech';r.missing=Array.isArray(r.missing)?r.missing.map(String):[];editStory(null,r,true)}
+catch(e){stEl.textContent=e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was not allowed.':'Could not structure that answer. Try again.'}}
+$('pStar').onclick=()=>{if(lastAns)runStar(lastAns.text,QS[lastAns.q][1],$('pStarSt'))};
+
+/* stories */
+function renderStories(){$('sList').innerHTML=S.stories.map(s=>`<article class="card"><div class="row"><span class="tag">${CATS[s.cat]||''}</span>${s.src==='author'?'<span class="tag au">Author’s real story, anonymised</span>':s.src==='sample'?'<span class="tag">Illustrative example</span>':s.src==='voice'?'<span class="tag">From your spoken answer</span>':''}</div><h3>${esc(s.title)}</h3><p><b>S</b> ${esc(s.s)}</p><p><b>T</b> ${esc(s.t)}</p><p><b>A</b> ${esc(s.a)}</p><p><b>R</b> ${esc(s.r)}</p><p class="tb">${esc(s.c)}</p><div class="row" style="margin-top:10px"><button data-e="${s.id}">Edit</button><button data-d="${s.id}">Delete</button></div></article>`).join('')||'<p class="mut">No stories yet. Start with a win, a mistake, a conflict, an incident and a customer story, each in STAR form.</p>'}
+$('sList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)editStory(S.stories.find(s=>s.id==b.dataset.e));if(b.dataset.d){const i=S.stories.findIndex(s=>s.id==b.dataset.d);const [x]=S.stories.splice(i,1);track('story_delete',{title:x.title});renderAll();toast('Story deleted',()=>S.stories.splice(i,0,x))}};
+$('sAdd').onclick=()=>editStory(null);
+function editStory(s,pre,fromAI){const v=s||pre||{};const f=$('dForm');
+const note=fromAI?`<p class="mut">Claude structured what you said. It added nothing you didn’t say: check every line, then save.</p>${v.missing&&v.missing.length?`<div class="miss"><b>Missing, add it in your own words:</b><ul>${v.missing.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}${v.tip?`<p><b>Tip:</b> ${esc(v.tip)}</p>`:''}`:'';
+f.innerHTML=`<h2>${s?'Edit story':fromAI?'Your answer as a STAR story':'New story'}</h2>${note}<label for="fT">Title</label><input id="fT" required value="${esc(v.title)}"><label for="fC">Category</label><select id="fC">${Object.entries(CATS).map(([k,n])=>`<option value="${k}"${v.cat===k?' selected':''}>${n}</option>`).join('')}</select><label for="fS">Situation (one or two sentences)</label><textarea id="fS">${esc(v.s)}</textarea><label for="fTk">Task (what you had to achieve)</label><textarea id="fTk">${esc(v.t)}</textarea><label for="fA">Action (put the technical depth here)</label><textarea id="fA">${esc(v.a)}</textarea><label for="fR">Result (with a number)</label><textarea id="fR">${esc(v.r)}</textarea><label for="fCl">Tie-back (one line linking it to the role)</label><input id="fCl" value="${esc(v.c)}"><div class="row" style="margin-top:16px"><button class="pri" value="ok">Save to story bank</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;const nv={title:$('fT').value.trim(),cat:$('fC').value,s:$('fS').value,t:$('fTk').value,a:$('fA').value,r:$('fR').value,c:$('fCl').value};
+if(s){Object.assign(s,nv);track('story_edit',{title:nv.title})}else{S.stories.push({id:nid(S.stories),src:fromAI?'voice':'mine',...nv});track(fromAI?'star':'story_add',{title:nv.title})}renderAll()};$('dlg').showModal()}
+$('sSpeak').onclick=()=>{const f=$('dForm');f.innerHTML=`<h2>Tell a story out loud</h2><p class="mut">Say what happened, what you had to do, what you did and how it ended. ${AI?'Claude turns it into STAR without adding anything you didn’t say.':'You can then sort it into STAR yourself.'}</p>
+<div class="row"><button type="button" id="ssMic" class="hot">Start talking</button><span class="mut" id="ssSt"></span></div><label for="ssTx">Your story</label><textarea id="ssTx" style="min-height:180px" placeholder="Or type it here"></textarea>
+<div class="row" style="margin-top:12px"><button type="button" class="pri" id="ssGo">${AI?'Turn into STAR':'Continue'}</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=()=>{if(micOn)stopMic()};$('dlg').showModal();let base='';$('ssMic').hidden=!(DICT||SR);
+$('ssMic').onclick=()=>{if(micOn){stopMic();$('ssMic').textContent='Start talking';$('ssSt').textContent='';return}base=$('ssTx').value.trim();
+const ok=startMic({p:t=>{$('ssTx').value=(base+' '+t).trim()},f:t=>{base=(base+' '+t).trim();$('ssTx').value=base},err:e=>{$('ssSt').textContent=e&&e.code==='not_granted'?'Microphone was not allowed. You can type instead.':'Listening stopped.';$('ssMic').textContent='Start talking'}});
+if(ok){$('ssMic').textContent='Stop';$('ssSt').textContent='Listening…'}};
+$('ssGo').onclick=()=>{if(micOn)stopMic();const t=$('ssTx').value.trim();if(t.split(/\s+/).length<15){$('ssSt').textContent='Say a bit more first: at least a few sentences.';return}
+if(!AI){$('dlg').close();editStory(null,{a:t});return}const st=$('ssSt');$('ssGo').disabled=true;
+runStar(t,'',st).finally(()=>{const b=document.getElementById('ssGo');if(b)b.disabled=false})}};
+
+/* tracker */
+const norm=s=>String(s||'').toLowerCase().replace(/\b(ltd|limited|inc|plc|gmbh|llc)\b|[^a-z0-9]/g,'');
+function dupCheck(){const co=norm($('tCo').value),ro=norm($('tRole').value);const d=co&&S.apps.filter(a=>norm(a.co)===co&&(!ro||norm(a.role).includes(ro)||ro.includes(norm(a.role))));$('tDup').innerHTML=d&&d.length?`<div class="warn">Possible duplicate: you applied to ${esc(d[0].co)} for ${esc(d[0].role)} on ${esc(d[0].date)}.</div>`:''}
+$('tCo').oninput=dupCheck;$('tRole').oninput=dupCheck;
+$('tDate').value=new Date().toISOString().slice(0,10);
+$('tForm').onsubmit=e=>{e.preventDefault();S.apps.unshift({id:nid(S.apps),co:$('tCo').value.trim(),role:$('tRole').value.trim(),date:$('tDate').value,src:$('tSrc').value,want:$('tWant').checked,stage:'Applied',best:0,nudged:false});track('app_add',{co:$('tCo').value.trim(),role:$('tRole').value.trim()});$('tCo').value=$('tRole').value='';$('tWant').checked=false;$('tDup').innerHTML='';renderAll();toast('Application saved')};
+const due=a=>a.want&&!a.nudged&&a.stage==='Applied'&&(Date.now()-new Date(a.date))/864e5>=1;
+const today=()=>new Date().toISOString().slice(0,10);
+function setStage(a,st){const from=a.stage,i=STAGES.indexOf(st);a.stage=st;if(i>=0&&i<=4)a.best=Math.max(a.best||0,i);if(['Rejected','Offer','Withdrawn'].includes(st)&&!a.out)a.out=today();if(!['Rejected','Offer','Withdrawn'].includes(st))a.out='';if(from!==st)track('app_stage',{co:a.co,from,to:st})}
+const TG={prog:{n:'In progress',c:'var(--g-green)',bg:'var(--g-greenbg)'},offer:{n:'Offer',c:'var(--g-blue)',bg:'var(--g-bluebg)'},rint:{n:'Rejected after interview',c:'var(--g-red)',bg:'var(--g-redbg)'},closed:{n:'Closed or withdrawn',c:'var(--g-slate)',bg:'var(--g-slatebg)'},rej:{n:'Rejected without interview',c:'var(--g-amber)',bg:'var(--g-amberbg)'},none:{n:'No response yet',c:'var(--g-gray)',bg:'var(--g-graybg)'}};
+const TORD=['prog','offer','rint','closed','rej','none'];
+const grp=a=>a.stage==='Offer'?'offer':a.stage==='Withdrawn'?'closed':a.stage==='Rejected'?((a.best||0)>=1?'rint':'rej'):a.stage==='Applied'?'none':'prog';
+const lvl=a=>Math.min(4,Math.max(1,(a.best||0)+1,STAGES.indexOf(a.stage)<5?STAGES.indexOf(a.stage)+1:1));
+let tF=null,tQ='',tTable=false;
+const dfmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+function renderTracker(){const A=S.apps,n=A.length,ivw=A.filter(a=>(a.best||0)>=1||['Screen','Interview','Final','Offer'].includes(a.stage)).length;
+$('tSum').textContent=n?`${n} applications · ${Math.round(ivw/n*100)}% reached an interview · ${A.filter(due).length} waiting for a nudge`:'No applications yet. Add one, import a CSV, or find them in your Gmail.';
+$('tK').innerHTML=`<button class="kpi${tF===null?' on':''}" data-k=""><b>${n}</b><span>Total applications</span><i style="width:${n?Math.round(ivw/n*100):0}%;background:var(--ink)"></i></button>`+TORD.map(g=>{const c=A.filter(a=>grp(a)===g).length;return c||g!=='offer'&&g!=='closed'?`<button class="kpi${tF===g?' on':''}" data-k="${g}"><b>${c}</b><span>${TG[g].n}</span><i style="width:${n?Math.max(4,c/n*100):0}%;background:${TG[g].c}"></i></button>`:''}).join('');
+const F=[['Applied',n],['First interview',A.filter(a=>(a.best||0)>=1).length],['Technical round',A.filter(a=>(a.best||0)>=2).length],['Final / onsite',A.filter(a=>(a.best||0)>=3).length],['Offer',A.filter(a=>(a.best||0)>=4||a.stage==='Offer').length]];
+$('tFun').innerHTML=F.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${n?Math.max(v/n*100,v?2:0):0}%"></i><span>${v}</span></div>`).join('');
+const M={};for(const a of A){const m=(a.date||a.out||'').slice(0,7);if(!m)continue;(M[m]||(M[m]={}))[grp(a)]=(M[m][grp(a)]||0)+1}
+const ks=Object.keys(M).sort().slice(-8),mx=Math.max(1,...ks.map(k=>Object.values(M[k]).reduce((x,y)=>x+y,0)));
+$('tMon').innerHTML=ks.map(k=>{const t=Object.values(M[k]).reduce((x,y)=>x+y,0);return `<div><b>${t}</b><span class="st" style="height:${Math.round(t/mx*110)}px">${TORD.filter(g=>M[k][g]).map(g=>`<em style="flex:${M[k][g]};background:${TG[g].c}" title="${TG[g].n}: ${M[k][g]}"></em>`).join('')}</span><small>${new Date(k+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short'})}</small></div>`}).join('')||'<p class="mut">No dates yet.</p>';
+$('tLeg').innerHTML=TORD.map(g=>`<span><i style="background:${TG[g].c}"></i>${TG[g].n}</span>`).join('');
+$('tChips').innerHTML=[['All',null],...TORD.map(g=>[TG[g].n,g])].map(([l,g])=>`<button class="chip${tF===g?' on':''}" data-k="${g||''}">${l}</button>`).join('');
+const match=a=>(!tF||grp(a)===tF)&&(!tQ||`${a.co} ${a.role} ${a.notes||''} ${a.stage} ${a.src}`.toLowerCase().includes(tQ));
+$('tCards').innerHTML=TORD.map(g=>{const rows=A.filter(a=>grp(a)===g&&match(a)).sort((x,y)=>(y.out||y.date||'').localeCompare(x.out||x.date||''));if(!rows.length)return '';
+return `<div class="tgrp"><h3>${TG[g].n} <span class="badge" style="background:${TG[g].bg};color:${TG[g].c}">${rows.length}</span></h3><div class="tcards">${rows.map(a=>`<button class="tcard" data-a="${a.id}" style="--c:${TG[g].c}"><span class="co">${esc(a.co)}</span><span class="ro">${esc(a.role||'Role not stated')}</span>${['prog','rint','offer','closed'].includes(g)?`<span class="steps">${[1,2,3,4].map(i=>`<s class="${i<=lvl(a)?'d':''}"></s>`).join('')}</span>`:''}<span class="meta"><span class="pill">Stage: ${esc(a.stage)}</span>${a.date?`<span class="pill">Applied ${dfmt(a.date)}</span>`:''}${a.out?`<span class="pill">${esc(a.stage)} ${dfmt(a.out)}</span>`:''}${a.src?`<span class="pill">${esc(a.src)}</span>`:''}${due(a)?'<span class="pill due">Nudge due</span>':a.nudged?'<span class="pill">Nudged</span>':''}</span>${a.notes?`<span class="no">${esc(a.notes)}</span>`:''}</button>`).join('')}</div></div>`}).join('')||'<p class="mut" style="padding:20px;text-align:center">No applications match.</p>';
+const T=A.filter(match).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+$('tTab').tBodies[0].innerHTML=T.map(a=>`<tr class="${due(a)?'due':''}"><td><b>${esc(a.co)}</b></td><td>${esc(a.role)}</td><td class="n">${esc(a.date)}</td><td>${esc(a.src)}</td><td><select data-s="${a.id}" aria-label="Stage">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" data-n="${a.id}" aria-label="Nudged" style="width:auto;min-height:24px"${a.nudged?' checked':''}></td><td><button data-x="${a.id}" aria-label="Delete">Delete</button></td></tr>`).join('')}
+$('tK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k||null;tF=tF===k?null:k;renderTracker()};
+$('tChips').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;tF=b.dataset.k||null;renderTracker()};
+$('tQ').oninput=e=>{tQ=e.target.value.toLowerCase().trim();renderTracker()};
+$('tView').onclick=()=>{tTable=!tTable;$('tView').textContent=tTable?'Card view':'Table view';$('tCards').hidden=tTable;$('tTableWrap').hidden=!tTable};
+$('tCards').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=S.apps.find(x=>x.id==b.dataset.a);if(!a)return;const f=$('dForm');
+f.innerHTML=`<h2>${esc(a.co)}</h2><p class="mut">${esc(a.role)}${a.date?' · applied '+esc(a.date):''}${a.src?' · '+esc(a.src):''}</p>
+<label for="eSt">Stage</label><select id="eSt">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select>
+<label for="eRole">Role</label><input id="eRole" value="${esc(a.role)}"><label for="eLink">Posting link</label><input id="eLink" value="${esc(a.link||'')}" placeholder="https://…">
+<label for="eNo">Notes</label><textarea id="eNo" placeholder="Who you spoke to, dates, feedback…">${esc(a.notes||'')}</textarea>
+<label class="chk"><input type="checkbox" id="eWant"${a.want?' checked':''}> I really want this one</label><label class="chk"><input type="checkbox" id="eNud"${a.nudged?' checked':''}> I’ve sent a nudge</label>
+<div class="row" style="margin-top:16px"><button class="pri" value="ok">Save</button><button value="cancel" formnovalidate>Cancel</button><button value="del" formnovalidate style="margin-left:auto">Delete</button></div>`;
+f.onsubmit=ev=>{const v=ev.submitter?.value;if(v==='del'){const i=S.apps.indexOf(a);S.apps.splice(i,1);track('app_delete',{co:a.co});renderAll();toast('Application deleted',()=>S.apps.splice(i,0,a));return}if(v!=='ok')return;
+const wasN=a.nudged;a.role=$('eRole').value.trim();a.link=/^https:\/\//.test($('eLink').value.trim())?$('eLink').value.trim():'';a.notes=$('eNo').value;a.want=$('eWant').checked;a.nudged=$('eNud').checked;setStage(a,$('eSt').value);if(a.nudged&&!wasN)track('app_nudge',{co:a.co});else save();renderAll()};$('dlg').showModal()};
+$('tTab').onchange=e=>{const t=e.target;const a=S.apps.find(x=>x.id==(t.dataset.s||t.dataset.n));if(!a)return;if(t.dataset.s){setStage(a,t.value)}else{a.nudged=t.checked;if(a.nudged)track('app_nudge',{co:a.co});else save()}renderTracker()};
+$('tTab').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const i=S.apps.findIndex(a=>a.id==b.dataset.x);const [x]=S.apps.splice(i,1);track('app_delete',{co:x.co});renderTracker();toast('Application deleted',()=>S.apps.splice(i,0,x))};
+
+/* playbook */
+function nudge(){const t=`Hi ${$('nName').value}, I just applied for the ${$('nRole').value} role. ${$('nHook').value} I'd love to hear what the team needs most. Thanks!`;$('nOut').textContent=t;$('nLen').textContent=`${t.length} / 300 characters`;$('nLen').style.color=t.length>300?'var(--hot)':''}
+for(const id of['nName','nRole','nHook'])$(id).oninput=nudge;
+$('nCopy').onclick=()=>{copy($('nOut').textContent,'Message copied');track('copy',{what:'a nudge message'})};
+$('mCopy').onclick=()=>{const st=S.stories.map(s=>`- ${s.title} (${CATS[s.cat]}): Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
+copy(`You are a realistic interviewer at ${$('mCo').value}, running a ${$('mLen').value} for a ${$('mRole').value} role. Run the interview first, then coach me.
+
+How to run it:
+1. Ask one question at a time in English and wait for my answer.
+2. Flow: short intro and "Tell me about yourself", then CV deep-dive with one follow-up per answer ("How exactly did that work?", "What was your part?", "How did you measure that?"), then technical scenarios pushed one level deeper, then behavioural questions (expect STAR: Situation, Task, Action, Result), then one easy live-coding or design problem, then "What questions do you have for me?".
+3. No feedback during the interview unless I type "pause". If I type "next", skip the question.
+
+When I type "done", switch to ${$('mLang').value} and give: a 1-5 score for technical depth, structure, clarity, story quality and culture fit; for each answer what was good, what was missing and a better spoken version under two minutes; red flags (over-claiming, rambling, blaming, not asking clarifying questions); and the three things to fix before the real interview.
+
+Never invent experience for me. Only use the stories below, and probe any claim that sounds bigger than them.
+
+My stories:
+${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
+
+/* data */
+function openText(title,val,onOk){const f=$('dForm');f.innerHTML=`<h2>${esc(title)}</h2><textarea id="fX" style="min-height:240px">${esc(val||'')}</textarea><div class="row" style="margin-top:12px">${onOk?'<button class="pri" value="ok">Restore</button>':''}<button value="cancel" formnovalidate>Close</button></div>`;f.onsubmit=ev=>{if(onOk&&ev.submitter?.value==='ok')onOk($('fX').value)};$('dlg').showModal();$('fX').select()}
+$('dExp').onclick=()=>copy(JSON.stringify(S),'Backup copied');
+$('dImp').onclick=()=>openText('Paste your backup','',v=>{try{const x=JSON.parse(v);if(!Array.isArray(x.stories)||!Array.isArray(x.apps))throw 0;const old=S;S=fix({...x});save();renderAll();toast('Backup restored',()=>{S=old})}catch(e){toast('That backup could not be read')}});
+$('dClrApps').onclick=()=>{const oa=S.apps,oq=S.queue;S.apps=S.apps.filter(a=>!a.sample);S.queue=S.queue.filter(q=>!q.sample);save();renderAll();toast('Sample applications removed',()=>{S.apps=oa;S.queue=oq})};
+$('dClrStories').onclick=()=>{const os=S.stories;S.stories=S.stories.filter(s=>s.src!=='sample'&&s.src!=='author');save();renderAll();toast('Example stories removed',()=>{S.stories=os})};
+$('dReset').onclick=()=>{const old=S;S=fix(structuredClone(SAMPLE));save();renderAll();toast('Reset to sample data',()=>{S=old})};
+
+/* csv */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);const head=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(x=>Object.fromEntries(head.map((k,i)=>[k,(x[i]||'').trim()])))}
+const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=(cols,rows)=>[cols.join(','),...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\n')+'\n';
+async function saveFile(name,text){const ok=await saveAs(name,text,'text/csv');if(!ok&&!DL&&window.top!==window.self)openText(name+': copy and save as '+name,text)}
+function readFile(inp,fn){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{fn(parseCSV(t))}catch(e){toast('That file could not be read')}inp.value=''})}
+
+/* queue */
+const isDup=(co,role)=>S.apps.some(a=>norm(a.co)===norm(co)&&(norm(a.role).includes(norm(role))||norm(role).includes(norm(a.role))));
+function renderQueue(){const Q=S.queue;$('qTab').tBodies[0].innerHTML=Q.map(x=>`<tr><td class="n">${esc(x.found)}</td><td><b>${esc(x.co)}</b>${isDup(x.co,x.role)?'<div class="mut" style="color:var(--hot-ink)">Already in Applications</div>':''}</td><td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.role)}</a>`:esc(x.role)}${x.sal?`<div class="mut">${esc(x.sal)}</div>`:''}</td><td>${esc(x.loc)}</td><td>${esc(x.why)}</td><td><div class="seg" role="group" aria-label="Decision for ${esc(x.co)}"><button data-q="${x.id}" data-v="yes" class="${x.apply==='yes'?'on':''}">Apply</button><button data-q="${x.id}" data-v="no" class="${x.apply==='no'?'on no':''}">Skip</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="mut">The queue is empty. Import the routine\u2019s queue.csv.</td></tr>';
+const y=Q.filter(x=>x.apply==='yes').length,u=Q.filter(x=>!x.apply).length;$('qSum').textContent=`${Q.length} roles found \u00b7 ${y} marked to apply \u00b7 ${u} undecided`}
+$('qTab').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const x=S.queue.find(q=>q.id==b.dataset.q);x.apply=x.apply===b.dataset.v?'':b.dataset.v;if(x.apply)track(x.apply==='yes'?'queue_apply':'queue_skip',{co:x.co,role:x.role});else save();renderQueue()};
+$('qAll').onclick=()=>{const old=S.queue.map(x=>x.apply);S.queue.forEach(x=>{if(!x.apply&&!isDup(x.co,x.role))x.apply='yes'});save();renderQueue();toast('Undecided roles marked to apply',()=>S.queue.forEach((x,i)=>x.apply=old[i]))};
+$('qMove').onclick=()=>{const y=S.queue.filter(x=>x.apply==='yes');if(!y.length){toast('No roles marked Apply');return}const oldQ=S.queue,oldA=[...S.apps];const today=new Date().toISOString().slice(0,10);
+for(const x of y)if(!isDup(x.co,x.role))S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:today,src:'Apply routine',want:false,stage:'Applied',nudged:false,link:x.link});
+S.queue=S.queue.filter(x=>x.apply!=='yes');track('queue_move',{n:y.length});renderAll();toast(`${y.length} moved to Applications`,()=>{S.queue=oldQ;S.apps=oldA})};
+$('qIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company)continue;if(S.queue.some(x=>norm(x.co)===norm(r.company)&&norm(x.role)===norm(r.role)))continue;S.queue.push({id:nid(S.queue),found:r.found||'',co:r.company,role:r.role||'',loc:r.location||'',sal:r.salary||'',link:r.link||'',why:r.why_it_matches||'',apply:(r.apply||'').toLowerCase()});n++}track('import',{file:'queue.csv',n});renderQueue();toast(n+' roles imported')});
+$('qOut').onclick=()=>saveFile('queue.csv',toCSV(['found','company','role','location','salary','link','why_it_matches','apply'],S.queue.map(x=>({found:x.found,company:x.co,role:x.role,location:x.loc,salary:x.sal,link:x.link,why_it_matches:x.why,apply:x.apply}))));
+$('aIn').onchange=e=>readFile(e.target,rows=>{let n=0;for(const r of rows){if(!r.company||isDup(r.company,r.role||''))continue;const st=STAGES.includes(r.stage)?r.stage:'Applied',bi=STAGES.indexOf(r.reached);S.apps.push({id:nid(S.apps),co:r.company,role:r.role||'',date:r.date||'',src:r.channel||'',want:/^y/i.test(r.want||''),stage:st,best:bi>=0&&bi<=4?bi:Math.max(0,Math.min(4,STAGES.indexOf(st))),out:r.outcome_date||'',nudged:/^y/i.test(r.nudged||''),cv:r.cv||'',link:/^https:\/\//.test(r.link||'')?r.link:'',notes:r.notes||''});n++}track('import',{file:'applications.csv',n});renderTracker();toast(n+' applications imported, duplicates skipped')});
+$('aOut').onclick=()=>saveFile('applications.csv',toCSV(['date','company','role','channel','stage','reached','outcome_date','want','nudged','cv','link','notes'],S.apps.map(a=>({date:a.date,company:a.co,role:a.role,channel:a.src,stage:a.stage,reached:STAGES[a.best||0],outcome_date:a.out||'',want:a.want?'yes':'no',nudged:a.nudged?'yes':'no',cv:a.cv,link:a.link,notes:a.notes}))));
+
+/* prep */
+const STOP=new Set('a an and the of to in for with on at by or as is are be you your we our will from into that this have has able strong experience working work skills knowledge ability using across including within other plus about years year e.g etc'.split(' '));
+const words=t=>(t.toLowerCase().match(/[a-z0-9+#.]{2,}/g)||[]).filter(w=>!STOP.has(w));
+const SYN={oncall:'alarm paged night incident',incident:'alarm paged root-cause rolled outage',response:'alarm incident',automate:'automation tooling python scheduled script',automation:'tooling python scheduled',python:'tooling script',reliability:'alarm incident freshness root-cause',monitoring:'alarm freshness',observability:'alarm freshness',partner:'team teams',collaborate:'team teams',stakeholders:'team teams leadership',troubleshooting:'traced reproduced root-cause checked',debugging:'traced reproduced root-cause',databases:'database replication',database:'replication',customer:'customer customers',customers:'customer',escalations:'customer escalation',pipelines:'deployed infrastructure',infrastructure:'deployed serverless',quality:'freshness test',testing:'test freshness',ownership:'owned ownership',ai:'ai assistant mcp',llm:'ai assistant',agents:'ai assistant mcp'};
+const stem=w=>w.replace(/-/g,'').replace(/(ing|ed|es|s)$/,'');
+function bestStory(text){const base=words(text.replace(/on-call/gi,'oncall'));const w=new Set();for(const x of base){w.add(stem(x));for(const y of (SYN[x.replace(/-/g,'')]||'').split(' '))if(y)w.add(stem(y))}let best=null,score=0;for(const s of S.stories){const sw=words([s.title,s.s,s.t,s.a,s.r].join(' '));let n=0;for(const x of new Set(sw.map(stem)))if(w.has(x))n++;if(n>score){score=n;best=s}}return score>=1?best:null}
+function toQuestion(line){const l=line.replace(/^[-*\u2022\d.)\s]+/,'').replace(/\.$/,'').replace(/^(strong|solid|proven|excellent|good|deep|demonstrable)\s+/i,'').replace(/\s+skills\b/i,'').trim();const low=l.toLowerCase();
+if(/^(experience|hands-on|familiar|knowledge|proficien|working knowledge|strong)/.test(low))return `What's your experience with ${l.replace(/^(strong |hands-on |practical |working )?(experience|knowledge|familiarity|proficiency)( with| in| of)?\s*/i,'')}?`;
+if(/^(build|develop|design|create|implement|deliver|own|lead|drive|operate|maintain|support|partner|collaborate|optimi|automat|produce|ensure|monitor|manage|participate|lead|take|mentor|handle|work)/.test(low))return `Tell me about a time you had to ${l.charAt(0).toLowerCase()+l.slice(1)}.`;
+return `How have you handled this: ${l}?`}
+function prep(){const co=$('jCo').value.trim()||'the company',role=$('jRole').value.trim()||'this role',jd=$('jJD').value;
+const lines=jd.split(/\n|(?<=\.)\s+(?=[A-Z])/).map(x=>x.trim()).filter(x=>x.length>18&&x.length<260&&!/^(about|who we are|benefits|what we offer|equal opportunity)/i.test(x)).slice(0,18);
+const items=[{q:'Tell me about yourself.',kind:'intro'},{q:`Why do you want to work at ${co}?`,kind:'why'},{q:`Why this ${role} role?`,kind:'role'}];
+for(const l of lines)items.push({q:toQuestion(l),req:l,kind:'jd'});
+for(const [c,q] of [['mistake','Tell me about a mistake you made and what you changed.'],['conflict','Tell me about a disagreement with a colleague or another team.'],['teamwork','Walk me through the last incident or high-pressure moment you handled.']])items.push({q,kind:'beh',cat:c});
+const p={id:Date.now(),co,role,jd,why:$('jWhy').value.trim(),date:new Date().toISOString().slice(0,10),items:items.map(i=>({...i,story:i.kind==='jd'?bestStory(i.req)?.id:i.kind==='beh'?(S.stories.find(s=>s.cat===i.cat)?.id):null}))};
+S.preps=S.preps.filter(x=>!(x.co===co&&x.role===role));S.preps.unshift(p);if(S.preps.length>30)S.preps.length=30;const g=p.items.filter(i=>i.kind==='jd'&&!i.story).length;track('prep',{co,role,n:p.items.length,gaps:g});showPrep(p);renderPreps()}
+function ansParts(i,p){const top=S.stories.find(s=>s.cat==='win')||S.stories[0];
+if(i.kind==='intro')return [{l:'Shape:',t:`present role and what you own → one line of background → the thing you’re proudest of${top?` (“${top.title}”: ${top.r})`:''} → why ${p.role} at ${p.co} is the next step. Under 60 seconds.`}];
+if(i.kind==='why')return [{l:'',t:(p.why?`Start from what they do: ${p.why}. `:'Name one concrete thing about their product or customers. ')+'Then link it to a story where you did similar work, and end with what you want to build there.'}];
+if(i.kind==='role')return [{l:'',t:`Pick the two requirements below where you have the strongest stories, say why that work energises you, and finish with: “That’s why I’d love to do this at ${p.co}.”`}];
+const s=S.stories.find(x=>x.id===i.story);if(s)return [{l:'Use:',t:s.title},{l:'S/T',t:`${s.s} ${s.t}`.trim()},{l:'A',t:s.a},{l:'R',t:s.r},{l:'Tie-back',t:`${s.c} That’s what I’d bring to ${p.role} at ${p.co}.`.trim()}];
+return [{l:'Gap:',t:'no story covers this yet.',gap:1},{l:'Honest bridge:',t:'“I haven’t done this in production. The closest I’ve done is … Here’s how I’d approach it: …” Then add a story for it in the Story bank.'}]}
+const askList=p=>['What’s slowing the team down most right now?','What would someone in this role have achieved in six months for you to call it a great hire?',`How do you measure success for ${p.role}?`,'What does the next step in the process look like?'];
+const KIND={intro:'Opening',why:'Motivation',role:'Motivation',jd:'From the job description',beh:'Behavioural'};
+function prepBlocks(p){const out=[{k:'h1',t:`${p.role} at ${p.co}`},{k:'m',t:`Interview preparation · ${p.date} · built only from your own STAR stories`}];
+for(const k of ['intro','why','jd','beh']){const its=p.items.filter(i=>k==='why'?(i.kind==='why'||i.kind==='role'):i.kind===k);if(!its.length)continue;out.push({k:'h2',t:{intro:'Opening',why:'Motivation',jd:'From the job description',beh:'Behavioural'}[k]});for(const i of its){out.push({k:'h3',t:i.q});if(i.req)out.push({k:'m',t:'Requirement: '+i.req});for(const x of ansParts(i,p))out.push({k:'p',l:x.l,t:x.t,gap:x.gap})}}
+out.push({k:'h2',t:'Questions to ask them'});for(const q of askList(p))out.push({k:'p',t:'• '+q});return out}
+function showPrep(p){const jd=p.items.filter(i=>i.kind==='jd'),cov=jd.filter(i=>i.story).length;
+$('jOut').innerHTML=`<div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2>${esc(p.role)} at ${esc(p.co)}</h2><button id="jPrac">Practise these questions</button></div><p class="mut">${p.items.length} likely questions · your stories cover ${cov} of ${jd.length} requirements${jd.length-cov?` · ${jd.length-cov} gaps to prepare`:''}.</p>
+<div class="row" style="margin:6px 0 4px"><label for="xLang" class="sr">Language</label><select id="xLang" style="width:auto">${LANGS.map(l=>`<option${l!=='English'&&!AI?' disabled':''}>${l}</option>`).join('')}</select><button id="xCv" class="hot">Tailor my CV to this job</button><button id="xDocx">Download Word</button><button id="xPdf">Download PDF</button><span class="mut" id="xSt">${AI?'':'Other languages are available when this page is open inside Claude.'}</span></div>
+${['intro','why','jd','beh'].map(k=>{const its=p.items.filter(i=>k==='why'?(i.kind==='why'||i.kind==='role'):i.kind===k);return its.length?`<h3 class="prepgrp">${{intro:'Opening',why:'Motivation',jd:'From the job description',beh:'Behavioural'}[k]} (${its.length})</h3>`+its.map(i=>`<div class="qa"><span class="tag">${KIND[i.kind]}</span><h3>${esc(i.q)}</h3>${i.req?`<div class="mut">Requirement: ${esc(i.req)}</div>`:''}<div class="ans">${ansParts(i,p).map(x=>`<p${x.gap?' class="gap"':''}>${x.l?`<b>${esc(x.l)}</b> `:''}${esc(x.t)}</p>`).join('')}</div></div>`).join(''):''}).join('')}
+<h3 style="margin-top:18px">Questions to ask them</h3><ul>${askList(p).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`;
+$('xCv').onclick=()=>{$('cvCo').value=p.co;$('cvRole').value=p.role;$('cvJD').value=p.jd||'';location.hash='cv';setTimeout(()=>$('cvCheck').click(),50)};$('xDocx').onclick=()=>exportPrep(p,'docx');$('xPdf').onclick=()=>exportPrep(p,'pdf');
+$('jPrac').onclick=()=>{for(let k=QS.length-1;k>=0;k--)if(QS[k][2])QS.splice(k,1);for(const i of p.items)QS.push([i.kind==='jd'?'tech':i.kind==='beh'?i.cat:'intro',i.q,p.co,i.story]);let o=$('pFilter').querySelector('option[value=job]');if(!o){o=document.createElement('option');o.value='job';$('pFilter').append(o)}o.textContent=p.co+' \u00b7 '+p.role;$('pFilter').value='job';location.hash='practice';nextQ()}}
+function renderPreps(){(typeof mockSrc==='function'&&$('mSrc')&&mockSrc());$('jList').innerHTML=S.preps.length?`<div class="pills">${S.preps.map(p=>`<button data-p="${p.id}">${esc(p.co)} \u00b7 ${esc(p.role)}</button>`).join('')}</div>`:'None yet.'}
+$('jList').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=S.preps.find(x=>x.id==b.dataset.p);$('jCo').value=p.co;$('jRole').value=p.role;$('jWhy').value=p.why||'';showPrep(p)};
+$('jGo').onclick=()=>{if(!$('jJD').value.trim()&&!$('jRole').value.trim()){toast('Add the role and paste the job description');return}prep()};
+$('jAI').onclick=()=>{const st=S.stories.map(s=>`- ${s.title}: Situation: ${s.s} Task: ${s.t} Action: ${s.a} Result: ${s.r}`).join('\n');
+copy(`I'm applying for the ${$('jRole').value||'[role]'} role at ${$('jCo').value||'[company]'}.${$('jWhy').value?` About the company: ${$('jWhy').value}.`:''}
+
+Job description:
+${$('jJD').value||'[paste it here]'}
+
+Prepare me for the interview:
+1. For each requirement, the question an interviewer would most likely ask, then a spoken answer under 90 seconds in STAR form (Situation, Task, Action, Result, one tie-back line to this role).
+2. Build every answer only from my stories below. If none fits, mark it GAP and write an honest bridge answer ("I haven't done X in production. The closest I've done is Y. Here's how I'd approach it."). Never invent experience, tools or numbers.
+3. Add: Tell me about yourself (under 60 seconds), Why this company, Why this role.
+4. Split questions by interviewer: hiring manager, senior leader, recruiter.
+5. End with five questions I should ask them, and the three answers I should rehearse out loud first.
+
+My stories:
+${st}`,'Prompt copied');track('copy',{what:'an AI prompt'})};
+
+function renderRoute(){const real=S.apps.filter(x=>!x.sample),a=real.length?real:S.apps,at=i=>a.filter(x=>(x.best||0)>=i).length;
+const st=[['Applied',a.length],['Screen',at(1)],['Interview',at(2)],['Final',at(3)],['Offer',a.filter(x=>x.stage==='Offer').length]];
+$('route').innerHTML=st.map(([l,n],i)=>`<li class="${n?(i===4?'on win':'on'):''}"><a href="#tracker"><b>${n}</b><span>${l}</span></a></li>`).join('')}
+function renderAll(){renderRoute();renderCV();renderBank();renderStories();renderQueue();if(swOn)renderSwipe();renderWatch();renderTracker();renderPreps();renderActivity();showQ()}
+/* swipe mode: right = apply, left = skip */
+const FAM=[['DevOps / SRE / Platform',/devops|sre|reliab|platform|infra|cloud eng|kubernetes|terraform/i],['Cloud & technical support',/support|tse|tam|customer|escalat/i],['Data',/data|analyst|bi\b|sql/i],['Security',/secur|soc|iam/i],['Software engineering',/engineer|developer|backend|frontend|full.?stack/i]];
+const famOf=x=>{const t=`${x.role} ${x.why}`;for(const [n,re] of FAM)if(re.test(t))return n;return 'General'};
+let swOn=false;
+function renderSwipe(){const box=$('qSw');if(!box)return;const next=S.queue.filter(x=>!x.apply&&!isDup(x.co,x.role));
+$('qSwN').textContent=next.length?`${next.length} to review`:'';
+if(!next.length){box.innerHTML='<div class="swc done"><h3>All caught up</h3><p class="mut">No undecided roles left. Your apply routine adds new ones here.</p></div>';return}
+const x=next[0];box.innerHTML=`<div class="swc" id="swCard" tabindex="0" aria-label="${esc(x.role)} at ${esc(x.co)}. Right arrow to apply, left arrow to skip."><span class="stamp yes">APPLY</span><span class="stamp no">SKIP</span>
+<span class="tag">${esc(x.found)}</span><h3 class="q" style="margin:10px 0 2px">${esc(x.role)}</h3><p style="font-size:19px;margin:0 0 12px"><b>${esc(x.co)}</b> · ${esc(x.loc||'Location not stated')}${x.sal?` · ${esc(x.sal)}`:''}</p>
+<p><b>Why it matches:</b> ${esc(x.why||'–')}</p><p><b>CV to use:</b> ${esc(famOf(x))}</p>${x.link?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener">Open the posting</a></p>`:''}</div>
+<div class="row" style="justify-content:center;margin-top:16px"><button id="swNo" aria-label="Skip">← Skip</button><button id="swYes" class="hot" aria-label="Apply">Apply →</button></div>`;
+const c=$('swCard');let sx=0,dx=0,drag=false;
+const decide=v=>{c.style.transition='transform .25s, opacity .25s';c.style.transform=`translateX(${v==='yes'?600:-600}px) rotate(${v==='yes'?18:-18}deg)`;c.style.opacity='0';x.apply=v;track(v==='yes'?'queue_apply':'queue_skip',{co:x.co,role:x.role});setTimeout(()=>{renderQueue();renderSwipe();const n=document.getElementById('swCard');if(n)n.focus()},230)};
+$('swYes').onclick=()=>decide('yes');$('swNo').onclick=()=>decide('no');
+c.onkeydown=e=>{if(e.key==='ArrowRight')decide('yes');if(e.key==='ArrowLeft')decide('no')};
+c.onpointerdown=e=>{drag=true;sx=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+c.onpointermove=e=>{if(!drag)return;dx=e.clientX-sx;c.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;c.classList.toggle('r',dx>40);c.classList.toggle('l',dx<-40)};
+c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=false;if(dx>110)decide('yes');else if(dx<-110)decide('no');else{c.style.transition='transform .2s';c.style.transform='';c.classList.remove('r','l')}}}
+$('qMode').onclick=()=>{swOn=!swOn;$('qMode').textContent=swOn?'List view':'Swipe mode';$('qSwWrap').hidden=!swOn;$('qListWrap').hidden=swOn;if(swOn){renderSwipe();setTimeout(()=>{const c=document.getElementById('swCard');if(c)c.focus()},50)}};
+
+/* CV: master CV, ATS check, honest tailoring, Word/PDF with real text */
+const lines=s=>String(s||'').split('\n').map(x=>x.replace(/^[\s•\-*]+/,'').trim()).filter(Boolean);
+function cvText(c){return [c.headline,c.summary,...c.exp.flatMap(e=>[e.role,e.co,e.bullets]),c.skills,...c.edu.flatMap(e=>[e.degree,e.school]),c.certs,...c.projects.flatMap(p=>[p.name,p.desc]),c.langs].join('\n')}
+const KW=['aws','amazon web services','azure','gcp','google cloud','kubernetes','eks','aks','gke','docker','containers','terraform','cloudformation','cdk','pulumi','ansible','helm','argo cd','jenkins','github actions','gitlab','ci/cd','linux','bash','python','golang','java','javascript','typescript','node.js','react','c#','.net','sql','postgresql','mysql','sql server','oracle','mongodb','redis','dynamodb','kafka','spark','airflow','prometheus','grafana','datadog','splunk','elk','opentelemetry','cloudwatch','new relic','pagerduty','on-call','incident response','incident management','root cause','sre','slo','observability','monitoring','alerting','automation','infrastructure as code','iac','microservices','serverless','lambda','ec2','s3','rds','iam','vpc','networking','dns','load balancing','security','compliance','gdpr','soc 2','iso 27001','encryption','least privilege','api','rest','graphql','troubleshooting','debugging','customer','escalation','stakeholders','agile','scrum','jira','documentation','runbook','mentoring','leadership','communication','machine learning','llm','rag','bedrock','langgraph','mcp','evaluation','etl','data pipeline','tableau','power bi','a/b test','roadmap','accessibility','unit testing','performance','scalability','high availability','disaster recovery','backup','cost optimization','windows server','active directory','powershell','vmware','git','sla'];
+const KSYN={kubernetes:['k8s','eks','aks','gke'],'ci/cd':['continuous integration','continuous delivery','pipeline'],aws:['amazon web services'],'infrastructure as code':['terraform','cloudformation','cdk','pulumi','iac'],iac:['infrastructure as code','terraform','cloudformation','cdk'],'on-call':['on call','24/7'],monitoring:['observability','cloudwatch','datadog','grafana','prometheus'],'incident response':['incident','root-cause','root cause'],containers:['docker','kubernetes']};
+const kre=k=>new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?=[^a-z0-9]|$)','gi');
+function jdKeywords(jd){const t=' '+String(jd).toLowerCase()+' ';const f=[];for(const k of KW){const m=t.match(kre(k));if(m)f.push([k,m.length])}
+const stop=['I','A','AN','THE','AND','OR','WE','YOU','OUR','EU','UK','US','IT','HR','CV','OK','TO','IN','ON','OF','AT','BY','FOR','IS','BE','AS','NB','EEA','EMEA'];
+for(const m of new Set(String(jd).match(/\b[A-Z][A-Z0-9+#/]{1,8}\b/g)||[]))if(!stop.includes(m)&&!f.some(x=>x[0]===m.toLowerCase()))f.push([m.toLowerCase(),1]);
+return f.sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0])}
+const hasKw=(text,k)=>{const t=' '+text.toLowerCase()+' ';return kre(k).test(t)||(KSYN[k]||[]).some(s=>kre(s).test(t))};
+const kshow=k=>k.length<=4&&!/\s/.test(k)?k.toUpperCase():k;
+function cvChecks(c){const b=c.exp.flatMap(e=>lines(e.bullets)),words=cvText(c).split(/\s+/).filter(Boolean).length,nums=b.filter(x=>/\d/.test(x)).length,weak=b.filter(x=>/^(responsible for|helped|worked on|assisted|involved in|duties)/i.test(x)).length,sw=String(c.summary||'').split(/\s+/).filter(Boolean).length;
+return [[!!(c.email&&/@/.test(c.email)&&c.phone),'Email and phone at the top','Add an email and a phone number.'],[sw>=25&&sw<=90,'Summary is 25–90 words',`Your summary has ${sw} words.`],[b.length>=4,'At least four experience bullets',`Only ${b.length} bullets so far.`],[b.length>0&&nums/b.length>=.4,'40%+ of bullets have a number',`${nums} of ${b.length} bullets have a number. Measurable results rank better with recruiters.`],[!weak,'No weak openings like “Responsible for”',`${weak} bullet(s) start weakly. Start with a verb: Built, Led, Reduced.`],[words>=250&&words<=900,'Length fits one or two pages',`About ${words} words.`],[c.exp.length>0&&c.exp.every(e=>e.dates),'Every role has dates','Add dates to every role.'],[true,'One column, standard headings, real text','Built in: downloads use one column, standard section names and selectable text.']]}
+function atsScore(c,jd){const kws=jdKeywords(jd),txt=cvText(c),hit=kws.filter(k=>hasKw(txt,k)),miss=kws.filter(k=>!hasKw(txt,k)),ch=cvChecks(c),ok=ch.filter(x=>x[0]).length;
+const cov=kws.length?hit.length/kws.length:0;return{kws,hit,miss,ch,cov,score:Math.round((kws.length?cov*60:0)+ok/ch.length*(kws.length?40:100))}}
+function renderAts(r,title){return `<div class="card ats" style="margin-top:16px"><div class="row" style="gap:18px;align-items:center"><div class="sc" style="--p:${r.score}"><b>${r.score}</b><span>/100</span></div><div><h3 style="margin:0">${esc(title)}</h3><p class="mut" style="margin:4px 0 0">${r.kws.length?`${r.hit.length} of ${r.kws.length} job keywords found (${Math.round(r.cov*100)}%) · ${r.ch.filter(x=>x[0]).length} of ${r.ch.length} format checks passed`:'Paste a job description to check keywords.'}</p></div></div>
+${r.kws.length?`<h4>Found in your CV</h4><div class="kws">${r.hit.map(k=>`<span class="kw ok">${esc(kshow(k))}</span>`).join('')||'<span class="mut">None yet</span>'}</div><h4>Missing</h4><div class="kws">${r.miss.map(k=>`<span class="kw no">${esc(kshow(k))}</span>`).join('')||'<span class="mut">Nothing missing</span>'}</div><p class="mut">Add a missing keyword only if it is true for you. If it isn’t, prepare an honest answer for it in Prep for a job.</p>`:''}
+<h4>Format</h4><ul class="checks">${r.ch.map(([ok,l,fixit])=>`<li class="${ok?'ok':'no'}"><b>${ok?'✓':'✗'}</b> ${esc(l)}${ok?'':`<span class="mut"> — ${esc(fixit)}</span>`}</li>`).join('')}</ul></div>`}
+let cvShown=null;
+function cvPreview(c,label){cvShown=c;$('cvPrevL').textContent=label||'Master CV';
+$('cvPrev').innerHTML=`<h2>${esc(c.name)}</h2><p class="ct">${[c.headline,c.location,c.email,c.phone,c.links].filter(Boolean).map(esc).join(' · ')}</p>
+${c.summary?`<h4>Summary</h4><p>${esc(c.summary)}</p>`:''}${c.exp.length?`<h4>Experience</h4>${c.exp.map(e=>`<p class="rl"><b>${esc(e.role)}</b>, ${esc(e.co)}${e.loc?`, ${esc(e.loc)}`:''}<span>${esc(e.dates)}</span></p><ul>${lines(e.bullets).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}`:''}
+${c.skills?`<h4>Skills</h4>${lines(c.skills).map(x=>`<p>${esc(x)}</p>`).join('')}`:''}${c.projects.length?`<h4>Projects</h4>${c.projects.map(p=>`<p><b>${esc(p.name)}</b>: ${esc(p.desc)}</p>`).join('')}`:''}
+${c.edu.length?`<h4>Education</h4>${c.edu.map(e=>`<p class="rl"><b>${esc(e.degree)}</b>, ${esc(e.school)}<span>${esc(e.dates)}</span></p>`).join('')}`:''}${c.certs?`<h4>Certifications</h4>${lines(c.certs).map(x=>`<p>${esc(x)}</p>`).join('')}`:''}${c.langs?`<h4>Languages</h4><p>${esc(c.langs)}</p>`:''}`}
+const FIELDS=[['name','Full name'],['headline','Headline (target role)'],['email','Email'],['phone','Phone'],['location','Location'],['links','Links (LinkedIn, GitHub)']];
+function renderCVEditor(){const c=S.cv;$('cvSample').textContent=c.sample?'This is a made-up example. Replace it with your own details, or clear it.':'';
+$('cvEd').innerHTML=`<div class="grid" style="gap:10px">${FIELDS.map(([k,l])=>`<div><label for="cv_${k}">${l}</label><input id="cv_${k}" data-f="${k}" value="${esc(c[k])}"></div>`).join('')}</div>
+<label for="cv_summary">Summary</label><textarea id="cv_summary" data-f="summary">${esc(c.summary)}</textarea>
+<h4>Experience</h4>${c.exp.map((e,i)=>`<div class="cvblk"><div class="grid" style="gap:8px"><div><label>Role</label><input data-l="exp" data-i="${i}" data-k="role" value="${esc(e.role)}"></div><div><label>Company</label><input data-l="exp" data-i="${i}" data-k="co" value="${esc(e.co)}"></div><div><label>Dates</label><input data-l="exp" data-i="${i}" data-k="dates" value="${esc(e.dates)}"></div><div><label>Location</label><input data-l="exp" data-i="${i}" data-k="loc" value="${esc(e.loc)}"></div></div><label>Bullets, one per line: start with a verb, add a number</label><textarea data-l="exp" data-i="${i}" data-k="bullets" style="min-height:120px">${esc(e.bullets)}</textarea><button type="button" data-del="exp" data-i="${i}">Remove role</button></div>`).join('')}<button type="button" data-add="exp">Add a role</button>
+<label for="cv_skills">Skills, one group per line (e.g. “Cloud: AWS, Terraform”)</label><textarea id="cv_skills" data-f="skills">${esc(c.skills)}</textarea>
+<h4>Projects</h4>${c.projects.map((pr,i)=>`<div class="cvblk"><label>Name</label><input data-l="projects" data-i="${i}" data-k="name" value="${esc(pr.name)}"><label>What you built</label><textarea data-l="projects" data-i="${i}" data-k="desc">${esc(pr.desc)}</textarea><button type="button" data-del="projects" data-i="${i}">Remove project</button></div>`).join('')}<button type="button" data-add="projects">Add a project</button>
+<h4>Education</h4>${c.edu.map((e,i)=>`<div class="cvblk grid" style="gap:8px"><div><label>Degree</label><input data-l="edu" data-i="${i}" data-k="degree" value="${esc(e.degree)}"></div><div><label>School</label><input data-l="edu" data-i="${i}" data-k="school" value="${esc(e.school)}"></div><div><label>Dates</label><input data-l="edu" data-i="${i}" data-k="dates" value="${esc(e.dates)}"></div><div style="align-self:end"><button type="button" data-del="edu" data-i="${i}">Remove</button></div></div>`).join('')}<button type="button" data-add="edu">Add education</button>
+<label for="cv_certs">Certifications, one per line</label><textarea id="cv_certs" data-f="certs">${esc(c.certs)}</textarea>
+<label for="cv_langs">Languages</label><input id="cv_langs" data-f="langs" value="${esc(c.langs)}">
+<div class="row" style="margin-top:14px"><button type="button" id="cvClear">Start from a blank CV</button></div>`}
+let cvT=null;
+$('cvEd').oninput=e=>{const t=e.target,c=S.cv;if(t.dataset.f)c[t.dataset.f]=t.value;else if(t.dataset.l)c[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;else return;if(c.sample){delete c.sample;$('cvSample').textContent=''}
+cvPreview(c);save();clearTimeout(cvT);cvT=setTimeout(()=>track('cv_edit',{}),4000)};
+$('cvEd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=S.cv;
+if(b.dataset.add){c[b.dataset.add].push(b.dataset.add==='exp'?{co:'',role:'',dates:'',loc:'',bullets:''}:b.dataset.add==='edu'?{school:'',degree:'',dates:''}:{name:'',desc:''});save();renderCVEditor()}
+if(b.dataset.del){const L=c[b.dataset.del],i=+b.dataset.i,[x]=L.splice(i,1);save();renderCVEditor();cvPreview(c);toast('Removed',()=>{L.splice(i,0,x);renderCVEditor()})}
+if(b.id==='cvClear'){const old=S.cv;S.cv={name:'',headline:'',email:'',phone:'',location:'',links:'',summary:'',exp:[{co:'',role:'',dates:'',loc:'',bullets:''}],skills:'',edu:[],certs:'',projects:[],langs:''};save();renderCVEditor();cvPreview(S.cv);toast('Blank CV ready',()=>{S.cv=old;renderCVEditor();cvPreview(S.cv)})}};
+function renderCV(){if(!$('cvEd'))return;if(!document.activeElement||!$('cvEd').contains(document.activeElement))renderCVEditor();if(!cvShown||cvShown===S.cv||!S.cvs.some(v=>v.cv===cvShown))cvPreview(S.cv);
+$('cvVers').innerHTML=S.cvs.length?`<div class="pills">${S.cvs.map(v=>`<span class="x"><button data-v="${v.id}">${esc(v.label)} · ${v.score}/100</button><button data-vd="${v.id}" aria-label="Delete version">×</button></span>`).join('')}</div>`:'<span class="mut">None yet. Tailor your CV to a job to create one.</span>';$('cvTailor').hidden=!AI}
+$('cvVers').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){const v=S.cvs.find(x=>x.id==b.dataset.v);cvPreview(v.cv,v.label);$('cvPrev').scrollIntoView({behavior:'smooth'})}if(b.dataset.vd){const i=S.cvs.findIndex(x=>x.id==b.dataset.vd),[x]=S.cvs.splice(i,1);save();renderCV();toast('Version deleted',()=>S.cvs.splice(i,0,x))}};
+$('cvCheck').onclick=()=>{const r=atsScore(S.cv,$('cvJD').value);$('cvRes').innerHTML=renderAts(r,'Your master CV');track('ats_check',{co:$('cvCo').value.trim()||'a job',score:r.score})};
+const nums=s=>new Set((String(s).match(/\d+(?:[.,]\d+)?%?/g)||[]));
+$('cvTailor').onclick=async()=>{const jd=$('cvJD').value.trim(),co=$('cvCo').value.trim()||'the company',role=$('cvRole').value.trim()||'this role';if(jd.length<80){$('cvSt').textContent='Paste the job description first.';return}
+const before=atsScore(S.cv,jd);$('cvTailor').disabled=true;$('cvSt').textContent='Claude is tailoring your CV…';
+try{const core={headline:S.cv.headline,summary:S.cv.summary,exp:S.cv.exp.map(e=>({role:e.role,co:e.co,dates:e.dates,bullets:lines(e.bullets)})),skills:lines(S.cv.skills),projects:S.cv.projects};
+const r=await AI.json(OB_PROMPTS.tailor({core,co,role,miss:before.miss,jd}),{modelTier:'complex'});
+if(!r||!Array.isArray(r.exp))throw 0;
+const t=structuredClone(S.cv);delete t.sample;t.headline=String(r.headline||t.headline);t.summary=String(r.summary||t.summary);
+t.exp=S.cv.exp.map((e,i)=>({...e,bullets:Array.isArray(r.exp[i]?.bullets)&&r.exp[i].bullets.length?r.exp[i].bullets.map(String).join('\n'):e.bullets}));
+if(Array.isArray(r.skills)&&r.skills.length)t.skills=r.skills.map(String).join('\n');
+if(Array.isArray(r.projects)&&r.projects.length===S.cv.projects.length)t.projects=S.cv.projects.map((p,i)=>({name:p.name,desc:String(r.projects[i]?.desc||p.desc)}));
+const orig=nums(cvText(S.cv)),added=[...nums(cvText(t))].filter(n=>!orig.has(n));const after=atsScore(t,jd);
+const v={id:Date.now(),label:`${co} · ${role}`,date:today(),cv:t,score:after.score,co,role};S.cvs.unshift(v);if(S.cvs.length>20)S.cvs.length=20;
+track('cv_tailor',{co,role,from:before.score,to:after.score});renderCV();cvPreview(t,v.label);
+$('cvRes').innerHTML=`<div class="card" style="margin-top:16px"><h3>Tailored for ${esc(role)} at ${esc(co)}</h3><p class="mut">ATS score ${before.score} → <b>${after.score}</b>. Saved under Tailored versions; check every line before you send it.</p>
+${added.length?`<div class="warn"><b>Check these numbers:</b> ${added.map(esc).join(', ')} did not appear in your master CV. Remove them unless they are true.</div>`:''}
+${Array.isArray(r.changes)&&r.changes.length?`<h4>What changed</h4><ul>${r.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${Array.isArray(r.gaps)&&r.gaps.length?`<h4>Gaps the CV can’t cover honestly</h4><ul>${r.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut">Prepare an honest answer for these in Prep for a job.</p>`:''}
+<div class="row" style="margin-top:12px"><button id="cvTD">Download Word</button><button id="cvTP">Download PDF</button></div></div>`+renderAts(after,'Tailored CV');
+$('cvTD').onclick=()=>cvDownload(t,'docx',v.label);$('cvTP').onclick=()=>cvDownload(t,'pdf',v.label);$('cvSt').textContent=''}
+catch(e){$('cvSt').textContent=e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude access was not allowed.':'Could not tailor the CV just now. Try again.'}finally{$('cvTailor').disabled=false}};
+function cvBlocks(c){const B=[{k:'name',t:c.name},{k:'ct',t:[c.headline,c.location,c.email,c.phone,c.links].filter(Boolean).join(' · ')}];
+if(c.summary)B.push({k:'sec',t:'Summary'},{k:'p',t:c.summary});if(c.exp.length){B.push({k:'sec',t:'Experience'});for(const e of c.exp){B.push({k:'role',t:`${e.role}, ${e.co}${e.loc?', '+e.loc:''}`,r:e.dates});for(const x of lines(e.bullets))B.push({k:'li',t:x})}}
+if(c.skills){B.push({k:'sec',t:'Skills'});for(const x of lines(c.skills))B.push({k:'p',t:x})}if(c.projects.length){B.push({k:'sec',t:'Projects'});for(const p of c.projects)B.push({k:'p',l:p.name+':',t:p.desc})}
+if(c.edu.length){B.push({k:'sec',t:'Education'});for(const e of c.edu)B.push({k:'role',t:`${e.degree}, ${e.school}`,r:e.dates})}if(c.certs){B.push({k:'sec',t:'Certifications'});for(const x of lines(c.certs))B.push({k:'p',t:x})}if(c.langs)B.push({k:'sec',t:'Languages'},{k:'p',t:c.langs});return B}
+async function buildCvDocx(B){const Z=await loadLib('JSZip'),z=new Z();const r=(t,o={})=>wRun(t,o);
+const P=b=>b.k==='name'?`<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${r(b.t,{b:1,size:40})}</w:p>`:b.k==='ct'?`<w:p><w:pPr><w:spacing w:after="200"/></w:pPr>${r(b.t,{size:19,color:'444444'})}</w:p>`:b.k==='sec'?`<w:p><w:pPr><w:spacing w:before="220" w:after="80"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="999999"/></w:pBdr></w:pPr>${r(b.t.toUpperCase(),{b:1,size:22})}</w:p>`:b.k==='role'?`<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs><w:spacing w:before="120" w:after="40"/></w:pPr>${r(b.t,{b:1})}${b.r?`<w:r><w:tab/></w:r>${r(b.r,{color:'444444'})}`:''}</w:p>`:b.k==='li'?`<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/><w:spacing w:after="40"/></w:pPr>${r('• '+b.t)}</w:p>`:`<w:p><w:pPr><w:spacing w:after="60"/></w:pPr>${b.l?r(b.l+' ',{b:1}):''}${r(b.t)}</w:p>`;
+z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.map(P).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+let fontB64=null;async function fonts(){if(fontB64)return fontB64;const g=async u=>{const b=new Uint8Array(await (await fetch(u)).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};fontB64=[await g('fonts/Roboto-Regular.ttf'),await g('fonts/Roboto-Bold.ttf')];return fontB64}
+async function buildCvPdf(B){LIB.jspdf='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';const J=(await loadLib('jspdf')).jsPDF,doc=new J({unit:'pt',format:'a4'});let font='helvetica';
+try{const [rg,bd]=await fonts();doc.addFileToVFS('R.ttf',rg);doc.addFont('R.ttf','Roboto','normal');doc.addFileToVFS('B.ttf',bd);doc.addFont('B.ttf','Roboto','bold');font='Roboto'}catch(e){}
+const W=595.28,H=841.89,M=50,MW=W-2*M;let y=M;
+const put=(t,{size=10.5,bold=false,ind=0,col=[20,20,20],after=3,right=''}={})=>{doc.setFont(font,bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);const ls=doc.splitTextToSize(String(t),MW-ind-(right?90:0));for(let i=0;i<ls.length;i++){if(y+size*1.35>H-M){doc.addPage();y=M}doc.text(ls[i],M+ind,y+size);if(i===0&&right){doc.setFont(font,'normal');doc.setTextColor(70,70,70);doc.text(String(right),W-M,y+size,{align:'right'});doc.setFont(font,bold?'bold':'normal');doc.setTextColor(...col)}y+=size*1.35}y+=after};
+for(const b of B){if(b.k==='name')put(b.t,{size:20,bold:true,after:2});else if(b.k==='ct')put(b.t,{size:9.5,col:[70,70,70],after:8});else if(b.k==='sec'){y+=6;put(b.t.toUpperCase(),{size:11,bold:true,after:0});doc.setDrawColor(150);doc.line(M,y,W-M,y);y+=6}
+else if(b.k==='role')put(b.t,{bold:true,after:2,right:b.r});else if(b.k==='li'){put('•',{after:-10.5*1.35-3});put(b.t,{ind:12,after:2})}else put((b.l?b.l+' ':'')+b.t,{after:3})}
+return doc.output('blob')}
+async function cvDownload(c,kind,label){const st=$('cvSt');st.textContent=kind==='pdf'?'Building the PDF…':'Building the Word file…';
+try{const B=cvBlocks(c),blob=kind==='docx'?await buildCvDocx(B):await buildCvPdf(B);st.textContent='';await saveAs(`${slug(c.name||'CV')}_CV${label?'_'+slug(label):''}.${kind}`,blob)}catch(e){st.textContent='Could not create the file. '+((e&&e.message)||'')}}
+$('cvDocx').onclick=()=>cvDownload(cvShown||S.cv,'docx',cvShown&&cvShown!==S.cv?$('cvPrevL').textContent:'');
+$('cvPdf').onclick=()=>cvDownload(cvShown||S.cv,'pdf',cvShown&&cvShown!==S.cv?$('cvPrevL').textContent:'');
+
+/* companies to watch */
+function renderWatch(){$('wList').innerHTML=S.watch.map((w,i)=>`<span class="pills"><button class="x" data-w="${i}" aria-label="Remove ${esc(w.co)}"><b>${esc(w.co)}</b>${w.url?'<span class="mut">site</span>':''} ×</button></span>`).join('')||'<span class="mut">No companies yet.</span>'}
+$('wForm').onsubmit=e=>{e.preventDefault();const co=$('wCo').value.trim(),url=$('wUrl').value.trim();if(!co)return;if(S.watch.some(w=>norm(w.co)===norm(co))){toast('Already on your list');return}
+S.watch.push({co,url:/^https:\/\//.test(url)?url:''});$('wCo').value=$('wUrl').value='';track('watch_add',{co});renderWatch()};
+$('wList').onclick=e=>{const b=e.target.closest('button[data-w]');if(!b)return;const i=+b.dataset.w;const [x]=S.watch.splice(i,1);track('watch_remove',{co:x.co});renderWatch();toast('Removed',()=>S.watch.splice(i,0,x))};
+
+/* activity */
+const DAYMS=864e5,isoDay=d=>d.toISOString().slice(0,10);
+function describe(e){const d=e.d||{};switch(e.type){
+case 'practice':return `Practised “${d.q}” · ${fmt(d.secs||0)}${d.words?` · ${d.words} words`:''}${d.rating?` · rated ${d.rating}/5`:''}`;
+case 'rated':return `Rated an answer ${d.rating}/5: “${d.q}”`;
+case 'star':return `Turned a spoken answer into a STAR story: ${d.title}`;
+case 'story_add':return `Added a story: ${d.title}`;case 'story_edit':return `Edited a story: ${d.title}`;case 'story_delete':return `Deleted a story: ${d.title}`;
+case 'prep':return `Prepared for ${d.role} at ${d.co} (${d.n} questions, ${d.gaps} gaps)`;
+case 'app_add':return `Applied: ${d.role} at ${d.co}${d.via?` (found in ${d.via})`:''}`;case 'app_stage':return `${d.co}: ${d.from} → ${d.to}`;case 'app_nudge':return `Nudged ${d.co}`;case 'app_delete':return `Removed application: ${d.co}`;
+case 'queue_apply':return `Marked to apply: ${d.role} at ${d.co}`;case 'queue_skip':return `Skipped: ${d.role} at ${d.co}`;case 'queue_move':return `Moved ${d.n} role(s) to Applications`;
+case 'watch_add':return `Watching ${d.co}`;case 'watch_remove':return `Stopped watching ${d.co}`;
+case 'download':return `Downloaded ${d.file}`;case 'evals':return `Ran quality checks: ${d.pass}/${d.n} pass`;case 'inbox_check':return `Checked job emails: ${d.n} need a reply`;case 'draft':return `Drafted a reply to ${d.co}`;case 'draft_saved':return `Saved a Gmail draft for ${d.co} (not sent)`;case 'cv_edit':return 'Edited your master CV';case 'ats_check':return `Checked CV against ${d.co}: ATS ${d.score}/100`;case 'cv_tailor':return `Tailored CV for ${d.role} at ${d.co}: ${d.from} → ${d.to}`;case 'import':return `Imported ${d.n} from ${d.file}`;case 'copy':return `Copied ${d.what}`;
+default:return e.type}}
+function weekCount(types){const from=Date.now()-7*DAYMS;return S.log.filter(e=>types.includes(e.type)&&new Date(e.t)>=from).length}
+function streak(){let n=0;for(let d=new Date();;d=new Date(d-DAYMS)){const k=isoDay(d),v=S.daily[k];if(v&&Object.keys(v).length){n++}else if(n||k!==isoDay(new Date()))break;if(n>365)break}return n}
+function renderActivity(){if(!$('acK'))return;const r=S.ratings.slice(-20),avg=r.length?(r.reduce((a,b)=>a+b.n,0)/r.length).toFixed(1):'–';
+const K=[[streak(),'day streak'],[weekCount(['practice']),'answers practised this week'],[weekCount(['app_add','queue_move']),'applications this week'],[weekCount(['story_add','star']),'stories written this week'],[weekCount(['prep']),'jobs prepared this week'],[avg,'average self-rating']];
+$('acK').innerHTML=K.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+const days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*DAYMS),k=isoDay(d),v=S.daily[k]||{};return{k,n:Object.values(v).reduce((a,b)=>a+b,0),lab:d.toLocaleDateString(undefined,{weekday:'narrow'})}});const mx=Math.max(1,...days.map(d=>d.n));
+$('acD').innerHTML=days.map((d,i)=>`<div class="${i===13?'today':''}" title="${d.k}: ${d.n} actions"><i style="height:${Math.round(d.n/mx*100)}%"></i><span>${d.lab}</span></div>`).join('');
+const by={};for(const e of S.log.slice(0,200)){const k=e.t.slice(0,10);(by[k]||(by[k]=[])).push(e)}
+$('acL').innerHTML=Object.entries(by).map(([k,es])=>`<div class="day"><h3>${new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</h3>${es.map(e=>`<div class="ev"><time>${new Date(e.t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</time><span>${esc(describe(e))}</span></div>`).join('')}</div>`).join('')||'<p class="mut">Nothing yet. Everything you do from now on appears here.</p>'}
+$('acCopy').onclick=()=>{const from=Date.now()-7*DAYMS,ev=S.log.filter(e=>new Date(e.t)>=from);
+const t=`My job search this week\n- Answers practised: ${weekCount(['practice'])}\n- Applications: ${weekCount(['app_add','queue_move'])}\n- Stories written: ${weekCount(['story_add','star'])}\n- Jobs prepared for: ${weekCount(['prep'])}\n- Nudges sent: ${weekCount(['app_nudge'])}\n- Day streak: ${streak()}\n\n`+ev.slice(0,40).map(e=>`${e.t.slice(0,10)} ${describe(e)}`).join('\n');copy(t,'Weekly summary copied')};
+$('acCsv').onclick=()=>saveAs('offerbound-activity.csv',toCSV(['time','type','what'],S.log.map(e=>({time:e.t,type:e.type,what:describe(e)}))),'text/csv');
+
+/* files: Word (.docx) and PDF, in the language the person picks */
+const LANGS=['English','Türkçe','Deutsch','Français','Español','Português','Italiano','Nederlands','Polski','日本語','中文'];
+const LIB={JSZip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',html2pdf:'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'};
+const libs={};function loadLib(g){return libs[g]||(libs[g]=new Promise((ok,no)=>{if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=LIB[g];s.onload=()=>window[g]?ok(window[g]):no(new Error('library missing'));s.onerror=()=>{delete libs[g];no(new Error('could not load '+g))};document.head.appendChild(s)}))}
+async function saveAs(filename,data,mime){if(DL){try{await DL.save({filename,data});track('download',{file:filename});return true}catch(e){if(!e||e.code!=='declined')toast(e&&e.code==='rejected_extension'?'That file type can’t be saved here':'Saving isn’t available here');return false}}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime||'text/plain'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();track('download',{file:filename});return true}catch(e){return false}}
+const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wRun(t,{b,size=22,color}={}){return `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>${b?'<w:b/>':''}${color?`<w:color w:val="${color}"/>`:''}<w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`}
+function wPara(b){const sp=b.k==='h1'?240:b.k==='h2'?160:b.k==='h3'?80:120,before=b.k==='h3'?240:b.k==='h2'?280:0;
+const runs=b.k==='h1'?wRun(b.t,{b:1,size:36}):b.k==='h2'?wRun(b.t,{b:1,size:28}):b.k==='h3'?wRun(b.t,{b:1,size:24}):b.k==='m'?wRun(b.t,{size:18,color:'5A6B7D'}):(b.l?wRun(b.l+' ',{b:1,color:b.gap?'C2410C':undefined}):'')+wRun(b.t);
+return `<w:p><w:pPr><w:spacing w:before="${before}" w:after="${sp}"/></w:pPr>${runs}</w:p>`}
+async function buildDocx(blocks){const Z=await loadLib('JSZip');const z=new Z();
+z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${blocks.map(wPara).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+async function buildPdf(blocks){const H=await loadLib('html2pdf');
+const body=blocks.map(b=>b.k==='h1'?`<h1 style="font:600 26px/1.15 Outfit,Arial,sans-serif;margin:0 0 6px">${esc(b.t)}</h1>`:b.k==='h2'?`<h2 style="font:600 19px/1.2 Outfit,Arial,sans-serif;margin:22px 0 8px">${esc(b.t)}</h2>`:b.k==='h3'?`<h3 style="font:600 16px/1.25 Outfit,Arial,sans-serif;margin:18px 0 4px;page-break-after:avoid">${esc(b.t)}</h3>`:b.k==='m'?`<p style="margin:0 0 6px;color:#5a6b7d;font-size:12px">${esc(b.t)}</p>`:`<p style="margin:0 0 6px">${b.l?`<b style="${b.gap?'color:#c2410c':''}">${esc(b.l)}</b> `:''}${esc(b.t)}</p>`).join('');
+const html=`<div style="width:680px;background:#fff;color:#142033;font:14px/1.5 Inter,Arial,sans-serif">${body}</div>`;const y=window.scrollY;
+try{window.scrollTo(0,0);return await H().set({margin:[14,14,14,14],jsPDF:{unit:'mm',format:'a4'},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},pagebreak:{mode:['css','legacy']}}).from(html,'string').outputPdf('blob')}finally{window.scrollTo(0,y)}}
+async function translateBlocks(blocks,lang){const strs=[];const map=[];blocks.forEach((b,i)=>{map.push([i,'t',strs.length]);strs.push(b.t);if(b.l){map.push([i,'l',strs.length]);strs.push(b.l)}});
+const out=await AI.json(`Translate each string in this JSON array into ${lang}. Keep company names, product names and technical terms (AWS, CI/CD, STAR, SLO, Python, Kubernetes) as they are. Keep the meaning exactly and add nothing. Keep any leading bullet. Return only a JSON array of strings with exactly ${strs.length} items, in the same order.\n${JSON.stringify(strs)}`,{modelTier:'default'});
+if(!Array.isArray(out)||out.length!==strs.length)throw new Error('The translation came back incomplete. Try again.');const res=blocks.map(b=>({...b}));for(const [i,k,j] of map)res[i][k]=String(out[j]);return res}
+const slug=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\u0131/g,'i').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'job';
+async function exportPrep(p,kind){const lang=$('xLang').value,st=$('xSt');for(const b of ['xDocx','xPdf'])$(b).disabled=true;
+try{let blocks=prepBlocks(p);if(lang!=='English'){if(!AI)throw new Error('Translation needs Claude. Open this page inside Claude, or choose English.');st.textContent='Translating…';blocks=await translateBlocks(blocks,lang)}
+st.textContent=kind==='pdf'?'Building the PDF…':'Building the Word file…';const blob=kind==='docx'?await buildDocx(blocks):await buildPdf(blocks);
+st.textContent='';await saveAs(`Interview-prep_${slug(p.co)}_${slug(p.role)}${lang==='English'?'':'_'+slug(lang)}.${kind}`,blob)}
+catch(e){st.textContent=(e&&e.code==='rate_limited')?'Too many requests just now. Try again in a minute.':'Could not create the file. '+((e&&e.message)||'')}finally{for(const b of ['xDocx','xPdf'])$(b).disabled=false}}
+
+/* find applications in Gmail (the viewer's own connector), then confirm before anything is added */
+let MCP=null;
+const GQ='newer_than:60d -in:sent -in:chats ("your application" OR "application was sent" OR "thank you for applying" OR "thanks for applying" OR "application received" OR "we received your application" OR "unfortunately" OR "next steps" OR "interview")';
+async function gmailScan(){const st=$('gSt');if(!MCP||!AI){st.textContent='This works when the page is open inside Claude with Gmail connected.';return}
+$('gScan').disabled=true;st.textContent='Searching your Gmail…';
+try{const r=await MCP.callTool('Gmail','search_threads',{query:GQ,pageSize:50,view:'THREAD_VIEW_SUMMARY'});const th=(r.payload&&r.payload.threads)||[];
+const mails=th.map(t=>{const m=(t.messages||[])[0]||{};return{id:t.id,subject:String(m.subject||''),from:String(m.sender||''),date:String(m.date||''),snippet:String(m.snippet||'').slice(0,300)}}).filter(m=>m.subject);
+if(!mails.length){st.textContent='No application emails found in the last 60 days.';return}
+st.textContent=`Reading ${mails.length} emails with Claude…`;
+const out=await AI.json(`These are email summaries from a job seeker's inbox. For each one that is about one of THEIR OWN job applications, return an object. Ignore newsletters, job alerts, recommendations, marketing and anything else.
+Return JSON only: an array of {"id":"<email id>","company":"","role":"","status":"applied|screen|interview|rejected|offer","date":"YYYY-MM-DD","channel":"LinkedIn|Company site|Job board|Recruiter|Other"}.
+Use only what the email says; leave role "" if it is not stated. A rejection is status "rejected". Use the email date for date. Use channel "LinkedIn" only when the sender is LinkedIn.
+Emails:
+${JSON.stringify(mails)}`,{modelTier:'default'});
+const MAP={applied:'Applied',screen:'Screen',interview:'Interview',rejected:'Rejected',offer:'Offer'};
+const found=(Array.isArray(out)?out:[]).filter(x=>x&&x.company&&MAP[x.status]).map(x=>{const co=String(x.company).trim(),role=String(x.role||'').trim(),stage=MAP[x.status];
+const ex=S.apps.find(a=>norm(a.co)===norm(co)&&(!role||!a.role||norm(a.role).includes(norm(role))||norm(role).includes(norm(a.role))));
+const upd=ex&&STAGES.indexOf(stage)>STAGES.indexOf(ex.stage)||(ex&&stage==='Rejected'&&ex.stage!=='Rejected');return{co,role,stage,date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:new Date().toISOString().slice(0,10),src:String(x.channel||'Other'),ex,upd}}).filter(f=>!f.ex||f.upd);
+const seen=new Set();const list=found.filter(f=>{const k=norm(f.co)+'|'+norm(f.role)+'|'+f.stage;if(seen.has(k))return false;seen.add(k);return true});
+st.textContent='';if(!list.length){toast('Your tracker is already up to date');return}
+const f=$('dForm');f.innerHTML=`<h2>Found in your Gmail</h2><p class="mut">Tick what to add. Nothing changes until you confirm.</p><div style="max-height:52vh;overflow:auto">${list.map((x,i)=>`<label class="chk" style="align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0"><input type="checkbox" data-g="${i}" checked><span>${x.ex?`<b>Update</b> ${esc(x.co)}: ${esc(x.ex.stage)} → ${esc(x.stage)}`:`<b>New</b> ${esc(x.role||'Role not stated')} at ${esc(x.co)} · ${esc(x.stage)}`}<br><span class="mut">${esc(x.date)} · ${esc(x.src)}</span></span></label>`).join('')}</div>
+<div class="row" style="margin-top:14px"><button class="pri" value="ok">Add to my tracker</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+f.onsubmit=ev=>{if(ev.submitter?.value!=='ok')return;let n=0,u=0;f.querySelectorAll('input[data-g]:checked').forEach(c=>{const x=list[+c.dataset.g];
+if(x.ex){setStage(x.ex,x.stage);u++}else{const i=STAGES.indexOf(x.stage);S.apps.unshift({id:nid(S.apps),co:x.co,role:x.role,date:x.date,src:x.src,want:false,stage:x.stage,best:i>=0&&i<=4?i:0,out:['Rejected','Offer'].includes(x.stage)?x.date:'',nudged:false,from:'gmail'});track('app_add',{co:x.co,role:x.role||'role not stated',via:'Gmail'});n++}});renderAll();toast(`${n} added, ${u} updated from Gmail`)};$('dlg').showModal()}
+catch(e){const c=e&&e.code;st.textContent=c==='server_not_connected'?'Connect Gmail in claude.ai Settings → Connectors, then try again.':c==='needs_reauth'?'Reconnect Gmail in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Gmail access wasn’t allowed for this page. Click again to allow it.':c==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not read your Gmail just now. Try again.'}
+finally{$('gScan').disabled=false}}
+$('gScan').onclick=gmailScan;
+
+/* Excel export */
+LIB.XLSX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+$('aXlsx').onclick=async()=>{try{const X=await loadLib('XLSX');const wb=X.utils.book_new();
+const apps=S.apps.map(a=>({Group:TG[grp(a)].n,Date:a.date,Company:a.co,Role:a.role,Channel:a.src,Stage:a.stage,'Furthest stage':STAGES[a.best||0],'Outcome date':a.out||'',Want:a.want?'Yes':'No',Nudged:a.nudged?'Yes':'No',Link:a.link||'',Notes:a.notes||''}));
+const ws=X.utils.json_to_sheet(apps.length?apps:[{Group:'',Date:'',Company:''}]);ws['!cols']=[24,12,24,32,16,12,16,13,8,9,40,60].map(w=>({wch:w}));ws['!autofilter']={ref:ws['!ref']};X.utils.book_append_sheet(wb,ws,'Applications');
+const lg=X.utils.json_to_sheet(S.log.map(e=>({Time:e.t.replace('T',' ').slice(0,16),Type:e.type,What:describe(e)})));lg['!cols']=[{wch:17},{wch:14},{wch:90}];X.utils.book_append_sheet(wb,lg,'Activity');
+const out=X.write(wb,{bookType:'xlsx',type:'array'});await saveAs('Job_Applications_Tracker.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){toast('Could not build the Excel file')}};
+
+/* interviews & replies: Gmail + Google Calendar, drafts only, never sends */
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Dublin'}catch(e){return 'Europe/Dublin'}})();
+const tfmt=(iso,o)=>{try{return new Date(iso).toLocaleString('en-GB',{timeZone:TZ,...o})}catch(e){return iso}};
+const localISO=d=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});return `${p.year}-${p.month}-${p.day}T${p.hour==='24'?'00':p.hour}:${p.minute}:${p.second}`};
+let IB={mails:[],free:[],events:[]},myEmail='';
+async function calFree(){const days=+$('ibDays').value,now=new Date(),end=new Date(now.getTime()+days*864e5);
+const r=await MCP.callTool('Google Calendar','suggest_time',{attendeeEmails:[myEmail||'primary'],startTime:localISO(now),endTime:localISO(end),timeZone:TZ,durationMinutes:+$('ibDur').value,preferences:{startHour:$('ibFrom').value,endHour:$('ibTo').value,excludeWeekends:$('ibWk').checked,pageSize:12}});
+IB.free=((r.payload&&r.payload.timeSlots)||[]).map(s=>({s:s.startTime||s.start?.dateTime,e:s.endTime||s.end?.dateTime})).filter(x=>x.s&&new Date(x.s)>now);
+$('ibFree').innerHTML=IB.free.length?`<ul class="free">${IB.free.map(f=>`<li><b>${esc(tfmt(f.s,{weekday:'short',day:'numeric',month:'short'}))}</b> ${esc(tfmt(f.s,{hour:'2-digit',minute:'2-digit'}))}–${esc(tfmt(f.e,{hour:'2-digit',minute:'2-digit'}))}</li>`).join('')}</ul>`:'No free times in this range.'}
+async function calEvents(){const now=new Date(),end=new Date(now.getTime()+21*864e5);
+const r=await MCP.callTool('Google Calendar','list_events',{startTime:localISO(now),endTime:localISO(end),timeZone:TZ,orderBy:'startTime',pageSize:50});const ev=(r.payload&&r.payload.events)||[];
+if(!myEmail){const me=ev.flatMap(e=>e.attendees||[]).find(a=>a.self);if(me)myEmail=me.email}
+IB.events=ev.filter(e=>/interview|screen|recruit|hiring|onsite|technical|call with|meeting with|talent|assessment/i.test(`${e.summary} ${e.description||''}`.slice(0,600))&&e.start?.dateTime);
+$('ibCal').innerHTML=IB.events.length?IB.events.map((e,i)=>`<div class="ev2"><b>${esc(tfmt(e.start.dateTime,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</b><span>${esc(e.summary||'Event')}</span><span class="mut">${esc((e.organizer&&(e.organizer.displayName||e.organizer.email))||'')}${e.location?' · '+esc(e.location):''}</span><button data-pe="${i}">Prepare for this</button></div>`).join(''):'<p class="mut">No interview-like events in the next three weeks.</p>'}
+$('ibCal').onclick=e=>{const b=e.target.closest('[data-pe]');if(!b)return;const ev=IB.events[+b.dataset.pe];const m=String(ev.summary).match(/(?:with|at)\s+([A-Z][\w&.\- ]{1,40})/);$('jCo').value=m?m[1].trim():'';$('jRole').value=(String(ev.summary).match(/for\s+(.+?)\s+(?:with|at)\s/i)||[])[1]||'';location.hash='prep'};
+$('ibScan').onclick=async()=>{const st=$('ibSt');if(!MCP||!AI){st.textContent='This works inside Claude with Gmail and Google Calendar connected.';return}$('ibScan').disabled=true;
+try{st.textContent='Reading your calendar…';try{await calEvents();await calFree()}catch(e){$('ibFree').textContent=e&&e.code==='server_not_connected'?'Connect Google Calendar in claude.ai Settings → Connectors.':'Calendar not available just now.'}
+st.textContent='Searching your job emails…';
+const r=await MCP.callTool('Gmail','search_threads',{query:'newer_than:14d -in:sent -category:promotions -category:social ("interview" OR "availability" OR "schedule" OR "next steps" OR "your application" OR "time slot" OR "call" OR "recruiter" OR "assessment")',pageSize:30,view:'THREAD_VIEW_SUMMARY'});
+const th=(r.payload&&r.payload.threads)||[];const mails=th.map(t=>{const m=(t.messages||[])[0]||{};return{id:t.id,msg:m.id,subject:String(m.subject||''),from:String(m.sender||''),date:String(m.date||''),snippet:String(m.snippet||'').slice(0,400)}}).filter(m=>m.subject);
+if(!mails.length){st.textContent='No job emails in the last 14 days.';$('ibList').innerHTML='';return}
+st.textContent=`Sorting ${mails.length} emails with Claude…`;
+const out=await AI.json(OB_PROMPTS.triage(mails),{modelTier:'default'});
+IB.mails=(Array.isArray(out)?out:[]).map(x=>({...x,m:mails.find(m=>m.id===x.id)})).filter(x=>x.m);st.textContent='';track('inbox_check',{n:IB.mails.length});renderInbox()}
+catch(e){const c=e&&e.code;st.textContent=c==='server_not_connected'?'Connect Gmail in claude.ai Settings → Connectors.':c==='needs_reauth'?'Reconnect Gmail in claude.ai Settings → Connectors.':c==='not_in_manifest'||c==='approval_required'?'Access wasn’t allowed for this page. Click again to allow it.':c==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not check your emails just now. Try again.'}finally{$('ibScan').disabled=false}};
+const KINDS={schedule:'Asks for your availability',reschedule:'Reschedule',question:'Question for you',assessment:'Assessment',other:'Needs a reply'};
+function renderInbox(){$('ibList').innerHTML=IB.mails.length?IB.mails.map((x,i)=>`<div class="mail card"><span class="tag">${esc(KINDS[x.kind]||KINDS.other)}</span><h4>${esc(x.company||x.m.from)}</h4><p class="mut">${esc(x.m.subject)}</p><p>${esc(x.summary||'')}</p>${x.proposed?`<p><b>They proposed:</b> ${esc(x.proposed)}</p>`:''}<div class="row"><button class="hot" data-dr="${i}">Draft a reply</button></div><div id="dr${i}"></div></div>`).join(''):'<p class="mut">Nothing needs a reply right now.</p>'}
+$('ibList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.dr!==undefined){const i=+b.dataset.dr,x=IB.mails[i],box=$('dr'+i);b.disabled=true;box.innerHTML='<p class="mut">Reading the email and writing a draft…</p>';
+try{const t=await MCP.callTool('Gmail','get_thread',{threadId:x.id,messageFormat:'PLAIN_TEXT'});const msgs=(t.payload&&t.payload.messages)||[];const last=[...msgs].reverse().find(m=>!(myEmail&&String(m.sender||'').toLowerCase().includes(myEmail.toLowerCase())))||msgs[msgs.length-1]||{};
+const body=String(last.plaintextBody||last.snippet||'').slice(0,6000);if(!IB.free.length){try{await calFree()}catch(_){}}
+const slots=IB.free.map(f=>`${tfmt(f.s,{weekday:'long',day:'numeric',month:'long'})} ${tfmt(f.s,{hour:'2-digit',minute:'2-digit'})}–${tfmt(f.e,{hour:'2-digit',minute:'2-digit'})}`);
+const name=(S.cv&&!S.cv.sample&&S.cv.name)||'';
+const d=await AI.json(OB_PROMPTS.draft({tz:TZ,slots,name,sender:last.sender||x.m.from,subject:x.m.subject,body}),{modelTier:'default'});
+x.draft=String(d&&d.reply||'');x.to=String(last.sender||'').match(/[\w.+-]+@[\w.-]+\.\w+/)?.[0]||'';x.reply=last.id||x.m.msg;
+box.innerHTML=`<label for="dt${i}">Draft (edit freely)</label><textarea id="dt${i}" style="min-height:180px">${esc(x.draft)}</textarea>${d&&d.notes?`<p class="mut">${esc(d.notes)}</p>`:''}<div class="row"><button data-cp="${i}">Copy</button><button class="pri" data-gd="${i}">Save as Gmail draft</button><span class="mut">Not sent. You send it from Gmail.</span></div>`;track('draft',{co:x.company||x.m.from})}
+catch(err){box.innerHTML=`<p class="mut">${err&&err.code==='rate_limited'?'Too many requests just now. Try again in a minute.':'Could not draft this reply just now.'}</p>`}finally{b.disabled=false}}
+if(b.dataset.cp!==undefined){copy($('dt'+b.dataset.cp).value,'Reply copied')}
+if(b.dataset.gd!==undefined){const i=+b.dataset.gd,x=IB.mails[i];b.disabled=true;
+try{const r=await MCP.callTool('Gmail','create_draft',{replyToMessageId:x.reply,to:x.to?[x.to]:undefined,subject:x.m.subject.startsWith('Re:')?x.m.subject:'Re: '+x.m.subject,body:$('dt'+i).value});const u=r.payload&&r.payload.viewUrl;
+b.textContent='Saved as draft';track('draft_saved',{co:x.company||x.m.from});toast('Saved to your Gmail drafts. It has not been sent.');if(u&&/^https:\/\//.test(u)){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Open in Gmail';b.after(a)}}
+catch(err){b.disabled=false;toast(err&&err.code==='approval_required'?'Gmail drafts need your approval: click again to allow it.':'Could not save the draft. Copy it instead.')}}};
+$('ibTz').textContent='Times in '+TZ;
+
+/* interface language: English is the source; packs in i18n/<code>.json map English text to the language.
+   Without a pack, Claude translates the interface once and the result is kept in this browser. */
+const UI_LANGS=[['en','English'],['tr','Türkçe'],['es','Español'],['de','Deutsch'],['fr','Français'],['pt','Português'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['ar','العربية'],['zh','中文'],['ja','日本語']];
+const I18N={lang:'en',dict:null,pats:[]},ORIG=new WeakMap(),SKIP='script,style,textarea,pre,code,[data-noi18n],[contenteditable]';
+const ikey=t=>t.replace(/\s+/g,' ').trim();
+function trText(s){const k=ikey(s);if(!k||!I18N.dict)return null;if(I18N.dict[k])return I18N.dict[k];for(const [re,names,out] of I18N.pats){const m=k.match(re);if(m)return names.reduce((o,n,i)=>o.split('{'+n+'}').join(m[i+1]),out)}return null}
+function trNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const o=ORIG.has(n)?ORIG.get(n):n.nodeValue;
+if(I18N.lang==='en'){if(ORIG.has(n)){n.nodeValue=o;ORIG.delete(n)}return}
+const t=trText(o);if(t==null)return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',ikey(o));ORIG.set(n,o);const lead=o.match(/^\s*/)[0],tail=o.match(/\s*$/)[0];n.nodeValue=lead+t+tail}
+function trAttrs(el){for(const a of['placeholder','aria-label','title']){if(!el.hasAttribute||!el.hasAttribute(a))continue;const k='i18n'+a.replace('-','');if(!(k in el.dataset))el.dataset[k]=el.getAttribute(a);const o=el.dataset[k];const t=I18N.lang==='en'?null:trText(o);el.setAttribute(a,t==null?o:t)}}
+function i18nApply(root){if(root.nodeType===3)return trNode(root);if(root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(trNode);trAttrs(root);root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(trAttrs)}
+new MutationObserver(ms=>{if(I18N.lang==='en')return;for(const m of ms)for(const n of m.addedNodes)i18nApply(n)}).observe(document.body,{childList:true,subtree:true});
+async function i18nPack(code){const key='ob-i18n-'+code;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.v===2)return c}catch(e){}
+try{const r=await fetch('i18n/'+code+'.json');if(r.ok)return await r.json()}catch(e){}
+if(!AI)return null;const base=await (await fetch('i18n/tr.json')).json();const src=Object.keys(base.strings),pats=Object.keys(base.patterns||{}),name=UI_LANGS.find(l=>l[0]===code)[1];
+const all=src.concat(pats),out=[];for(let i=0;i<all.length;i+=80){$('sync').textContent=`Translating the interface into ${name}… ${Math.round(i/all.length*100)}%`;
+const part=all.slice(i,i+80);const r=await AI.json(`Translate these interface strings of a job-search and interview-practice web app from English into ${name}. Keep the meaning, keep it short and natural, use the informal "you" where the language has one. Keep every {placeholder}, symbol, quote mark and arrow exactly. Keep product names (Offerbound, Claude, Gmail, LinkedIn, CV, ATS, STAR, AWS) as they are.
+Return JSON only: an array of ${part.length} strings in the same order.
+${JSON.stringify(part)}`,{modelTier:'default'});if(!Array.isArray(r)||r.length!==part.length)throw new Error('bad translation');out.push(...r.map(String))}
+const p={v:2,lang:code,name,strings:{},patterns:{}};src.forEach((s,i)=>p.strings[s]=out[i]);pats.forEach((s,i)=>p.patterns[s]=out[src.length+i]);try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}return p}
+async function setLang(code,quiet){const sel=$('uiLang');if(code==='en'){I18N.lang='en';I18N.dict=null;I18N.pats=[]}
+else{let p=null;try{p=await i18nPack(code)}catch(e){p=null}
+if(!p){if(sel)sel.value=I18N.lang;if(!quiet)toast(AI?'Could not translate the interface just now. Try again.':'This language needs Claude to translate the interface. Open the page inside Claude, or pick English or Türkçe.');setSync(AI?'Saved to your Claude account':'Saved in this browser');return}
+I18N.lang=code;I18N.dict=p.strings;I18N.pats=Object.entries(p.patterns||{}).map(([k,v])=>{const names=[];const re=new RegExp('^'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\\\{(\w+)\\\}/g,(_,n)=>(names.push(n),'(.+?)'))+'$');return[re,names,v]})}
+document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';try{localStorage.setItem('ob-lang',code)}catch(e){}if(sel)sel.value=code;
+i18nApply(document.body);if(!quiet)track('ui_lang',{lang:code})}
+$('uiLang').innerHTML=UI_LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+$('uiLang').onchange=e=>setLang(e.target.value);
+const savedLang=(()=>{try{return localStorage.getItem('ob-lang')||''}catch(e){return ''}})()||((navigator.language||'').startsWith('tr')?'tr':'en');if(savedLang!=='en')setLang(savedLang,true);
+
+/* evals: golden set through the real prompts, graded by evals/graders.js */
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s)});
+let EV=null;
+function renderEvals(rs,total){const by={};for(const r of rs)(by[r.feature]=by[r.feature]||[]).push(r);const pc=rs.filter(r=>r.pass).length;
+$('evOut').innerHTML=`<div class="kpis"><div class="kpi"><b>${pc}/${rs.length}</b><span>cases pass${total>rs.length?` (${rs.length} of ${total} run)`:''}</span></div>${Object.entries(by).map(([f,x])=>`<div class="kpi"><b>${x.filter(r=>r.pass).length}/${x.length}</b><span>${esc(f)}</span></div>`).join('')}</div>`+
+rs.map(r=>`<details class="card ev3"${r.pass?'':' open'}><summary><span class="tag ${r.pass?'ok':'bad'}">${r.pass?'Pass':'Fail'}</span> <b>${esc(r.id)}</b> <span class="mut">${r.checks.filter(c=>c.pass).length}/${r.checks.length} checks</span></summary><ul>${r.checks.map(c=>`<li class="${c.pass?'':'bad'}">${c.pass?'✓':'✗'} ${esc(c.name)}${c.detail&&!c.pass?` <span class="mut">(${esc(c.detail)})</span>`:''}</li>`).join('')}</ul><details><summary class="mut">Claude’s answer</summary><pre>${esc(JSON.stringify(EV.outputs[r.id],null,2))}</pre></details></details>`).join('')}
+$('evRun').onclick=async()=>{const st=$('evSt');if(!AI){st.textContent='Evals call Claude, so they run when this page is open inside Claude. Locally: ANTHROPIC_API_KEY=… node evals/run.js';return}
+$('evRun').disabled=true;$('evSave').hidden=true;
+try{if(!window.OB_GRADERS)await loadScript('evals/graders.js');const golden=await (await fetch('evals/golden.json')).json();const G=window.OB_GRADERS,cases=golden.cases;
+EV={model:'claude (in app, '+Object.values(G.TIER).filter((v,i,a)=>a.indexOf(v)===i).join('/')+' tier)',date:new Date().toISOString(),outputs:{}};const rs=[];
+for(const [i,c] of cases.entries()){st.textContent=`Running ${i+1} of ${cases.length}: ${c.id}…`;
+let out;try{out=await AI.json(G.promptFor(OB_PROMPTS,c),{modelTier:G.TIER[c.feature]})}catch(e){out={error:String(e&&e.code||e)}}
+EV.outputs[c.id]=out;rs.push(G.grade(c,out));renderEvals(rs,cases.length)}
+st.textContent=`Done: ${rs.filter(r=>r.pass).length} of ${rs.length} cases pass.`;track('evals',{pass:rs.filter(r=>r.pass).length,n:rs.length});$('evSave').hidden=false}
+catch(e){st.textContent='Could not run the evals: '+(e&&e.message||e)}finally{$('evRun').disabled=false}};
+$('evSave').onclick=async()=>{const t=JSON.stringify(EV,null,2),n=`offerbound-evals-${today()}.json`;if(!(await saveAs(n,t,'application/json')))openText(n,t)};
+
+/* mock interview: a run of questions answered out loud, then insights on what was said (Interview Warmup style) */
+const STOPW=new Set('i me my mine we us our you your he she it its they them their a an the and or but so if then than that this these those there here is are was were be been being am do does did done have has had having to of in on at by for with from as into about over after before up down out off again just also very really too not no yes can could would should will shall may might must what which who whom when where why how all any both each few more most other some such only own same than s t don now well get got go going know think um uh like yeah okay ok one two lot thing things something kind sort mean actually basically'.split(' '));
+const WSYN={good:['effective','reliable','strong'],great:['significant','strong','valuable'],helped:['enabled','supported','unblocked'],worked:['built','delivered','owned'],made:['built','created','introduced'],did:['ran','completed','carried out'],problem:['issue','incident','bottleneck'],issue:['incident','defect','risk'],big:['large','major','high-impact'],fix:['resolve','correct','remediate'],fixed:['resolved','corrected','restored'],team:['group','squad','engineers'],customer:['client','user','account'],change:['update','improvement','rollout'],quickly:['within hours','fast','promptly'],work:['effort','project','delivery'],used:['applied','relied on','adopted'],handle:['manage','own','resolve'],important:['critical','high-priority','key'],improve:['reduce','raise','speed up']};
+let M=null,mT=null,mSecs=0,mHeard='',mInt='';
+function mockSrc(){const o=Object.entries(ROLES).map(([k,v])=>`<option value="r:${k}">${k?esc(v):'General interview'}</option>`).join('');
+const p=S.preps.map(p=>`<option value="p:${p.id}">Job: ${esc(p.co)} \u00b7 ${esc(p.role)}</option>`).join('');$('mSrc').innerHTML=o+(p?`<optgroup label="Jobs you prepared">${p}</optgroup>`:'')}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mockQs(src,n){if(src.startsWith('p:')){const p=S.preps.find(x=>String(x.id)===src.slice(2));if(p){const by=k=>p.items.filter(i=>i.kind===k);
+const list=[...by('intro'),...shuffle(by('jd')).slice(0,Math.max(1,n-3)),...shuffle(by('beh')).slice(0,1),...by('why')].slice(0,n);return {label:p.co+' \u00b7 '+p.role,jd:p.jd||'',qs:list.map(i=>i.q)}}}
+const r=src.slice(2),intro=QS.find(q=>q[0]==='intro'&&!q[2]);const own=shuffle(QS.filter(q=>!q[2]&&r&&q[4]===r)),beh=shuffle(QS.filter(q=>!q[2]&&!q[4]&&q[0]!=='intro'&&q[0]!=='tech'));
+const rest=[];while(rest.length<n-1&&(own.length||beh.length)){if(own.length&&(rest.length%2===0||!beh.length))rest.push(own.shift());else rest.push(beh.shift())}
+return {label:ROLES[r]||'General interview',jd:'',qs:[intro?intro[1]:'Tell me about yourself.',...rest.map(q=>q[1])].slice(0,n)}}
+const mfmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function mockShow(){const q=M.qs[M.i];$('mPos').textContent=`Question ${M.i+1} of ${M.qs.length} \u00b7 ${M.label}`;$('mQ').textContent=q;$('mText').value='';$('mClock').textContent='0:00';$('mClock').style.color='';$('mAns').textContent='Start answer';$('mHint').textContent=(DICT||SR)?'':'(this browser cannot transcribe: type your answer, or just speak with the timer)';if($('pAuto').checked||TTS)say(q)}
+function mockStart(){stop();const src=$('mSrc').value,n=+$('mN').value;const s=mockQs(src,n);if(!s.qs.length)return;M={...s,i:0,ans:[]};$('mRun').hidden=false;$('mRev').hidden=true;$('mGo').textContent='Restart';mockShow();$('mock').scrollIntoView({behavior:'smooth',block:'start'})}
+function mockAnswerStart(){mSecs=0;mHeard='';mInt='';$('mAns').textContent='Finish answer';clearInterval(mT);mT=setInterval(()=>{mSecs++;$('mClock').textContent=mfmt(mSecs)+' / 2:00';$('mClock').style.color=mSecs>120?'var(--hot-ink)':''},1000);
+const base=$('mText').value.trim();startMic({p:t=>{mInt=t;$('mText').value=(base+' '+mHeard+' '+mInt).trim()},f:t=>{mHeard+=' '+t;mInt='';$('mText').value=(base+' '+mHeard).trim()},err:e=>{$('mHint').textContent=e&&e.code==='not_granted'?'(microphone not allowed: type your answer instead)':'(transcription stopped: you can type)'}})}
+function mockAnswerEnd(skip){clearInterval(mT);mT=null;if(micOn)stopMic();setTimeout(()=>{M.ans.push({q:M.qs[M.i],text:skip?'':$('mText').value.trim(),secs:mSecs});mSecs=0;M.i++;if(M.i<M.qs.length)mockShow();else mockReview()},skip?0:600)}
+$('mGo').onclick=mockStart;$('mSay').onclick=()=>M&&say(M.qs[M.i]);
+$('mAns').onclick=()=>{if(mT)mockAnswerEnd(false);else mockAnswerStart()};
+$('mSkip').onclick=()=>{if(mT){clearInterval(mT);mT=null;if(micOn)stopMic()}mockAnswerEnd(true)};
+$('mEnd').onclick=()=>{if(mT){mockAnswerEnd(false);setTimeout(()=>{if(M&&M.i<M.qs.length){M.qs.length=M.i;mockReview()}},700)}else{M.qs.length=M.i;mockReview()}};
+function insights(text,secs,jd){const t=text.toLowerCase(),words=text?text.split(/\s+/).filter(Boolean):[];const cnt={};for(const w of t.match(/[a-z][a-z'-]+/g)||[]){if(!STOPW.has(w)&&w.length>2)cnt[w]=(cnt[w]||0)+1}
+const most=Object.entries(cnt).filter(([,c])=>c>=3).sort((a,b)=>b[1]-a[1]).slice(0,6);let fill=0;for(const f of FILL)fill+=(t.match(new RegExp('\\b'+f+'\\b','g'))||[]).length;
+const terms=KW.filter(k=>kre(k).test(' '+t+' '));const want=jd?jdKeywords(jd):[];const missed=want.filter(k=>!hasKw(t,k)).slice(0,8);
+const star={S:/\b(when i|when we|at my (last|previous)|in my (last|previous|current)|last (year|month|week|quarter)|we had|there was|our (team|customer|service|system)|back in|while i was|the situation)\b/.test(t),
+T:/\b(my (goal|job|task|role|responsibility) was|i (needed|had|wanted) to|i was (asked|responsible|tasked)|we needed to|the goal was|my aim|i owned)\b/.test(t),
+A:/\bi (built|wrote|created|designed|set up|added|changed|fixed|led|decided|spoke|talked|asked|ran|moved|automated|migrated|investigated|found|checked|proposed|reviewed|tested|deployed|configured|reached out|implemented|analy[sz]ed|escalated|documented|trained|organi[sz]ed|reduced|improved|introduced|wrote|split|rolled)\b/.test(t),
+R:/\b(as a result|resulted|in the end|reduced|cut|improved|increased|saved|went from|which meant|outcome|so now|since then|we shipped|it worked|i learned)\b|\d+\s?(%|percent|hours|minutes|days|x\b)/.test(t)};
+const we=(t.match(/\bwe\b/g)||[]).length,me=(t.match(/\bi\b/g)||[]).length;
+return {words:words.length,wpm:secs>5?Math.round(words.length/secs*60):null,secs,fill,most,terms,missed,star,we,me,num:/\d/.test(t)}}
+function mockReview(){$('mRun').hidden=true;const res=M.ans.map(a=>({...a,x:insights(a.text,a.secs,M.jd)}));M.res=res;track('mock',{label:M.label,n:res.length,answered:res.filter(r=>r.text).length});
+const said=res.filter(r=>r.text);const tot=said.reduce((a,r)=>a+r.x.fill,0),star=said.length?Math.round(said.reduce((a,r)=>a+Object.values(r.x.star).filter(Boolean).length,0)/(said.length*4)*100):0,over=res.filter(r=>r.secs>120).length;
+$('mRev').innerHTML=`<h3 style="margin-top:20px">Review \u00b7 ${esc(M.label)}</h3><div class="row stats" style="margin:8px 0 4px"><span><b>${said.length}/${res.length}</b> answered</span><span><b>${star}%</b> STAR coverage</span><span><b>${tot}</b> filler words</span><span><b>${over}</b> over two minutes</span></div>
+<p class="mut" id="mAiSt">${AI?'Claude is reading your answers for follow-up questions…':'Open this page inside Claude to also get a follow-up question and feedback on each answer.'}</p>
+${res.map((r,i)=>mockCard(r,i)).join('')}<div class="row" style="margin-top:14px"><button class="hot" id="mAgain">Same questions again</button><button id="mNew">New questions</button></div>`;
+$('mRev').hidden=false;$('mAgain').onclick=()=>{M={...M,qs:M.ans.map(a=>a.q),i:0,ans:[]};$('mRev').hidden=true;$('mRun').hidden=false;mockShow()};$('mNew').onclick=mockStart;mockAi()}
+function mockCard(r,i){const x=r.x;if(!r.text)return `<div class="qa"><span class="tag">Question ${i+1}</span><h3>${esc(r.q)}</h3><p class="mut">Skipped.</p></div>`;
+let body=esc(r.text);for(const [w] of x.most)body=body.replace(new RegExp('\\b('+w+')\\b','gi'),'<mark class="mw">$1</mark>');for(const f of FILL)body=body.replace(new RegExp('\\b('+f+')\\b','gi'),'<mark class="mf">$1</mark>');
+const st=['S','T','A','R'].map(k=>`<span class="st ${x.star[k]?'on':''}" title="${{S:'Situation',T:'Task',A:'Action',R:'Result'}[k]}">${k}</span>`).join('');
+const tips=[];if(!x.star.R)tips.push('No clear result: end with what changed, ideally a number.');if(!x.star.A)tips.push('Say what you did, starting with “I …”.');if(x.we>x.me*2&&x.we>3)tips.push(`You said “we” ${x.we} times and “I” ${x.me} times. Interviewers want your part.`);if(x.wpm&&x.wpm>175)tips.push(`About ${x.wpm} words a minute: slow down a little.`);if(x.wpm&&x.wpm<95&&x.words>40)tips.push(`About ${x.wpm} words a minute: try to keep a steadier pace.`);if(x.secs>120)tips.push(`${mfmt(x.secs)} long: aim for under two minutes.`);if(!x.num&&!/yourself|why/i.test(r.q))tips.push('No number in it: add one fact you can measure.');
+return `<div class="qa mq"><span class="tag">Question ${i+1}</span><h3>${esc(r.q)}</h3>
+<div class="row stats" style="margin:8px 0"><span><b>${mfmt(x.secs)}</b> long</span><span><b>${x.words}</b> words</span>${x.wpm?`<span><b>${x.wpm}</b> per minute</span>`:''}<span><b>${x.fill}</b> filler words</span><span class="stars4">${st}</span></div>
+<p class="said">${body}</p>
+${x.most.length?`<p><b>Most-used words</b> <span class="mut">(3+ times; click for alternatives)</span><br>${x.most.map(([w,c])=>`<button class="chip" data-w="${esc(w)}">${esc(w)} \u00d7${c}</button>`).join(' ')}</p><p class="mut" id="mSyn${i}"></p>`:''}
+${x.terms.length?`<p><b>Job terms you used</b><br>${x.terms.map(k=>`<span class="chip on">${esc(kshow(k))}</span>`).join(' ')}</p>`:''}
+${x.missed.length?`<p><b>Terms from the job you didn’t mention</b><br>${x.missed.map(k=>`<span class="chip">${esc(kshow(k))}</span>`).join(' ')}</p>`:''}
+${tips.length?`<ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="mut">Solid structure. Practise it once more for fluency.</p>'}
+<div class="ai" id="mAi${i}"></div>
+<div class="row"><button data-star="${i}">Save as STAR story</button></div></div>`}
+$('mRev').onclick=e=>{const c=e.target.closest('[data-w]');if(c){const w=c.dataset.w,i=c.closest('.mq')&&[...$('mRev').querySelectorAll('.mq')].indexOf(c.closest('.mq'));const el=c.closest('.mq').querySelector('[id^=mSyn]');
+const s=WSYN[w];if(el)el.textContent=s?`Instead of “${w}”, try: ${s.join(', ')}.`:AI?`Asking Claude for alternatives to “${w}”…`:`“${w}” came up often. Vary it, or replace it with something more specific.`;
+if(!s&&AI&&el)AI.json(`Give 3 short, natural alternatives a job candidate could say instead of the overused word "${w}" in this interview answer. Return JSON: an array of 3 strings.\nAnswer: ${M.res[i].text.slice(0,1500)}`,{modelTier:'fast'}).then(r=>{el.textContent=Array.isArray(r)?`Instead of “${w}”, try: ${r.map(String).join(', ')}.`:''}).catch(()=>{el.textContent=''});return}
+const b=e.target.closest('[data-star]');if(b){const r=M.res[+b.dataset.star];runStar(r.text,r.q,b.parentElement.appendChild(Object.assign(document.createElement('span'),{className:'mut'})))}};
+async function mockAi(){if(!AI)return;const items=M.res.map((r,i)=>({i,q:r.q,a:r.text})).filter(x=>x.a&&x.a.split(/\s+/).length>=12);if(!items.length){$('mAiSt').textContent='';return}
+try{const out=await AI.json(OB_PROMPTS.mock(items),{modelTier:'default'});if(!Array.isArray(out))throw 0;
+for(const o of out){const el=$('mAi'+o.i);if(!el)continue;el.innerHTML=`${o.strength?`<p><b>Worked:</b> ${esc(o.strength)}</p>`:''}${o.improve?`<p><b>Make it stronger:</b> ${esc(o.improve)}</p>`:''}${o.followup?`<p><b>Likely follow-up:</b> “${esc(o.followup)}” <button data-fu="${esc(o.followup)}">Practise it</button></p>`:''}`}
+$('mAiSt').textContent='Feedback from Claude is based only on what you said.'}catch(e){$('mAiSt').textContent=e&&e.code==='rate_limited'?'Too many requests just now. Feedback will work again in a minute.':'Claude feedback is not available right now.'}}
+$('mRev').addEventListener('click',e=>{const b=e.target.closest('[data-fu]');if(!b)return;M={...M,qs:[b.dataset.fu],i:0,ans:[]};$('mRev').hidden=true;$('mRun').hidden=false;mockShow()});
+mockSrc();
+/* test hook: only when a test sets window.__OB_TEST__ */
+if(window.__OB_TEST__)window.__OB={get S(){return S},fix,setStage,dupCheck,jdKeywords,hasKw,cvChecks,atsScore,cvText,slug,toStar,famOf,parseCSV,toCSV,localISO,STAGES,QS,CATS};
+/* start: connect to Claude's account storage, voice and AI when this page runs inside Claude */
+caps();
+(async()=>{if(!window.claude||typeof window.claude.use!=='function'){setSync('Saved in this browser');return}
+const get=n=>window.claude.use(n).catch(()=>null);const [db,u,d,t,sm,dl]=await Promise.all(['db','user','dictation','tts','sample','downloads'].map(get));
+DICT=d;TTS=t;AI=sm;DL=dl;if(DICT){DICT.onPartial(({text})=>dT&&dT.p(text));DICT.onFinal(({text})=>dT&&dT.f(text));DICT.onState(({state})=>{if(state==='idle')micOn=false})}
+MCP=await get('mcp');caps();renderAll();if(savedLang!=='en'&&I18N.lang!==savedLang)setLang(savedLang,true);
+const id=db&&u?await u.id().catch(()=>null):null;if(!id){setSync('Saved in this browser');return}
+setSync('Loading your saved data…');const tm=setTimeout(()=>setSync('Your saved data can’t be reached yet. Changes are kept in this browser.'),10000);
+try{const sn=await db.doc('data/users/'+id+'/state').get();clearTimeout(tm);DB=db;UID=id;
+if(sn.exists){const x=JSON.parse(sn.data().json||'null');if(x){S=fix(x);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll()}setSync('Saved to your Claude account')}else{await dbWrite()}}
+catch(e){clearTimeout(tm);setSync('Saved in this browser only')}})();
+
+qi=Math.floor(Math.random()*QS.length);nudge();route();renderAll();
+}
+</script>
+</body>
+</html>

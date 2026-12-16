@@ -1,0 +1,27 @@
+# Your personal data never leaves your machine
+profile.md
+cv.md
+cv.json
+stories.md
+data/
+output/
+reports/
+*.pdf
+.env
+.DS_Store
+__pycache__/
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate*
+infra/terraform.tfvars
+infra/.terraform.lock.hcl
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# agent: private files never live in the repo
+agent/private/
+agent/**/state/
